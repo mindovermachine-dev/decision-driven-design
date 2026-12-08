@@ -397,14 +397,28 @@ This chapter may change without chapters 1 to 6 changing.
    - Graph hash: `sha256:ad855b900abd76bdc8a26d91ce995e267856dad8c47d15e1ee509f41c5d07e06`. pyoxigraph and Varve agree on it.
 2. **The lift map,** frozen, versioned and committed, never regenerated:
    - **Terms.** Every `pf:` class and predicate in the input is either mapped to an `sdlc:` term or dropped by name with a reason.
-     - The How kinds are dropped: `ReificationRule`, `Cio`, design-system style and tokens, `versionedAs` and `targetsPlatform`.
+     - The How kinds are dropped: `ReificationRule`, `Cio`, design-system style and tokens, and `versionedAs`.
+     - *Amended 2026-11-12 (product-cli#169, Q4, ruled in decision-driven-design#76):* `targetsPlatform` is not How, and it is mapped. Platform is a context dimension that the What declares (`what.md` §3.2.2, §4.1), and `sdlc:targetsContext` is `targets_platform` generalised to every dimension. Each `pf:targetsPlatform` literal becomes `sdlc:targetsContext` to an `sdlc:ContextOfUse` element. That element has `sdlc:dimension` `"platform"` and the literal as its `rdfs:label`, and it is `sdlc:within` the system. There is one per (system, value), it is a derived fact (below), and its ULID is stored in the map. The frozen input has one: Product View targets `"web"`.
      - The ownership edges become `sdlc:within`, the What's single containment edge: `inContext`, `ownsDomain`, `ownsSystem`, `systemOf`, `journeyOf` and `boundedBy`.
-   - **IRI subjects.** Each gets one minted `P/what/<ULID>`, with the old name as `rdfs:label`. The product IRI P is stated in the lift ADR.
+   - **IRI subjects.** *Amended 2026-11-12 (product-cli#169, Q2 and Q3):* not every IRI subject is an element.
+     - Subjects that are vocabulary under `what.md` §3.2.2 and §3.2.3 map to that vocabulary and are not minted. Each `pf:Aio` maps to a base-set individual, as a reviewed row of the map. Each `pf:WcagCriterion` maps to its W3C IRI.
+     - `pf:Cio`, `pf:ReificationRule` and `pf:DesignSystem` subjects are dropped as How or catalogue.
+     - Every other IRI subject gets one minted `P/what/<ULID>`, with the old name as `rdfs:label`.
+     - The product IRI P is `https://decision-driven-design.dk/products/product-cli`.
    - **Blank nodes.** All 32 become elements, by the same rule that makes interactions and fields elements (chapter 3), each keyed by (owning subject IRI, predicate, its own description, sorted). The key is unique over the frozen input.
      - The 15 `pf:hasAttribute` nodes become `sdlc:Field` elements: `attrName` becomes `rdfs:label`, and `attrType` becomes `sdlc:fieldType`.
      - The 7 `pf:offers` and 10 `pf:surfaces` nodes become `sdlc:Interaction` elements within their UI step.
    - **Stored, not minted.** The ULIDs and the adopted wire names are stored in the map, each wire name with the reference to the review that adopted it. Lifting again therefore reproduces the golden bytes.
    - **Wire names are authored, not carried.** The input has none. The lift ADR states the rule that proposes one for every kind that requires one (`what.md` §6), and review adopts each.
+   - **Derived facts.** *Amended 2026-11-12 (product-cli#169, Q1):* where the input determines a fact the edition requires, the lift ADR states it as a rule, and the lift applies it. One example is an element's `sdlc:within` that follows from its flow or owner.
+   - **Authored rows.** Where the input does not determine such a fact, the map has an `authored` section. Each row is a triple with a reason, adopted in review with a reference to that review, exactly like wire names. Examples:
+     - the domain or domains;
+     - where the two triggers that appear in two systems' flows sit;
+     - the missing labels;
+     - flow entry pages;
+     - the events behind each `pf:projects` edge;
+     - quality-demand statements.
+   - Lifting again with the same map still reproduces the golden bytes. The golden fixture's "carries no violation under its edition" (point 3) stands unchanged.
 3. **Two fixtures.**
    - **The golden fixture.** The lift produces the new tool's canonical export of the self-hosted What. It imports through W1 and carries no violation under its edition. It is reviewed and committed. Lifting again with the same map is checked to reproduce the golden bytes, once, and the result is recorded. The self-hosted What holds no Decider, Projector, scenario, subject kind or scope rule, so this fixture fixes structure and surface only.
    - **The behaviour fixture.** decision-driven-design's `what/examples/acme-shop-5.ttl` and its logic artefacts, at `v0.6.0`, imported through W1. It carries no findings under the edition. Its published element and graph hashes (`vectors-5.json`) are part of the test. It was `acme-shop-4.ttl` and `vectors-4.json` until 2026-11-06. That graph is pinned by `CUR@1` and `what@4`, and lacks the (Place order, Customer) scenario and the descriptions edition 1 asks of every domain, bounded context and subject kind; `acme-shop-5.ttl` is it plus both.
@@ -475,7 +489,7 @@ This chapter may change without chapters 1 to 6 changing.
 
 ## Cross-repository dependencies
 
-As of 2026-11-06.
+As of 2026-12-08.
 
 | Needed for | Needs | Where | State |
 |---|---|---|---|
@@ -492,6 +506,7 @@ As of 2026-11-06.
 | Decider and Projector logic | an RDF form of the logic | decision-driven-design | **withdrawn**: the logic is held by digest, not as RDF |
 | Where it lives (ch. 7) | the tag `rust-final` at `70395df` | product-cli | **met**: tag object `d0cf1f1ec40eb55c271b8d4dadfefcd260c03312` |
 | Where it lives (ch. 7) | the Rust tree removed from `main` | product-cli | **met**: mindovermachine-dev/product-cli#166, merged at `53bd54758ba71f7a810f91ddf3a6c83d5e653145` |
+| The lift (ch. 7) | the lift's rules amended for product-cli step 1: derived facts and authored rows, vocabulary subjects, the product IRI, `targetsPlatform` | decision-driven-design #76 | **met**: landed by mindovermachine-dev/decision-driven-design#107 |
 | Order of work, step 0 | slice 0, the repository skeleton | product-cli | **met**: `4ce90e9` |
 | The canonical export | the canonical document's format IRI, assigned here and not by the tool (added 2026-12-08) | decision-driven-design | open |
 | Authority in the draft log, beyond the first stage | roles and scopes over decision kinds worked into `authority.md` §3.1 and §3.2 (added 2026-12-08) | decision-driven-design | open |
@@ -576,7 +591,7 @@ works in the eight rulings of `DDD-dec-125` (R-1 to R-8), and with R-1 the first
 | 7. Node kinds, by source generator | product-cli ADR-0005 |
 | 7. Where it lives | D1.24 (2026-11-03), superseding D1.23 (2026-11-03), which put the rewrite in a new repository |
 | 7. Acceptance | D1.4 (2026-10-30), amended by D1.21 |
-| 7. The lift | D1.21 (2026-11-03); `sdlc:within` as the single containment edge, `DDD-dec-64` P-2; blank nodes as elements, P-3; wire names, `what.md` §6 with `DDD-dec-64` R-1 and R-2 |
+| 7. The lift | D1.21 (2026-11-03), amended 2026-11-12 by Emil's rulings on product-cli#169 (Q1 to Q4), carried by decision-driven-design #76: derived facts and authored rows; vocabulary subjects not minted, and `targetsPlatform` mapped, on `DDD-dec-57` and `DDD-dec-63`; the product IRI. `sdlc:within` as the single containment edge, `DDD-dec-64` P-2; blank nodes as elements, P-3; wire names, `what.md` §6 with `DDD-dec-64` R-1 and R-2 |
 | 7. The behaviour fixture, moved to `acme-shop-5.ttl` | Amended 2026-11-06 by decision-driven-design `DDD-dec-113`, E-5 (the new graph) and E-7 (the descriptions) |
 | 7. Order of work, step 0 | D1.25 (2026-11-03); product-cli ADR-0002, ADR-0003, ADR-0004 |
 | 7. Order of work, step 1 | Edition 1, `DDD-dec-113` |
