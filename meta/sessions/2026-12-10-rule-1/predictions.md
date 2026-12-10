@@ -48,3 +48,18 @@ changes.
 | P-3.2 | `DDD-dec-131` passes `validate-claims.py --decisions` on the first run, every `basedOn` id resolving | Held. `valid: 105 decisions, ids unique, format rules satisfied` on the first run |
 | P-3.3 | `what.md` changes by additions only: §7.3 and one line in §1.3's list of rulings, if §1.3 lists decisions. No ontology or shape file changes in this operation, so the What gate's results are unchanged | Held, with three changed lines that are extensions, not rewordings: the `ddd:doc` basis list and the §1.3 row of "Where this comes from" each gain `DDD-dec-131`. §1.3's list gains one line, §7.3 and its source row are added. No ontology or shape file changed |
 | P-3.4 | `python3 scripts/ci.py` passes | Held. `all gates passed` |
+
+## Operation 4 — the edition 2 change, in `what/edition-2/` (for G2)
+
+Written after L-1 (the folder) and before any file under `what/edition-2/` exists. Edition 1's
+files, the examples, the vectors and the How examples are not touched.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-4.1 | Edition 1's `ontology.ttl`, `shapes.ttl`, examples and vectors are byte for byte unchanged, so the `what` and `how` gates pass unchanged || |
+| P-4.2 | Under edition 2, each of the three examples has no violation. Rule 1 enters as warnings only (R-6) || |
+| P-4.3 | Under edition 2, every example warns at least on its enumerations held as strings (`systemKind`, `role`, `dimension`, `operator`, `targetKind`), and `acme-shop-5.ttl` also on `intent` and `emphasis` || |
+| P-4.4 | The closed shapes, with the admitted lists built from the ontology's domains, the edition 1 shapes' paths and the examples, raise no closure warning on any example. A closure warning would mean a property used on a kind that neither the ontology nor a shape gives that kind || |
+| P-4.5 | A conversion of `acme-shop-5.ttl` into edition 2's forms (a fixture, not a What-version) raises no warning at all except the invariant and quality-demand rows P2 leaves open, so the edition is satisfiable by a graph every reviewer would call correct (falsifier 3) || |
+| P-4.6 | The scramble test passes under edition 2 on all four graphs || |
+| P-4.7 | `python3 scripts/ci.py` passes with the new gate || |
