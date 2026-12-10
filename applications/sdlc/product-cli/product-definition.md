@@ -113,7 +113,7 @@ The draft log claims the authority profile ([`authority.md`](../authority.md)) f
 - **Keys.** The tool signs through the author's own signer and stores no key material. The genesis binds the author's first key (`authority.md` §2.2, §5.3).
 - **It costs the author nothing more.** One author holds the genesis, so no adoption waits on anyone else, and signing asks for no act beyond the adoption itself ("Adopting on the fly").
 - **Force is local.** What is in force in the draft is in force in the draft log and nowhere else. An acceptance of a record in another system is never valid (`authority.md` §4.1, property A13). So nothing Writ accepts is in force here, and nothing adopted here is in force in Writ.
-- **One founding per log.** The draft log's genesis founds the draft log, not the product. Writ's log founds its own genesis naming the same P, and the two foundings coexist: `authority.md` §2.2 refuses a second founding only in the same log (`DDD-dec-125` A-2).
+- **One founding per log.** The draft log's genesis founds the draft log, not the product. Writ's log founds its own genesis naming the same P, and the two foundings coexist: `authority.md` §2.2 refuses a second founding only in the same log (`DDD-dec-137`, A-2).
 - **Not in this stage.** Roles, scopes over decision kinds, and grants to anyone but the author ("Not settled yet"). Until then a draft log has one author.
 
 ### The workbench
@@ -558,7 +558,7 @@ works in the eight rulings of `DDD-dec-125` (R-1 to R-8), and with R-1 the first
 | 3. Node kinds: `subject-kind` replaces `actor-kind` | D1.8 (2026-10-30) |
 | 3. Node kinds: elements | `DDD-dec-64` P-3 |
 | 3. Node kinds: the six added kinds, and what has no kind | `DDD-dec-125` R-2 and R-8 (2026-12-08) |
-| 3. Authority in the draft log | `DDD-dec-117`; `DDD-dec-125` R-1; one founding per log, A-2 (2026-12-10) |
+| 3. Authority in the draft log | `DDD-dec-117`; `DDD-dec-125` R-1; one founding per log, `DDD-dec-137` A-2 (2026-12-10) |
 | 3. The workbench: the layout is the host's; its reads are not a format | `DDD-dec-125` R-6 |
 | 3. Exporting through one seam | D1.2 (2026-10-27) |
 | 3. Proposals and decisions | D1.12 (2026-10-30) |
