@@ -23,3 +23,14 @@ Written after operation 1. Nothing under `core/`, `method/`, `applications/` or 
 | P-2.3 | Carried onto "work run: change the code" (o5) in the acme data, the readings list finds at least two readings the data does not declare: the code as it stands, and where its tolerance is stated | Held. The data declares one reading for o5 (o4's charter); the code as it stands, the material and the neighbouring code are undeclared. Where the tolerance is stated is answered by the What element and the How decisions, also undeclared on o5 |
 | P-2.4 | Defect 1 can be fixed only by copying the pull statement's form onto the live card or by keeping the link with a note. Copying it without rewording means the live card carries `[PROPOSED]` text filed by #84 under `DDD-dec-122`, so the card must cite that decision for it | Held. P-f's recommended option copies the form verbatim and cites `DDD-dec-122` for it |
 | P-2.5 | `DDD-dec-126` and `DDD-address-12` are still free on every branch of both repositories when the proposals are written | Held by file. Not foreseen: three parallel threads name `DDD-dec-126` as next in their records. P-h says the id is taken at filing |
+## Operation 3 — filing and the card (deliverable 3)
+
+Written 2026-12-10 after the G1 ruling was recorded, before any file under `core/` or `method/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-128`, `DDD-address-12` and `-13` validate first time, and the validator's warning counts do not change, since both claims carry a falsifier | |
+| P-3.2 | The change to `method/make-an-act-map.md` and `method/01-map-and-index-acts.md` is additions only: `git diff --numstat` shows 0 deleted lines under `method/` | |
+| P-3.3 | The plugin gate passes with no re-pin, because the plugin reads at the tag `v0.8.0`, not at `main` | |
+| P-3.4 | Carried through the four moves, "write code" (o5) reaches the edge on at least one reading and stops at a finding on at least one other | |
+| P-3.5 | No act or lifecycle data under `applications/` needs to change for the example to run; every gap it finds is a finding for #95 | |
