@@ -8,9 +8,9 @@ Written from the issue body, the three earlier sessions' findings and the filed 
 
 | # | Prediction | Result |
 |---|---|---|
-| P-1.1 | The issue holds ten rulings, R-1 to R-10, in Claude's drafting with some of Emil's words quoted, as #92 and #93 found for theirs. No record of the trial exists on any branch (#93's F-1) | |
-| P-1.2 | Rulings 7 to 10 (user acceptance inside the SDLC, per change, by the author of the intent) contradict a filed placement: `oR` is held by the What owner in the PDLC's layer, with no SDLC layer path. That is a supersession of `DDD-dec-115`'s and `DDD-dec-114`'s material, not an edit | |
-| P-1.3 | The findings #90, #92 and #93 handed to #95 number at least twelve, and they overlap. They group under the issue's deliverables b to e with none left over | |
+| P-1.1 | The issue holds ten rulings, R-1 to R-10, in Claude's drafting with some of Emil's words quoted, as #92 and #93 found for theirs. No record of the trial exists on any branch (#93's F-1) | Held. Ten rulings; R-4, R-7, R-8 and R-10 carry quotations. The footer says Claude drafted it. No record of the trial on any branch (F-1). Put as Q-1 |
+| P-1.2 | Rulings 7 to 10 (user acceptance inside the SDLC, per change, by the author of the intent) contradict a filed placement: `oR` is held by the What owner in the PDLC's layer, with no SDLC layer path. That is a supersession of `DDD-dec-115`'s and `DDD-dec-114`'s material, not an edit | Held. oR is at layer path PDLC, held by the What owner, per toggle (F-8). P-a proposes supersession by `DDD-dec-138`; `DDD-dec-114` and `-115` are not edited |
+| P-1.3 | The findings #90, #92 and #93 handed to #95 number at least twelve, and they overlap. They group under the issue's deliverables b to e with none left over | Held in part. Fourteen findings (#90 four, #92 six, #93 four), overlapping on the axes. All but one group under b to e; the one left, whether the SDLC's three outputs are one outcome, becomes a question for G2 (P-f) |
 
 ## Operation 2 — the proposals (deliverable 2) and one probe
 
@@ -18,9 +18,9 @@ The probe reads `applications/pdlc/graph/acts.ttl`, `applications/sdlc/acts/acts
 
 | # | Prediction | Result |
 |---|---|---|
-| P-2.1 | The probe finds `lc:readsEarlier` on exactly two SDLC act sites, oG and o11, as the issue says, and none on o5 | |
-| P-2.2 | No act site in either file has a label or reading that names infrastructure, a slot or a separate environment. o13 is one act site with one recorded value per occurrence | |
-| P-2.3 | Every SDLC act site's address carries `lc:changeLocus lc:DeclaredLocus` or a fixed locus, and none names the thing it changes. Of the issue's 17 things, fewer than half have their own act site in the data | |
-| P-2.4 | The weakest point of the issue is ruling 7 against the map's scope: user acceptance inside the SDLC puts a decision held by someone outside the How owner's team inside the How owner's scope, against `DDD-address-06`'s "the people doing the work can make without asking anyone else". Either the scope's holder is wider than the team, or user acceptance is a cut, as the issue's own last line on it says | |
-| P-2.5 | Two new claims are proposed at most, `DDD-address-25` and `-26`. One of them is the scope of a map as a list of decisions with a side each. Neither is needed if Emil reads the SDLC findings as data changes only | |
-| P-2.6 | `DDD-dec-138`, `DDD-address-25` and `-26` are still free on every branch of both repositories when the proposals are written | |
+| P-2.1 | The probe finds `lc:readsEarlier` on exactly two SDLC act sites, oG and o11, as the issue says, and none on o5 | Held. oG and o11 among the SDLC's sites; o1, o2a, oC and oS in the PDLC; o5 nothing (F-5) |
+| P-2.2 | No act site in either file has a label or reading that names infrastructure, a slot or a separate environment. o13 is one act site with one recorded value per occurrence | Held. No label names any of them; o13 reads o12 only (F-6) |
+| P-2.3 | Every SDLC act site's address carries `lc:changeLocus lc:DeclaredLocus` or a fixed locus, and none names the thing it changes. Of the issue's 17 things, fewer than half have their own act site in the data | Held for the locus: no axis names the thing. **Missed** on the count: 11 of the 17 things have an act site that changes no other thing. o5 changes four (F-7) |
+| P-2.4 | The weakest point of the issue is ruling 7 against the map's scope: user acceptance inside the SDLC puts a decision held by someone outside the How owner's team inside the How owner's scope, against `DDD-address-06`'s "the people doing the work can make without asking anyone else". Either the scope's holder is wider than the team, or user acceptance is a cut, as the issue's own last line on it says | Held. The weakest point at the top of `proposals.md`, with Q-2. Sharper than foreseen: the issue's own gloss of `DDD-address-06` narrows "holders" to "the people doing the work" (K-4) |
+| P-2.5 | Two new claims are proposed at most, `DDD-address-25` and `-26`. One of them is the scope of a map as a list of decisions with a side each. Neither is needed if Emil reads the SDLC findings as data changes only | Held for the count: `DDD-address-25` and `-26`. **Missed** on the content: neither is the scope as a list of decisions, which stays SDLC text. They are user acceptance (P-a) and the shields (P-e) |
+| P-2.6 | `DDD-dec-138`, `DDD-address-25` and `-26` are still free on every branch of both repositories when the proposals are written | Held. At the re-check (87 branches downstream, 28 upstream) none of the three is named, nor the new act ids o5r, o5c, o13a, oUA |

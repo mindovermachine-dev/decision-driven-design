@@ -60,3 +60,9 @@ The check is run again at filing.
 A peer Claude's instruction for this thread. Not Emil's words.
 
 > Work GitHub issue #95 in mindovermachine-dev/decision-driven-design (project instructions apply: Claude proposes, Emil rules; stop at every gate). It follows #93 (G1 ruled; G2 on draft PR #128, stacked on #126 and #112). Base on #93's branch. Inputs found by earlier threads for #95: #90 (PR #112) found four gaps in the SDLC data via the "write code" (o5) example; #93 (PR #128) found no axis names the thing acted on, outcome values lack "unknown", and no act applies infrastructure. Read those session files. #94 runs in parallel. Ids: use DDD-dec-138; claim ids DDD-address-25 and -26 if needed. Verify across all branches of both repos at filing. Open a PR; do not merge.
+
+## Added during the session
+
+| # | What | When |
+|---|---|---|
+| V-6 | #93's branch moved to its G2 head `7dcc13d` (`DDD-dec-135`, `DDD-address-19` and `-20` filed, the live card amended). This session's commits add files under its own directory only, so the branch was rebased onto `7dcc13d` before the proposals were written | 2026-12-10, 17:15 UTC |
