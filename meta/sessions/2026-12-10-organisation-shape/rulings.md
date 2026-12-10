@@ -55,3 +55,15 @@ The issue's list, with its wording, is in `prompt.md`: the four reasons, "any ot
 | F-8 | The four claims in `applications/organizations/` are predictions about graph discipline (`DDD-org-01` to `-04`). None says what shape an organisation should take, as the issue says. Each is `kind: empirical`, projected, with a falsifier that names a measurable outcome | `core/claims/DDD-org-01.yaml` to `-04.yaml` |
 | F-9 | The acme lifecycle already has two measures of flow that do not count cuts (F-3): the DORA keys, computed over the record as the How owner's answerability (Round 22), and flow time from o2b to o13, for the When owner's forecast (Round 27). Both are in `DDD-dec-114`. Neither measures wait at a cut: the record has no timestamp per crossing | `core/decisions/DDD-dec-114.yaml`; `applications/sdlc/acts/dora/` |
 | F-10 | A scope is not its holder. "One person may hold both the What and the When scopes, with each act recorded under its own scope" (`DDD-dec-114`). A cut between two scopes one person holds changes no hands. #92's P-c says "where the map's scope cuts the tree, the work changes hands", and names as its own falsifier "a cut at which the work does not change hands, because one holder takes the decisions on both sides". The acme PDLC permits that case by rule | `core/decisions/DDD-dec-114.yaml`; #92's proposals, P-c. Told to #92's thread at 16:15 UTC. #92 flagged it in `DDD-address-16`'s notes as unruled, with two readings for Emil, and as its successor item S-7; the statement is unchanged |
+
+## G1, 2026-12-10: Emil's ruling, verbatim
+
+Given at 17:05 UTC on a decision card in this issue's thread, by a tap. The card's question and the option chosen, verbatim:
+
+> Rule #96's G1: accept the recommendations in proposals.md?
+
+> Accept all recommendations
+
+The option's stated consequence on the card: "I file DDD-dec-136 and DDD-org-05, add it to the organisations README as the fifth claim, and open the PR for G2."
+
+So every recommendation in `proposals.md` Part C is ruled: Q-1 to Q-6 on their recommended answers; P-a with its falsifier word for word; P-b with C narrowed and permission over ground added as a fifth reason, the other candidates staying candidates; P-c as a use of the claim, in the README, `[PROPOSED]`; P-d in the credits and the README; P-e as proposed, with the ids checked at filing.

@@ -24,3 +24,14 @@ Written after operation 1. The probe reads the acme data (`applications/pdlc/gra
 | P-2.3 | At least one cut in the data is justified only by a reason that is not one of the four, or by two of them at once | Missed. No cut needs a reason outside the four. o16 reads A's verdict but its own reason is B, and o10 was a candidate for A and C until Q-4 narrowed C |
 | P-2.4 | Filed material already names at least one candidate fifth reason beyond the issue's two (regulation, confidentiality) | Held. Permission over ground another unit owns (`DDD-dec-116`, F-6) |
 | P-2.5 | `DDD-org-05` and `DDD-dec-136` are still free on every branch of both repositories when the proposals are written | Held, re-checked over 85 branches downstream and every branch and tag upstream |
+
+## Operation 3 — filing at G2 (deliverable 3)
+
+Written after the G1 ruling, before any file outside this session directory changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-org-05` and `DDD-dec-136` are still free on every branch of both repositories except this one at filing. `DDD-dec-136` is named on #93's branch only as "named on another thread's branch" | |
+| P-3.2 | `validate-claims.py` accepts `DDD-org-05` and `DDD-dec-136` with no new warning: the claim carries a falsifier and no `test` | |
+| P-3.3 | `ci.py` passes with the README changed, since no gate reads `applications/organizations/README.md`'s front matter beyond the doc format | |
+| P-3.4 | The README change is additive except its title, opening sentence, front-matter `basis` and `supersedes`, and "How settled this is" | |
