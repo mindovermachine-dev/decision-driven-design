@@ -1,0 +1,126 @@
+#  The rule-1 shapes written by hand (DDD-dec-131). build-edition-2.py places them after edition
+#  1's shapes and before the generated closed shapes. Every one is sh:Warning (R-6).
+
+#  Q-3: untyped structural nodes, reached by sh:node from the property that holds them, each closed.
+
+sdlc:Rule1BindingShape a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:closed true ;
+  sh:property [ sh:path sdlc:field ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:Field ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ; sh:severity sh:Warning ] .
+
+#  Q-4, targeted on the binding itself so that the finding names the binding (a SPARQL constraint
+#  under sh:node is reported only through its parent).
+sdlc:Rule1BindingValueTypeShape a sh:NodeShape ;
+  sh:targetObjectsOf sdlc:with ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Rule 1 (§7.3), Q-4: a bound value's datatype is its field's declared type." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this ?value WHERE {
+        $this sdlc:field ?f ; sdlc:value ?value . ?f sdlc:fieldType ?t .
+        FILTER (datatype(?value) != ?t)
+      }""" ] .
+
+sdlc:Rule1EventRefShape a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:closed true ;
+  sh:property [ sh:path sdlc:event ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:Event ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:with ; sh:node sdlc:Rule1BindingShape ; sh:severity sh:Warning ] .
+
+sdlc:Rule1WhenShape a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:closed true ;
+  sh:property [ sh:path sdlc:command ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:Command ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:asSubject ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:with ; sh:node sdlc:Rule1BindingShape ; sh:severity sh:Warning ] .
+
+sdlc:Rule1KeyShape a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:closed true ;
+  sh:property [ sh:path sdlc:viewField ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:claim ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:operator ; sh:minCount 1 ; sh:maxCount 1 ; sh:severity sh:Warning ] .
+
+sdlc:Rule1ListCellShape a sh:NodeShape ; sh:severity sh:Warning ;
+  sh:closed true ;
+  sh:property [ sh:path rdf:first ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path rdf:rest ; sh:severity sh:Warning ] .
+
+sdlc:Rule1ScenarioNodesShape a sh:NodeShape ;
+  sh:targetClass sdlc:Scenario ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:when ; sh:node sdlc:Rule1WhenShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: a scenario's when is a closed node: command, asSubject, with." ] ;
+  sh:property [ sh:path ( sdlc:given [ sh:zeroOrMorePath rdf:rest ] ) ; sh:node sdlc:Rule1ListCellShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: a list cell carries rdf:first and rdf:rest only." ] ;
+  sh:property [ sh:path ( sdlc:thenEmit [ sh:zeroOrMorePath rdf:rest ] ) ; sh:node sdlc:Rule1ListCellShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: a list cell carries rdf:first and rdf:rest only." ] ;
+  sh:property [ sh:path ( sdlc:given [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node sdlc:Rule1EventRefShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: an event reference is a closed node: event, with." ] ;
+  sh:property [ sh:path ( sdlc:thenEmit [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ; sh:node sdlc:Rule1EventRefShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: an event reference is a closed node: event, with." ] .
+
+sdlc:Rule1FieldOrderShape a sh:NodeShape ;
+  sh:targetSubjectsOf sdlc:fieldOrder ; sh:severity sh:Warning ;
+  sh:property [ sh:path ( sdlc:fieldOrder [ sh:zeroOrMorePath rdf:rest ] ) ; sh:node sdlc:Rule1ListCellShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: a list cell carries rdf:first and rdf:rest only." ] .
+
+sdlc:Rule1ScopeRuleKeyShape a sh:NodeShape ;
+  sh:targetClass sdlc:ScopeRule ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:key ; sh:node sdlc:Rule1KeyShape ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-3: a scope rule's key is a closed node: viewField, claim, operator." ] .
+
+#  P2 row 5: the six enumerations are declared values (edition 2's ontology).
+
+sdlc:Rule1EnumerationShape a sh:NodeShape ;
+  sh:targetSubjectsOf sdlc:systemKind, sdlc:role, sdlc:dimension, sdlc:operator, sdlc:cardinality, sdlc:targetKind ;
+  sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:systemKind ; sh:class sdlc:SystemKind ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a system kind is a declared value, not a string." ] ;
+  sh:property [ sh:path sdlc:role ; sh:class sdlc:ContentRole ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a content role is a declared value, not a string." ] ;
+  sh:property [ sh:path sdlc:dimension ; sh:class sdlc:ContextDimension ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a context dimension is a declared value, not a string." ] ;
+  sh:property [ sh:path sdlc:operator ; sh:class sdlc:ScopeOperator ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a scope operator is a declared value, not a string." ] ;
+  sh:property [ sh:path sdlc:cardinality ; sh:class sdlc:Cardinality ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a cardinality is a declared value, not a string." ] ;
+  sh:property [ sh:path sdlc:targetKind ; sh:class sdlc:TargetKind ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a target kind is a declared value, not a string." ] .
+
+#  P2 row 6 and R-9: the three unpatterned tokens.
+
+sdlc:Rule1TokenShape a sh:NodeShape ;
+  sh:targetSubjectsOf sdlc:pinnedByOracle, sdlc:logicMediaType, sdlc:locale ;
+  sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:pinnedByOracle ; sh:datatype xsd:string ; sh:pattern "^sha256:[0-9a-f]{64}$" ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), R-9: an oracle pin is a sha256: digest." ] ;
+  sh:property [ sh:path sdlc:logicMediaType ; sh:datatype xsd:string ;
+    sh:pattern "^[a-z0-9][a-z0-9!#$&^_.+-]{0,126}/[a-z0-9][a-z0-9!#$&^_.+-]{0,126}$" ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a logic media type is a media type (RFC 6838), without parameters." ] ;
+  sh:property [ sh:path sdlc:locale ; sh:datatype xsd:string ;
+    sh:pattern "^[A-Za-z]{2,3}(-[A-Za-z]{4})?(-([A-Za-z]{2}|[0-9]{3}))?(-([A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*$" ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2: a locale is a BCP 47 language tag (language, script, region, variants)." ] .
+
+#  P2 row 2: an invariant is held by at least one Decider rejection scenario.
+
+sdlc:Rule1InvariantHeldShape a sh:NodeShape ;
+  sh:targetClass sdlc:Invariant ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Rule 1 (§7.3), P2: an invariant names at least one scenario that rejects by it; its statement is for people." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { FILTER NOT EXISTS { ?s a sdlc:Scenario ; sdlc:thenReject $this } }""" ] .
+
+#  P2 row 4: a state annotation's meaning is a content key, or the state is waived.
+
+sdlc:Rule1StateAnnotationShape a sh:NodeShape ;
+  sh:targetClass sdlc:StateAnnotation ; sh:severity sh:Warning ;
+  sh:xone ( [ sh:property [ sh:path sdlc:references ; sh:minCount 1 ; sh:class sdlc:ContentKey ; sh:severity sh:Warning ] ]
+            [ sh:property [ sh:path sdlc:waivedBecause ; sh:minCount 1 ; sh:severity sh:Warning ] ] ) ;
+  sh:message "Rule 1 (§7.3), P2: a state annotation references a content key for its meaning, or waives the state with a reason. sdlc:meaning is for people." .
+
+#  P2 row 3 and Q-1: intent and emphasis are open questions, recorded off the graph.
+
+sdlc:Rule1OpenQuestionShape a sh:NodeShape ;
+  sh:targetSubjectsOf sdlc:intent, sdlc:emphasis ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:intent ; sh:maxCount 0 ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-1: intent is an open question. Record it as an [OPEN] record anchored to this element, not in the graph." ] ;
+  sh:property [ sh:path sdlc:emphasis ; sh:maxCount 0 ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), Q-1: emphasis is an open question. Record it as an [OPEN] record anchored to this element, not in the graph." ] .

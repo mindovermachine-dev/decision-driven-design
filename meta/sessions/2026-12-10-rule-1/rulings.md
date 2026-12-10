@@ -63,3 +63,14 @@ project's triage, not this session: this session proposed no issue.
 | P4 | Rule 1 holds for the What now. The act vocabulary, the How vocabulary, the authority vocabulary and the PDLC's each come under it by a decision of their own, after an audit of their own |
 | P5 | Rule 1 is filed as a decision, cited by a new `what.md` §7.3, with no claim. The issue's falsifiers go in the decision's notes as review triggers |
 | Id | `DDD-dec-131` |
+
+## After G1: where edition 2 lives (2026-12-10, 15:38 UTC)
+
+Asked on a decision card in the planning project: "Where should sdlc edition 2 live, given the How
+examples pin edition 1 by file hash?" Emil chose the recommended option:
+
+> New folder what/edition-2/ — Edition 1's ontology and shapes stay byte for byte. Edition 2 goes
+> beside them and the checks run both. Nothing pinned is edited.
+
+The reason given on the card: it follows `DDD-dec-113`'s rule that no pinned file is edited, and
+it needs no change to the How gate or its records. Recorded as L-1.

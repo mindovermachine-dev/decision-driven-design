@@ -48,3 +48,18 @@ changes.
 | P-3.2 | `DDD-dec-131` passes `validate-claims.py --decisions` on the first run, every `basedOn` id resolving | Held. `valid: 105 decisions, ids unique, format rules satisfied` on the first run |
 | P-3.3 | `what.md` changes by additions only: §7.3 and one line in §1.3's list of rulings, if §1.3 lists decisions. No ontology or shape file changes in this operation, so the What gate's results are unchanged | Held, with three changed lines that are extensions, not rewordings: the `ddd:doc` basis list and the §1.3 row of "Where this comes from" each gain `DDD-dec-131`. §1.3's list gains one line, §7.3 and its source row are added. No ontology or shape file changed |
 | P-3.4 | `python3 scripts/ci.py` passes | Held. `all gates passed` |
+
+## Operation 4 — the edition 2 change, in `what/edition-2/` (for G2)
+
+Written after L-1 (the folder) and before any file under `what/edition-2/` exists. Edition 1's
+files, the examples, the vectors and the How examples are not touched.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-4.1 | Edition 1's `ontology.ttl`, `shapes.ttl`, examples and vectors are byte for byte unchanged, so the `what` and `how` gates pass unchanged | Held. `git status` after the build shows `scripts/ci.py` modified and only new files besides; no file of edition 1, the examples, the vectors or the How examples changed. The `what` and `how` gates pass |
+| P-4.2 | Under edition 2, each of the three examples has no violation. Rule 1 enters as warnings only (R-6) | Held. No violation on any of the four graphs |
+| P-4.3 | Under edition 2, every example warns at least on its enumerations held as strings (`systemKind`, `role`, `dimension`, `operator`, `targetKind`), and `acme-shop-5.ttl` also on `intent` and `emphasis` | Held, and more than predicted. All three examples warn on the five string enumerations and also on `intent` and `emphasis`, which the pinned graphs carry too, not only `acme-shop-5.ttl`. All three also warn on the state annotation's meaning (P2 row 4) and on two invariants with no rejecting scenario (P2 row 2) |
+| P-4.4 | The closed shapes, with the admitted lists built from the ontology's domains, the edition 1 shapes' paths and the examples, raise no closure warning on any example. A closure warning would mean a property used on a kind that neither the ontology nor a shape gives that kind | Held, but by construction, so it is no evidence. The admitted lists include every property the examples use (`admitted.md`). 16 kind and property pairs are admitted from the examples alone, and those are the finding (F-13) |
+| P-4.5 | A conversion of `acme-shop-5.ttl` into edition 2's forms (a fixture, not a What-version) raises no warning at all except the invariant and quality-demand rows P2 leaves open, so the edition is satisfiable by a graph every reviewer would call correct (falsifier 3) | Held on the second run. On the first, closure caught `sdlc:references` on the state annotation: P2 row 4 adds a property the admitted list did not yet know. The builder then counted the rule-1 shapes' own paths. The fixture has two warnings, both invariants with no rejecting scenario (F-14). They are a finding about the example, not a row P2 leaves open, which the prediction said wrongly |
+| P-4.6 | The scramble test passes under edition 2 on all four graphs | Held, on all four graphs, with `sdlc:statement` and `sdlc:meaning` added to the scrambled set |
+| P-4.7 | `python3 scripts/ci.py` passes with the new gate | Held. `all gates passed`, with the new `what-e2` gate |
