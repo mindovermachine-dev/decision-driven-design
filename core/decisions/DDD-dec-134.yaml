@@ -1,0 +1,120 @@
+format: 1
+id: DDD-dec-134
+kind: decision
+statement: |
+  An act's decomposition is a tree in the act map, and a process is the named view of one act's decomposition: the live card method/make-an-act-map.md gains, by supersession and as [PROPOSED] method, composite acts placed and described before they are decomposed, two per-tree checks and a per-scope check in move 3's exit check and in "When to stop", the process as a view of one act whose cuts by the map's scope are handoffs, five conditions for a sound process with a batch drawn as a second tree, and Lean as the limiting case with the map's scope fixed. DDD-address-16 is filed, projected, and DDD-address-08 is retired.
+principal: Emil
+made: |
+  2026-11-21, in the planning project, rulings R-1 to R-4 of the SDLC trial (as issue #92 states them, verbatim in meta/sessions/2026-12-10-map-tree-process/prompt.md and rulings.md); and G1 of issue #92 on 2026-12-10 at 16:10 UTC, "Accept all recommendations", chosen on a decision card (verbatim in the same rulings.md); filed by the map, tree and process session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-21 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** The scope gives the map. One act's decomposition is a tree in it, drawn as a view.
+  - **R-2.** Two checks. Per tree: every reading of the parent is taken in by a child, and every
+    reading of a child comes from the parent or a sibling. Per scope: a reading that leaves a
+    tree lands on another tree inside the scope or on the edge, and only the second is a pull.
+  - **R-3.** The process is the view of one act's decomposition, with the act as the node.
+  - **R-4.** That view may run past the map's scope. This supersedes the limit in DDD-address-08,
+    which keeps both ends inside the scope.
+
+  ## Ruled at G1 of #92, 2026-12-10: every recommendation accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-4 stands as the record.
+  - **Q-2.** A composite act's readings are declared, before it is decomposed. Derived from its
+    children's, both per-tree checks hold by construction (meta/sessions/2026-12-10-map-tree-
+    process/probe.py), which is arithmetic, not evidence.
+  - **Q-3.** The per-scope check runs on top acts' trees. Inside one top act, what leaves a
+    subtree is checked at the composite above it.
+  - **Q-4.** A process keeps its north, the determinable of the pull whose determinate lands at
+    the act's outcome. The act, not the north, fixes the view.
+  - **Q-5, option A.** A new claim states the process (DDD-address-16). DDD-address-08 is retired,
+    retired_from projected, kept in the graph with R-3 and R-4 as what retired it.
+  - **Q-6.** "Realise a change" is the SDLC composite act.
+  - **P-a.** No new claim for R-1. The act's scope (A-5, DDD-dec-128) narrows down a tree: a child
+    acts only inside its parent's act's scope. The map's scope cuts across a tree.
+  - **P-b.** Move 2 places composite acts and describes them with group A. Move 3's exit check
+    gains the two per-tree checks for every composite placed; "When to stop" gains the per-scope
+    check for every top act's tree. The per-scope check restates the trace per tree and adds no
+    rule.
+  - **P-c.** The process as the view of one act's decomposition, filed as DDD-address-16. A cut
+    is a pull in the map and a handoff in the view.
+  - **P-d.** A sound process meets five conditions: one root with one outcome; every step with
+    exactly one parent; a step acting only inside its parent's act's scope; every reading of the
+    parent taken in by a step; every reading of a step from the parent or a sibling. On the card
+    only, not a claim. Rework loops and shared code keep all five. A batch is the root of its own
+    tree, reading many occurrences of another tree's outcome (option A).
+  - **P-e.** T-9 of DDD-dec-130 is taken into the card in its second half (composites placed as
+    sites); its first half stays as a check on the method. T-10 and T-11 stay an evaluation pass.
+    A new item, T-12, for prereg-t2b.md. Step 1b's "a process" reads under DDD-address-16, and the
+    promotion condition of DDD-flow-01 to -04, "a second process mapped with the method step", is
+    read as "a second act's decomposition, mapped with the live card". The four flow claims are
+    not edited.
+  - **P-f.** Lean as the limiting case with the map's scope fixed, as one paragraph on the card.
+    Its weakest point, andon, which moves a decision right and so makes a second map, is on the
+    card beside it.
+  - **P-g.** This decision, the claim, the card, and the worked example "realise a change".
+
+  ## What is filed
+
+  - A superseding section on method/make-an-act-map.md, after DDD-dec-128's, and new sections
+    below the card's existing text: trees and the two checks, the process as a view of one act,
+    a sound process, Lean, and the worked example "realise a change" in the acme shop. Nothing in
+    the card's existing text is reworded.
+  - DDD-address-16, projected. DDD-address-08 retired.
+  - meta/sessions/2026-12-10-map-tree-process/t-12.md, the item for prereg-t2b.md.
+  - This session's row in meta/sessions/README.md.
+
+  ## What is not changed
+
+  - No other claim. No act or lifecycle data under applications/. What the worked example finds
+    on that data is recorded for #95.
+  - Canon in the principle repository, and the pin.
+  - The method plugin. It reads at the tag v0.8.0. Under DDD-dec-121, the method release that
+    carries this re-pins it in the same change; that release is not cut here.
+  - prereg-t2b.md, which is not written. T-12 is recorded for it.
+
+  ## Relation to earlier decisions
+
+  - **Amends DDD-dec-124 in part,** by addition: move 2 also places composite acts, move 3's exit
+    check and "When to stop" gain the checks. The four moves, their order and their register
+    stand.
+  - **Builds on DDD-dec-128:** A-5, the act's scope, is condition 3's ground.
+  - **Retires DDD-address-08,** filed by DDD-dec-122, by supersession through DDD-address-16.
+    DDD-dec-122 is not superseded; its other parts stand.
+  - **Narrows DDD-dec-130's reading** (on PR #110, not landed at filing) of "a map made by the four
+    moves" from the moves plus an evaluation pass of T-9 to T-11 to the moves plus T-10 and T-11,
+    with T-9's first half. If #110 changes before it lands, this part is checked again.
+  - **Supersedes** no decision by the supersedes field.
+basedOn:
+  - DDD-dec-124
+  - DDD-dec-128
+  - DDD-dec-122
+  - DDD-dec-121
+  - DDD-address-01
+  - DDD-address-02
+  - DDD-address-06
+  - DDD-address-07
+  - DDD-address-08
+  - DDD-address-09
+  - DDD-address-12
+  - DDD-address-16
+  - DDD-ground-06
+notes: |
+  Id. Allocated by the project's coordinator (ids up to DDD-dec-133 taken by other threads), and
+  checked by file and by mention on every branch of both repositories before filing on
+  2026-12-10. The claim id DDD-address-16 was taken because DDD-address-14 and -15 are named in
+  #102's proposals (PR #124). At filing, #91's proposals (branch claude/project-thread-srnweq,
+  not filed) also name DDD-address-16 and -17; the coordinator was told this decision files -16.
+
+  Register. Every part of the method filed here is [PROPOSED]. The trial behind it used the
+  framework's own data; under the G2 ruling on P-10 of the #88 session, a move leaves [PROPOSED]
+  only on a field report from a case outside the framework's own data.
+
+  Emil's two statements in the issue, on Lean and on soundness, stay stated, not ruled. P-d and
+  P-f rest on them as statements.
+
+  DDD-dec-130 is not on main at filing, so it is not in basedOn; it is named in the resolution.
+
+  Open, UNVERIFIED — Emil review: the readings of each G1 item in rulings.md; whether the SDLC's
+  three stated outputs meet condition 1 (the worked example's finding); what the example's
+  findings change in the SDLC data (#95).

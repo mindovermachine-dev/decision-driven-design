@@ -32,8 +32,9 @@ Written 2026-12-10 after the G1 ruling was recorded, before any file under `core
 
 | # | Prediction | Result |
 |---|---|---|
-| P-3.1 | `DDD-dec-134` and `DDD-address-16` validate first time. Retiring `DDD-address-08` needs `retired_from: projected` and passes. The validator's warning count rises by at most one, a rule-1 limb candidate on the new claim's statement | |
-| P-3.2 | The change to `method/make-an-act-map.md` is additions only: `git diff --numstat` against `1c0d31a` shows 0 deleted lines under `method/` | |
-| P-3.3 | The plugin gate passes with no re-pin, because the plugin reads at the tag `v0.8.0` | |
-| P-3.4 | Drawn with declared readings, the SDLC composite act ("realise a change") fails at least one per-tree check at a stage composite, because the stages' readings as the lifecycle documents state them do not match their children's | |
-| P-3.5 | No data under `applications/` changes. Every gap the example finds is a finding for #95 | |
+| P-3.1 | `DDD-dec-134` and `DDD-address-16` validate first time. Retiring `DDD-address-08` needs `retired_from: projected` and passes. The validator's warning count rises by at most one, a rule-1 limb candidate on the new claim's statement || Held. Both validated first time; 44 claims, 7 warnings, as before (43 and 7). `DDD-address-16` drew no rule-1 warning |
+| P-3.2 | The change to `method/make-an-act-map.md` is additions only: `git diff --numstat` against `1c0d31a` shows 0 deleted lines under `method/` || Held. `git diff --numstat 1c0d31a -- method/`: 210 added, 0 deleted |
+| P-3.3 | The plugin gate passes with no re-pin, because the plugin reads at the tag `v0.8.0` || Held. `plugin` gate ok, no re-pin |
+| P-3.4 | Drawn with declared readings, the SDLC composite act ("realise a change") fails at least one per-tree check at a stage composite, because the stages' readings as the lifecycle documents state them do not match their children's || Missed in its place, held in its kind. The stages declare no readings, so the checks cannot run at them at all. The failures are at the SDLC: check 1 on the product assurance, check 2 on three readings from the card's act descriptions |
+| P-3.5 | No data under `applications/` changes. Every gap the example finds is a finding for #95 || Held. Nothing under `applications/` changed; findings in `successor-items.md`, S-1. Not foreseen: `DDD-address-06`'s fourth falsifier limb meets o10 at locus What (S-2) |
+
