@@ -7,7 +7,7 @@ result. Best, median and worst are percentiles of the results.
 
 The best and worst percentiles are the 15th and 85th, with the median the 50th (ruled, Round 30).
 
-Throughput comes from the SDLC's occurrence record: successful o13 occurrences whose
+Throughput comes from the SDLC's occurrence record: successful o13d occurrences (o13 before DDD-dec-138) whose
 lc:demandKind is new. Owed and own-ground work share the How owner's capacity and so lower
 new-demand throughput, which is the only form in which the When owner sees them (Round 22).
 
@@ -20,7 +20,7 @@ Q = """
 PREFIX lc: <https://decision-driven-design.dk/ns/lifecycle#>
 PREFIX m:  <https://decision-driven-design.dk/ns/lifecycle/map#>
 SELECT ?at WHERE {
-  ?d lc:atAct m:o13 ; lc:verdict lc:Passed ; lc:demandKind lc:NewDemand ; lc:startedAt ?at .
+  ?d lc:atAct m:o13d ; lc:verdict lc:Passed ; lc:demandKind lc:NewDemand ; lc:startedAt ?at .
 }"""
 
 

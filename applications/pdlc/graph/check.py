@@ -100,24 +100,29 @@ PLANTS = [
      "names a demand kind"),
     ("occupant inside an address", "map",
      "m:o99 a lc:Act ; lc:label \"x\" ; lc:within m:build ; lc:layerPath \"PDLC ▸ SDLC ▸ build\" ; lc:heldBy lc:HowOwner ; "
-     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:occupantLens \"model\" ] .",
+     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ; lc:occupantLens \"model\" ] .",
      "never part of the address"),
     ("an SDLC act whose path skips the PDLC", "map",
      "m:o98 a lc:Act ; lc:label \"x\" ; lc:within m:build ; lc:layerPath \"SDLC ▸ build\" ; lc:heldBy lc:HowOwner ; "
-     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] .",
+     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] .",
      "begins PDLC ▸ SDLC"),
     ("a layer path that disagrees with lc:within", "map",
      "m:o97 a lc:Act ; lc:label \"x\" ; lc:within m:build ; lc:layerPath \"PDLC ▸ SDLC ▸ accept\" ; lc:heldBy lc:HowOwner ; "
-     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] .",
+     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] .",
      "agrees with lc:within"),
+    ("a place inside an address", "map",
+     "m:o96 a lc:Act ; lc:label \"x\" ; lc:within m:build ; lc:layerPath \"PDLC ▸ SDLC ▸ build\" ; lc:heldBy lc:HowOwner ; lc:keptIn lc:SessionBranch ; "
+     "lc:occupantLens \"model\" ; lc:recurs \"once\" ; lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; lc:surfaceRead lc:SessionBranch ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] .",
+     "A place is part of the arrangement, never of the address"),
     ("an act held by two owners", "map",
      "m:o2a lc:heldBy lc:WhatOwner .",
      "Exactly one owner holds each act"),
     ("a cycle within one issue", "map",
-     "m:o1 lc:dependency [ a lc:Dependency ; lc:on m:o13 ; lc:because \"x\" ] .",
+     "m:o1 lc:dependency [ a lc:Dependency ; lc:on m:o13d ; lc:because \"x\" ] .",
      "does not depend on itself"),
     # The flow of demand, method step 1b [PROPOSED] (DDD-dec-118).
     ("a bug ordered by the When owner", "flow",
@@ -134,7 +139,7 @@ PLANTS = [
     ("a trace step off the map", "flow",
      "ex:tx a lc:Trace ; lc:demandKind lc:OwnGroundDemand ; lc:step ex:tx-1 , ex:tx-2 , ex:tx-3 . "
      "ex:tx-1 a lc:TraceStep ; lc:atAct m:oG . ex:tx-2 a lc:TraceStep ; lc:atAct m:o2a ; lc:after ex:tx-1 . "
-     "ex:tx-3 a lc:TraceStep ; lc:atAct m:o13 ; lc:after ex:tx-2 .",
+     "ex:tx-3 a lc:TraceStep ; lc:atAct m:o13d ; lc:after ex:tx-2 .",
      "follows an edge of the act map"),
     ("a source classified into an undeclared kind", "flow",
      "f:nowhere a lc:SourceOfPull ; lc:label \"x\" ; lc:demandKind lc:What ; lc:sightedOn lc:HowOwner ; "
@@ -146,7 +151,7 @@ PLANTS = [
      "along a declared seam"),
     ("a seam not read at the entry act", "flow",
      "f:wrong-seam a lc:Seam ; lc:crosses \"x\" ; lc:fromOwner lc:HowOwner ; lc:toOwner lc:WhatOwner ; "
-     "lc:producedAt m:o13 ; lc:readAt m:oR . "
+     "lc:producedAt m:o13d ; lc:readAt m:oR . "
      "f:via-wrong-seam a lc:SourceOfPull ; lc:label \"x\" ; lc:demandKind lc:OwedDemand ; lc:sightedOn lc:HowOwner ; "
      "lc:entersAt m:oC ; lc:viaSeam f:wrong-seam ; lc:orderedBy lc:HowOwner ; lc:throughPool false .",
      "along a declared seam"),

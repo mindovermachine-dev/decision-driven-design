@@ -1,7 +1,8 @@
+# DDD-dec-138: the deployment is o13d (the swap), which takes o13's place now that o13 names the composite "deploy, dark".
 # Deployment frequency (DORA): successful o13 occurrences in the window, per week. One row per
 # deployment; the reading is count / (window length in weeks). ruled, Round 28, R29 (sdlc.md §18).
 PREFIX lc: <https://decision-driven-design.dk/ns/lifecycle#>
 PREFIX m:  <https://decision-driven-design.dk/ns/lifecycle/map#>
 SELECT ?d ?at WHERE {
-  ?d lc:atAct m:o13 ; lc:verdict lc:Passed ; lc:startedAt ?at .
+  ?d lc:atAct m:o13d ; lc:verdict lc:Passed ; lc:startedAt ?at .
 }

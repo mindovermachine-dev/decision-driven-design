@@ -2,7 +2,8 @@
 @prefix m:   <https://decision-driven-design.dk/ns/lifecycle/map#> .
 
 #################################################################
-#  The SDLC's act map, o1b to o13. ruled by Round 28 (R30) (applications/sdlc/sdlc.md §3).
+#  The SDLC's act map, o1b to o13d, with oUA. Ruled by Round 28 (R30) (applications/sdlc/sdlc.md
+#  §3), and changed by DDD-dec-138 (sdlc.md, "The SDLC as mapped").
 #
 #  A stream of state changes in causal order (DDD-address-01), with no spatial embedding of the
 #  categorical axes. Every act's layer path begins PDLC ▸ SDLC (DDD-dec-114 P-1). The PDLC's acts
@@ -13,36 +14,68 @@
 #  The stages (frame, build, accept, land and run) are the act map's layers, read as composite
 #  acts. "Accept" and "land and run" are the map's names. o8 (the squash) and o14 (the release
 #  tag) were retired in Round 2, and their ids are not reused. oG (own-ground framing) and the
-#  lc:forKind dependencies are Round 22's entry points: o1b depends on o1 (new), oC (owed) or oG
-#  (own-ground), and o2b on o2a for new demand only.
+#  lc:forKind dependencies are Round 22's entry points: o1b depends on o1 or o1h (new), oC (owed)
+#  or oG (own-ground), and o2b on o2a for new demand only.
+#
+#  DDD-dec-138:
+#  - The address is the thing acted on, the change locus, the authority read, where the tolerance
+#    is stated and the declared assurance (P-b). The place is the lens lc:keptIn, never the
+#    address (DDD-dec-135 Q-4).
+#  - The work run is a composite of o5 (narrowed), o5r and o5c. "Deploy, dark" (the former site
+#    o13) is a composite of o13a, o13e, o13b, o13c and o13d. The id o13 now names that composite,
+#    and no occurrence is recorded at it (P-c).
+#  - oUA, user acceptance, is a site of the SDLC's tree held by the author of the intent, outside
+#    the How owner's scope: an act across a cut (P-a; DDD-address-25).
+#  - Each stage and composite declares its readings before it is decomposed (DDD-dec-134 Q-2).
+#  - lc:outward marks the acts on an outside system, whose record may carry unknown (DDD-address-20).
+#
+#  Positions on the new axes, and the declared readings, are Claude's reading of the act labels and
+#  of sdlc.md: UNVERIFIED — Emil review.
 #################################################################
 
-m:SDLC a lc:CompositeAct ; lc:label "SDLC" ; lc:within m:PDLC .
-m:frame a lc:CompositeAct ; lc:label "frame" ; lc:within m:SDLC .
-m:build a lc:CompositeAct ; lc:label "build" ; lc:within m:SDLC .
-m:accept a lc:CompositeAct ; lc:label "accept" ; lc:within m:SDLC .
-m:land a lc:CompositeAct ; lc:label "land and run" ; lc:within m:SDLC .
+m:SDLC a lc:CompositeAct ; lc:label "SDLC" ; lc:within m:PDLC ;
+  lc:declaredReading "the issue, by its entries: released (o2a) and framed (o1, o1h), classified owed (oC), or framed own-ground inside (oG)" ,
+    "the What" , "the product assurance" .
+m:frame a lc:CompositeAct ; lc:label "frame" ; lc:within m:SDLC ;
+  lc:declaredReading "the issue, framed or classified" , "the identity map on main" .
+m:build a lc:CompositeAct ; lc:label "build" ; lc:within m:SDLC ;
+  lc:declaredReading "the dispatch and the issue at a recorded position" , "main as it stands" , "the What" .
+m:workRun a lc:CompositeAct ; lc:label "work run" ; lc:within m:build ;
+  lc:declaredReading "the committed charter, with the plan" , "main as it stands" , "the What" , "the tests and gates on main" ,
+    "the language and its version, pinned on main" , "directions on the issue" .
+m:accept a lc:CompositeAct ; lc:label "accept" ; lc:within m:SDLC ;
+  lc:declaredReading "the candidate SHA" , "the identity map and judging script on main" , "the product assurance" .
+m:land a lc:CompositeAct ; lc:label "land and run" ; lc:within m:SDLC ;
+  lc:declaredReading "the accepted candidate SHA" , "what the product runs on, and what runs" .
+m:o13 a lc:CompositeAct ; lc:label "deploy, dark" ; lc:within m:land ;
+  lc:declaredReading "main's head, with its infrastructure declaration" , "what the product runs on, and what runs" ,
+    "what the issue declares the change acts on (the strict path's predicate)" .
 
 # oG — frame own-ground work: technical debt, the arrangement, dependencies, platform (Round 22).
-# The How owner's, from its own record; enters without o2a.
+# The How owner's, from its own record; enters without o2a. Its readings from outside are pull
+# entries: dependency advisories and language releases (DDD-dec-138 P-c).
 m:oG a lc:Act ;
   lc:label "frame own-ground work on an issue, declaring kind own-ground" ;
   lc:within m:frame ; lc:layerPath "PDLC ▸ SDLC ▸ frame" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:How ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:OwnGroundIssue ; lc:changeLocus lc:How ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "human: the How owner" ;
   lc:recurs "per own-ground item" ;
-  lc:readsEarlier m:o13 .
+  lc:declaredReading "the DORA keys' trends, from the occurrence record" , "dependency advisories and language releases, from outside: a pull entry" ;
+  lc:readsEarlier m:o13d .
 
 # o1b — plan the realisation on the issue (Round 3: before anyone is allocated).
 m:o1b a lc:Act ;
   lc:label "plan the realisation on the issue" ;
   lc:within m:frame ; lc:layerPath "PDLC ▸ SDLC ▸ frame" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Plan ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "human or model" ;
   lc:recurs "per issue" ;
-  lc:dependency [ a lc:Dependency ; lc:on m:o1 ; lc:forKind lc:NewDemand ; lc:because "the framed issue, its locus declared" ] ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o1 ; lc:forKind lc:NewDemand ; lc:because "the framed issue, at locus What" ] ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o1h ; lc:forKind lc:NewDemand ; lc:because "the framed issue, at locus How" ] ;
   lc:dependency [ a lc:Dependency ; lc:on m:oC ; lc:forKind lc:OwedDemand ; lc:because "the What owner's verdict: owed" ] ;
   lc:dependency [ a lc:Dependency ; lc:on m:oG ; lc:forKind lc:OwnGroundDemand ; lc:because "the How owner's own-ground issue" ] .
 
@@ -50,7 +83,8 @@ m:o1b a lc:Act ;
 m:o2b a lc:Act ;
   lc:label "allocate the occupant: label for an AI session, or assign a human" ;
   lc:within m:frame ; lc:layerPath "PDLC ▸ SDLC ▸ frame" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Allocation ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "human: the How owner" ;
   lc:recurs "per issue" ;
@@ -58,50 +92,91 @@ m:o2b a lc:Act ;
   lc:dependency [ a lc:Dependency ; lc:on m:o1b ; lc:because "the realisation plan" ] .
 
 # o3 — dispatch: the dispatcher starts the session in the ecosystem (Claude Code Action first).
+# An act on an outside system: it records passed, failed or unknown (DDD-address-20).
 m:o3 a lc:Act ;
   lc:label "dispatch: start the session, or record the human allocation" ;
   lc:within m:frame ; lc:layerPath "PDLC ▸ SDLC ▸ frame" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:DispatchedSession ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
+  lc:outward true ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "program: the dispatcher" ;
   lc:recurs "per allocation" ;
   lc:dependency [ a lc:Dependency ; lc:on m:o2b ; lc:because "the label, applied by the How owner" ] .
 
-# o4 — commit the charter: the issue body as prompt, the dispatcher's header as bootstrap.
+# o4 — commit the charter: the issue body as prompt, the dispatcher's header as bootstrap, and the
+# plan (DDD-dec-138 P-c: the plan reaches the run on the branch, versioned).
 m:o4 a lc:Act ;
-  lc:label "commit the charter (prompt and bootstrap) before work" ;
+  lc:label "commit the charter (prompt, bootstrap and plan) before work" ;
   lc:within m:build ; lc:layerPath "PDLC ▸ SDLC ▸ build" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Charter ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:SessionBranch ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "model or human" ;
   lc:recurs "per issue" ;
   lc:dependency [ a lc:Dependency ; lc:on m:o3 ; lc:because "the dispatch header and the issue body at a recorded position" ] .
 
-# o5 — a work run: one address, many occurrences told apart by the time index.
+# o5 — change the code, the How decisions and the infrastructure declaration, in one commit
+# (2026-11-21 R-3). Narrowed by DDD-dec-138 P-c: the report and the candidate are o5r and o5c.
+# One address, many occurrences told apart by the time index. It reads main as it stands, which
+# earlier o12 occurrences left (DDD-address-01, -12): that brings the branch up to date.
 m:o5 a lc:Act ;
-  lc:label "work run: change the code and the How decisions on the session branch" ;
-  lc:within m:build ; lc:layerPath "PDLC ▸ SDLC ▸ build" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ;
+  lc:label "change the code, the How decisions and the infrastructure declaration on the session branch" ;
+  lc:within m:workRun ; lc:layerPath "PDLC ▸ SDLC ▸ build ▸ work run" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:SessionBranch ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "model or human" ;
   lc:recurs "per event" ;
-  lc:dependency [ a lc:Dependency ; lc:on m:o4 ; lc:because "the committed charter" ] .
+  lc:declaredReading "the What's elements the plan cites, read to fit" , "the How decisions anchored to the What" ,
+    "the tests, the fast checks and the gate's required checks, on main (decided at locus How one layer up, sdlc.md §10)" ,
+    "the implementation-assurance level, from the charter" , "the language and its version, pinned on main" ,
+    "the interfaces other code offers, read to fit" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o4 ; lc:because "the committed charter, with the plan" ] ;
+  lc:readsEarlier m:o12 .
+
+# o5r — report the run on the issue, with the list of decisions made where the specification was
+# silent (DDD-dec-138 P-a). An act on an outside system (DDD-address-20).
+m:o5r a lc:Act ;
+  lc:label "report the run on the issue, listing the decisions made where the specification was silent" ;
+  lc:within m:workRun ; lc:layerPath "PDLC ▸ SDLC ▸ build ▸ work run" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:RunReport ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
+  lc:outward true ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "model or human" ;
+  lc:recurs "per run" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o5 ; lc:because "the run's commits on the session branch" ] .
+
+# o5c — put the candidate forward: push ready/<N> at the session's head (no squash).
+m:o5c a lc:Act ;
+  lc:label "put the candidate forward: push ready/<N> at the session's head" ;
+  lc:within m:workRun ; lc:layerPath "PDLC ▸ SDLC ▸ build ▸ work run" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ProposedSha ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Candidate ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "model or human" ;
+  lc:recurs "per candidate" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o5 ; lc:because "the session's head" ] .
 
 # o6 — direct on the issue: a listed human's comment, by hand.
 m:o6 a lc:Act ;
   lc:label "direct the session on the issue" ;
   lc:within m:build ; lc:layerPath "PDLC ▸ SDLC ▸ build" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:DirectionGiven ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "human: a listed human, by hand" ;
   lc:recurs "per comment" ;
-  lc:dependency [ a lc:Dependency ; lc:on m:o5 ; lc:because "the run's report on the issue" ] .
+  lc:declaredReading "a pull entry: the What is silent on a decision the run needs" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o5r ; lc:because "the run's report on the issue" ] .
 
 # o7 — trunk-worthy: the session's own feedback on a branch head. Not acceptance evidence.
 m:o7 a lc:Act ;
   lc:label "trunk-worthy: the fast checks on the pushed branch head" ;
   lc:within m:build ; lc:layerPath "PDLC ▸ SDLC ▸ build" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:SessionBranch ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "program: CI" ;
   lc:recurs "per push" ;
@@ -111,27 +186,34 @@ m:o7 a lc:Act ;
 m:o9 a lc:Act ;
   lc:label "gate the candidate: every required check, once, on the ready/<N> SHA" ;
   lc:within m:accept ; lc:layerPath "PDLC ▸ SDLC ▸ accept" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Candidate ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:GateResult ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Candidate ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "program: CI" ;
   lc:recurs "per candidate" ;
-  lc:dependency [ a lc:Dependency ; lc:on m:o5 ; lc:because "the session's head, pushed as ready/<N> (no squash)" ] .
+  lc:dependency [ a lc:Dependency ; lc:on m:o5c ; lc:because "the candidate SHA ready/<N> names (no squash)" ] .
 
-# o10 — approve <sha> on the issue, by a holder of Approve for the locus. Carries production acceptance.
+# o10 — approve <sha> on the issue, by a holder of Approve for the locus. Carries production
+# acceptance, and reads the product assurance (DDD-dec-138 P-f, #92's S-1).
 m:o10 a lc:Act ;
   lc:label "approve <sha> on the issue: acceptance, production acceptance included" ;
   lc:within m:accept ; lc:layerPath "PDLC ▸ SDLC ▸ accept" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Candidate ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ApprovalGiven ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:LocusOwner ;
   lc:occupantLens "human: a holder of Approve for the issue's locus" ;
   lc:recurs "per candidate" ;
+  lc:declaredReading "the product assurance" , "on the normal path, whether each step works with the old and the new app: judgement, recorded as such (sdlc.md, What shields production)" ;
   lc:dependency [ a lc:Dependency ; lc:on m:o9 ; lc:because "the gate's verdict on the candidate SHA" ] .
 
-# o11 — agent review: the gates App's check, judged by main's script on main's map.
+# o11 — agent review: the gates App's check, judged by main's script on main's map. Its reading of
+# o10 at locus What crosses the How owner's scope: a pull, whose pull statement is in sdlc.md
+# ("The SDLC as mapped").
 m:o11 a lc:Act ;
   lc:label "agent review: the gates App's check on the candidate SHA" ;
   lc:within m:accept ; lc:layerPath "PDLC ▸ SDLC ▸ accept" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Candidate ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:ApprovalAtHead ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:AgentReviewResult ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:ApprovalAtHead ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Candidate ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "program: main's judging script, posted as the gates App" ;
   lc:recurs "per comment" ;
@@ -142,19 +224,98 @@ m:o11 a lc:Act ;
 m:o12 a lc:Act ;
   lc:label "fast-forward main to the candidate SHA" ;
   lc:within m:land ; lc:layerPath "PDLC ▸ SDLC ▸ land and run" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Trunk ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:ApprovalAtHead ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:MainHead ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:ApprovalAtHead ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Trunk ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "program: the gates App" ;
   lc:recurs "per change" ;
   lc:dependency [ a lc:Dependency ; lc:on m:o9 ; lc:because "the required checks green on the SHA" ] ;
   lc:dependency [ a lc:Dependency ; lc:on m:o11 ; lc:because "agent review green on the SHA" ] .
 
-# o13 — deploy main to production, dark behind a toggle.
-m:o13 a lc:Act ;
-  lc:label "deploy main to production, dark behind a toggle" ;
-  lc:within m:land ; lc:layerPath "PDLC ▸ SDLC ▸ land and run" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Production ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ;
+#########################  DEPLOY, DARK — DDD-dec-138 P-c, P-d, P-e  #########################
+#  "A deployment pipeline is a series of acts" (2026-11-21 R-4). The normal path is o13a, o13b,
+#  o13c, o13d. The strict path puts o13e first: a change that acts on what no declaration can
+#  restore, or on what every act reads (DDD-address-19, -26). Swapping back is o13d, with the
+#  slots reversed in the record. The DORA keys count o13d.
+
+# o13a — apply the infrastructure declaration (2026-11-21 R-4). An act on an outside system, the
+# platform (DDD-address-20). It replaces without reading what a declaration can restore
+# (DDD-address-12, -19), and reads first what holds data.
+m:o13a a lc:Act ;
+  lc:label "apply the infrastructure declaration at main's head" ;
+  lc:within m:o13 ; lc:layerPath "PDLC ▸ SDLC ▸ land and run ▸ deploy, dark" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:RunsOn ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Production ;
+  lc:outward true ;
   lc:heldBy lc:HowOwner ;
   lc:occupantLens "program: the deploy workflow" ;
   lc:recurs "per change" ;
-  lc:dependency [ a lc:Dependency ; lc:on m:o12 ; lc:because "main at the new SHA" ] .
+  lc:dependency [ a lc:Dependency ; lc:on m:o12 ; lc:because "main at the new SHA, with its declaration" ] ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o13e ; lc:because "on the strict path only: the change applied in the separate environment, and the old app still standing on it" ] .
+
+# o13e — apply and check in a separate environment: the strict path only (DDD-dec-138 P-e).
+m:o13e a lc:Act ;
+  lc:label "strict path: apply the change in a separate environment and check the old and the new app stand on it" ;
+  lc:within m:o13 ; lc:layerPath "PDLC ▸ SDLC ▸ land and run ▸ deploy, dark" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:SeparateEnvironment ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Production ;
+  lc:outward true ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "program: the deploy workflow" ;
+  lc:recurs "per change on the strict path" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o12 ; lc:because "main at the new SHA, with its declaration" ] .
+
+# o13b — deploy to the idle slot.
+m:o13b a lc:Act ;
+  lc:label "deploy main to the idle slot, dark behind a toggle" ;
+  lc:within m:o13 ; lc:layerPath "PDLC ▸ SDLC ▸ land and run ▸ deploy, dark" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:IdleSlot ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Production ;
+  lc:outward true ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "program: the deploy workflow" ;
+  lc:recurs "per change" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o13a ; lc:because "what the product runs on, provisioned at main's declaration" ] .
+
+# o13c — check the slot.
+m:o13c a lc:Act ;
+  lc:label "check the slot: the app starts and runs" ;
+  lc:within m:o13 ; lc:layerPath "PDLC ▸ SDLC ▸ land and run ▸ deploy, dark" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:SlotCheckResult ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Production ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "program: the deploy workflow" ;
+  lc:recurs "per change" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o13b ; lc:because "the slot, deployed" ] .
+
+# o13d — swap the checked slot in: production runs main, dark. Swapping back is this act with the
+# slots reversed. This is the deployment the DORA keys count.
+m:o13d a lc:Act ;
+  lc:label "swap the checked slot in: production runs main, dark behind a toggle" ;
+  lc:within m:o13 ; lc:layerPath "PDLC ▸ SDLC ▸ land and run ▸ deploy, dark" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:WhatRuns ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Production ;
+  lc:outward true ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "program: the deploy workflow" ;
+  lc:recurs "per change" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o13c ; lc:because "the slot check, passed" ] .
+
+#########################  USER ACCEPTANCE — DDD-dec-138 P-a  #########################
+
+# oUA — accept for users: the author's verdict on the decisions the implementation made for them
+# (2026-11-22 R-7 to 2026-11-23 R-10; DDD-address-25). In the SDLC's tree, held across a cut by the
+# author of the intent, outside the How owner's scope. It occurs only on an issue that declares the
+# tolerance held by a person (R-8), which its address fixes. It runs behind the flag, for the author
+# only (R-1). oR, the What owner's ready-for-users verdict, reads it.
+m:oUA a lc:Act ;
+  lc:label "accept for users: the author's verdict on the decisions the implementation made for them" ;
+  lc:within m:land ; lc:layerPath "PDLC ▸ SDLC ▸ land and run" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:UserVerdict ; lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:DeclaredAssurance ] ;
+  lc:keptIn lc:Production ;
+  lc:heldBy lc:IntentAuthor ;
+  lc:occupantLens "human: the author of the intent, behind the flag" ;
+  lc:recurs "per change whose tolerance is held by a person" ;
+  lc:declaredReading "the run's list of decisions made where the specification was silent (o5r)" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o13d ; lc:because "the change in production, dark" ] ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o5r ; lc:because "the list of decisions made where the specification was silent" ] .

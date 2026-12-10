@@ -1,0 +1,148 @@
+format: 1
+id: DDD-dec-138
+kind: decision
+statement: |
+  The SDLC as mapped: applications/sdlc/ gains, by supersession, the map's scope as a list of decisions with user acceptance in the SDLC's tree across a cut; an address on five axes (the thing acted on, the change locus, the authority read, where the tolerance is stated, the declared assurance) with the place kept as a lens; the work run as o5, o5r and o5c; deploy, dark as o13a, o13e, o13b, o13c and o13d, the deployment the DORA keys count; o1 split on the locus into o1 and o1h; user acceptance as oUA, read by oR; infrastructure as code applied by its own act; the shields and the strict path; and unknown as a recorded outcome of an outward act. DDD-address-25 and DDD-address-26 are filed, projected.
+principal: Emil
+made: |
+  2026-11-21, 2026-11-22 and 2026-11-23, in the planning project, rulings R-1 to R-10 of the SDLC trial (as issue #95 states them, verbatim in meta/sessions/2026-12-10-sdlc-as-mapped/prompt.md and rulings.md); and G1 of issue #95 on 2026-12-10 at 18:15 UTC, "Accept all recommendations", chosen on a decision card (verbatim in the same rulings.md); filed by the SDLC as mapped session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-21 to -23 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** User acceptance happens in production, behind a feature flag. It is the What's
+    acceptance. The release toggle is the When's. The What does user acceptance, and then the When
+    can release.
+  - **R-2.** We need infrastructure as code in our SDLC.
+  - **R-3.** The infrastructure declaration lives in the same repository as the code and changes
+    in the same commit.
+  - **R-4.** Applying infrastructure is its own act. "A deployment pipeline is a series of acts."
+  - **R-5.** Deployment slots are what shields production from a deployment.
+  - **R-6.** The scope of the SDLC map is the issue's list of decisions.
+  - **R-7.** User acceptance must be inside the SDLC. "Which is a big issue but one we must
+    handle."
+  - **R-8.** User acceptance "is only needed when the tolerance can't be specified and only exists
+    in a human's head."
+  - **R-9.** User acceptance is per new feature.
+  - **R-10.** The unit of user acceptance is the new change that has to be shipped to production.
+    "We have a specification that is a bunch of decisions that has been made or should be made. If
+    the specification is not complete, might just be an intent written in one line, then verifying
+    it can only be done by the one who wrote that line, because they are the ones who will be able
+    to see if the decisions that has been made in the implementation are what they expected."
+
+  ## Ruled at G1 of #95, 2026-12-10: every recommendation accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-10 stands as the record.
+  - **Q-2.** "Inside the SDLC" in R-7 is inside the SDLC's tree, held across a cut. User
+    acceptance is an act site of the SDLC composite act; its holder, the author of the intent, is
+    outside the How owner's scope (DDD-address-06, DDD-address-16). R-6's list keeps its row,
+    marked "in the tree, across a cut".
+  - **Q-3.** Per change, by R-10, read as superseding R-9 where they differ. The act recurs per
+    change whose tolerance is held by a person, not per toggle.
+  - **Q-4.** The axes change now, not at O-3: there are no real records to migrate. O-3 revisits
+    the new axes on the first records.
+  - **Q-5.** Two projected claims: DDD-address-25 and DDD-address-26.
+  - **Q-6.** The sustained example is the acme shop's "show stock on the product page" (issue
+    #212, invented).
+  - **P-a.** The scope list. oUA, "accept for users", in "land and run", held by the author of the
+    intent (lc:IntentAuthor), at locus What with the tolerance held by a person, reading o13d and
+    o5r's list of decisions made where the specification was silent. oR stays in the PDLC with the
+    What owner and its telemetry check, and gains a dependency on oUA. The issue's author declares
+    the tolerance at o1 or o1h; o1b may not lower it; a one-line intent defaults to held by a
+    person. An accepted decision may enter the What by a What decision. DDD-address-25.
+  - **P-b.** The address on five axes: lc:actsOn (task), lc:changeLocus (acceptance relation),
+    lc:authorityRead, lc:toleranceStated (tolerance), lc:assuranceDeclared (assurance). The place
+    leaves the address (DDD-dec-135 Q-4) and is the lens lc:keptIn. The issue's things by place are
+    the thing axis's values.
+  - **P-c.** The work run is a composite of o5 (narrowed: code, How decisions and the
+    infrastructure declaration), o5r (the run report, outward) and o5c (the candidate). Deploy,
+    dark is a composite, which the id o13 now names, of o13a (apply the infrastructure), o13e (the
+    separate environment, strict path only), o13b (the idle slot), o13c (check the slot) and o13d
+    (swap; swapping back is o13d reversed). The DORA keys count o13d. o5 reads earlier o12, which
+    brings the branch up to date. The plan is committed with the charter. o1 is split on the locus
+    into o1 (What, the What owner) and o1h (How, the How owner). oG and o6 carry their pull
+    entries.
+  - **P-d.** The infrastructure declaration lives with the code and changes at o5; o13a applies it,
+    replacing without reading what a declaration can restore (DDD-address-12, -19), recording an
+    outward outcome (DDD-address-20). The path is chosen by what the change acts on.
+  - **P-e.** What shields production: the flag, the slot, a separate environment, and "each step
+    works with the old and the new app", checked by o13e on the strict path and judged at o10
+    otherwise. The strict path for a change that acts on what cannot be restored or on what
+    everything reads. DDD-address-26.
+  - **P-f.** The findings of the issue and of #90, #92 and #93, each placed: the outcome class is
+    lc:Outcome with lc:Verdict kept as a deprecated name, and lc:Unknown is allowed only at an act
+    marked lc:outward; the stages and composites declare their readings; o10 reads the product
+    assurance; o11's reading of o10 has a pull statement; the SDLC has one outcome; the replay of
+    the record is #94's.
+
+  ## What is filed
+
+  - applications/sdlc/sdlc.md: a new section "The SDLC as mapped", before §0, superseding where they
+    differ §1, §2, §3, §7, §13, §17 and §18, which stay as written; the worked example "show stock on
+    the product page"; §19's O-10 (framing at locus ground or assurance).
+  - applications/sdlc/acts/: acts.ttl rewritten to the new map; shapes.ttl (the record's address,
+    the outcome, unknown only outward, no occurrence at a composite, o13d restores);
+    example-record.ttl re-recorded at the new addresses, with o5r, o5c, o13a to o13d, and #103's
+    unknown o13a and its retry; the four DORA queries read o13d; check.py with four new plants.
+  - applications/pdlc/graph/: the ontology's new axes, things, tolerance and assurance values,
+    lc:keptIn, lc:outward, lc:declaredReading, lc:Outcome, lc:Unknown and lc:IntentAuthor; the
+    address and act shapes; acts.ttl (o1 split, o1h, oR's dependency on oUA, reads of o13d);
+    demand-flow.ttl's traces and discharges; forecast.py reads o13d; check.py with one new plant.
+  - applications/pdlc/pdlc.md: an amendment note.
+  - method/make-an-act-map.md: one pointer paragraph after the worked example "realise a change".
+    Nothing in the card's existing text is reworded.
+  - DDD-address-25 and DDD-address-26, projected.
+
+  ## What is not changed
+
+  - No other claim. Canon in the principle repository, and the pin.
+  - sdlc.md's §0 to §19 text, which stays as written under the superseding section.
+  - The How, the What and their examples. production-as-ground.md, which the new section cites.
+  - product-cli and Mantle. The first independent application case is not the worked example and is
+    not named.
+
+  ## Relation to earlier decisions
+
+  - **Supersedes in part DDD-dec-115** (the SDLC), and **DDD-dec-114** (the PDLC) for o1, oR and
+    the axes, by the superseding section and the data. Neither file is edited.
+  - **Builds on DDD-dec-128** (the act's scope; the address answers five of six), **DDD-dec-134**
+    (composites described before decomposition; the cut) and **DDD-dec-135** (a place is
+    arrangement; DDD-address-19, -20).
+  - **Reads DDD-dec-52**: an outcome is recorded, a verdict is computed.
+basedOn:
+  - DDD-dec-115
+  - DDD-dec-114
+  - DDD-dec-128
+  - DDD-dec-134
+  - DDD-dec-135
+  - DDD-dec-52
+  - DDD-address-01
+  - DDD-address-06
+  - DDD-address-07
+  - DDD-address-12
+  - DDD-address-13
+  - DDD-address-16
+  - DDD-address-19
+  - DDD-address-20
+  - DDD-address-25
+  - DDD-address-26
+  - DDD-ground-02
+notes: |
+  Ids. DDD-dec-138 was allocated by the project's coordinator, and DDD-address-25 and -26 with it.
+  All three, and the new act ids o1h, o5r, o5c, o13a to o13e and oUA, were checked by file and by
+  mention on every branch of both repositories before filing on 2026-12-10.
+
+  Register. The SDLC is decided material (DDD-dec-115), and this decision changes it by
+  supersession. None of it has run on a real product. The two claims are projected.
+
+  The trial behind the rulings used the framework's own data. Emil's statements in the issue, on
+  trunk-based development, on infrastructure deployments, on SQL schema changes and on event
+  sourcing, stay stated, not ruled. P-e rests on them as statements.
+
+  Open, UNVERIFIED — Emil review: the positions of every act on the new axes and their declared
+  readings, which are Claude's reading of the labels and of sdlc.md; whether oR and oUA are one act;
+  whether flow time to the user includes oUA; whether the slot's catch ratio is a fifth key or a
+  lever; that o7's result reaches the next run as part of the thing as it stands; that a missing
+  axis makes a second map (#88's B-9); and the SDLC's one outcome. The G2 probe found the thing axis
+  separates 80 pairs of act sites that agree on every other axis (probe_g2.py), so it is not a
+  restatement of the labels in the sense P-b feared; whether those pairs differ in their governing
+  sets is not on the data.

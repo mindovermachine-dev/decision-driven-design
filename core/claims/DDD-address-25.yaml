@@ -1,0 +1,56 @@
+format: 1
+id: DDD-address-25
+kind: conceptual
+statement: |
+  Where a specification leaves decisions of a change unmade, the change's acceptance includes a verdict on the decisions the realising act made in their place, given by the holder of the expectation the specification left unstated, until that tolerance is stated elsewhere.
+status: projected
+region: |
+  Every change realised from a specification that does not make all of its decisions: an intent
+  written in one line, a What with silent elements, a request whose author holds the expectation
+  in their head.
+
+  - Its ground is upstream term:conservation (settled). A decision the specification leaves unmade is
+    not removed. It is made, in the implementation, by whoever does the work.
+  - It is 2026-11-23 R-8 and R-10 in actor-general words. R-8: user acceptance "is only needed when
+    the tolerance can't be specified and only exists in a human's head". R-10: "verifying it can
+    only be done by the one who wrote that line, because they are the ones who will be able to see
+    if the decisions that has been made in the implementation are what they expected."
+  - The holder is a named holder, the author of the intent, not a role in general and not users at
+    large.
+  - How much there is to accept depends on how many decisions the specification left open, not on
+    whether the change is a feature or a defect.
+  - The "elsewhere" is DDD-address-12's. When every decision is made before the work, the verdict
+    is a mechanical check of conformance, and the holder's act leaves the work. That is the
+    limiting case: a complete specification.
+  - A decision the holder accepts can be entered into the specification, so acceptance is how a
+    specification becomes complete.
+  - The holder usually sits outside the scope of the people doing the work. In a map the verdict is
+    then an act across a cut, inside the composite act's tree and outside the map's scope
+    (DDD-address-06, DDD-address-16).
+  - Arithmetic and modelling, apart. That a decision not made in the specification is made in the
+    implementation, once the implementation exists, is an identity. It is not evidence. The
+    modelling claim is that only the holder who wrote the intent can accept it, and that without
+    that verdict the decision escapes.
+evidence: []
+falsifier: |
+  Changes whose specification left decisions open, shipped with no verdict from the holder of the expectation, that are later found to match that holder's expectation no less often than changes that had the verdict; or a case where someone other than the holder accepted the open decisions and the holder's later verdict never differed from theirs.
+test: |
+  Counterexample hunt over the occurrence records of mapped cases: for each change, how many decisions the run listed as made where the specification was silent, whether the author of the intent gave a verdict on them before release, and whether the author's later verdict, or a later owed defect, differs from what shipped. Starting with the first independent application case.
+breaks: |
+  The SDLC's user-acceptance act oUA and its recurrence per change whose tolerance is held by a person (applications/sdlc/sdlc.md, "User acceptance", DDD-dec-138); the run's list of decisions made where the specification was silent; and the reading that user acceptance can leave the SDLC only when the specification is complete.
+owner: none
+changed: 2026-12-10, the SDLC as mapped session (G2; DDD-dec-138)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-22 and -23 in the planning project, R-7 to R-10 as
+  issue #95 states them (meta/sessions/2026-12-10-sdlc-as-mapped/rulings.md), and filed at G1 on
+  2026-12-10 ("Accept all recommendations"), proposal P-a with Q-2, Q-3 and Q-5.
+
+  Emil's statement of 2026-11-22, replaced by R-8 and not a ruling: "only by having a complete
+  specification can we move the UAT out of the SDLC."
+
+  Correction K-2, Claude's, recorded in the issue: that the unit of user acceptance is the release
+  toggle, and that it follows the kind of demand, was withdrawn on 2026-11-23.
+
+  UNVERIFIED — Emil review: the statement's wording; that the verdict is an act across a cut and
+  not a widening of the scope's holders (G1 Q-2, accepted as a recommendation); and the reading of
+  R-9 ("per new feature") as superseded by R-10 where they differ (Q-3).
