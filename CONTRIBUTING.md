@@ -11,7 +11,7 @@ This page says where a contribution goes, how to make one, and how it reaches `m
 
 | You want to | Do this |
 |---|---|
-| Report what happened when you tried a method step | Open an issue with the **Field report** template |
+| Report what happened when you made an act map with the method | Open an issue with the **Field report** template |
 | Show that the software projection bends or contradicts itself | Open an issue with the **Projection pressure** template |
 | Propose a decision, or a change to one | Open an issue with the **Decision proposal** template |
 | Report a checker that reports wrongly | Open an issue with the **Checker defect** template |
