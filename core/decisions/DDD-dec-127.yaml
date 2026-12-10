@@ -1,5 +1,5 @@
 format: 1
-id: DDD-dec-126
+id: DDD-dec-127
 kind: decision
 statement: |
   With the method one live card in four moves (DDD-dec-124), two rows of DDD-dec-81's applicability table are restated without numbered steps. The upstream roadmap board holds one card per move of the live card, 1 to 4, and a card moves as its move's register moves, from proposed to ruled to reported, or back to open. The Maturity property moves from Experimental to Incubating when a move of the method is reported: it held on a case outside the framework's own data, per a field report. This supersedes in part DDD-dec-81: item 12's "one card per method step" and the Maturity row's "Incubating when step 1 is reported". Nothing else in DDD-dec-81 changes.
@@ -53,12 +53,13 @@ basedOn:
   - DDD-dec-124
   - DDD-dec-74
 notes: |
-  Id. Checked at filing (2026-12-10, 15:35 UTC) on every branch of both repositories: 81 branches
-  downstream, every branch upstream. The highest decision file anywhere is DDD-dec-125
-  (claude/product-cli-run-rulings-2026-12-08, PR #106). No file holds DDD-dec-126. Three other
-  threads started the same day name DDD-dec-126 as the next free id in their session records
-  (the rule-1, t2b-four-moves and describe-an-act sessions, on their own branches). None filed
-  it. Whichever of them files next must take the next id free at its filing.
+  Id. First filed as DDD-dec-126 (commit 24c0b64, 2026-12-10, 15:35 UTC), after a check on every
+  branch of both repositories found no file holding it. Minutes later the planning project's
+  coordinator allocated ids to stop a race between parallel threads: DDD-dec-126 to #60, whose
+  branch (claude/project-thread-22377w) files it too, and DDD-dec-127 to #98. Renamed to
+  DDD-dec-127 before landing, in a later commit; the history is not rewritten. Checked again at
+  the rename: no file and no mention of DDD-dec-127 on any branch of either repository. The
+  error, filing before the allocation, is Claude's.
 
   Weakest point, from proposals.md: "reported" was not defined for a move before this decision.
   It is defined here for the Maturity trigger only. If #97 files a different meaning for the

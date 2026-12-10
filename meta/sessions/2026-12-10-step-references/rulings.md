@@ -16,10 +16,10 @@ Given by a tap on a decision card in the project thread. The card's text, verbat
 
 | # | Ruled | Where it goes |
 |---|---|---|
-| G-1 | Option A: the roadmap board has one card per move, 1 to 4, each moving as its move's register moves | `DDD-dec-126`; a superseding section in `GOVERNANCE.md` above "The two boards" |
-| G-2 | Option A: `Incubating` when a move of the method is reported: it held on a case outside the framework's own data, per a field report | `DDD-dec-126`; a superseding section in `GOVERNANCE.md` above "Repository settings" |
+| G-1 | Option A: the roadmap board has one card per move, 1 to 4, each moving as its move's register moves | `DDD-dec-127`; a superseding section in `GOVERNANCE.md` above "The two boards" |
+| G-2 | Option A: `Incubating` when a move of the method is reported: it held on a case outside the framework's own data, per a field report | `DDD-dec-127`; a superseding section in `GOVERNANCE.md` above "Repository settings" |
 | Q-1 | Leave `what.md` §1.1 | Listed as left in `applications-closure.md` |
 | Q-2 | Bring `README.md`'s quick-start paragraph in line | Changed directly: exposition |
-| Q-3 | One decision, superseding `DDD-dec-81` in part | `DDD-dec-126`, checked free on 81 branches downstream and every branch upstream at 15:35 UTC |
+| Q-3 | One decision, superseding `DDD-dec-81` in part | `DDD-dec-127`. First filed as `DDD-dec-126` after a check at 15:35 UTC; renamed on the coordinator's allocation, because #60's branch files `DDD-dec-126` too (see the decision's notes) |
 
 Then items 4 to 8, and stop at G2.

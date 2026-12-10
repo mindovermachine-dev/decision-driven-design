@@ -129,7 +129,7 @@ at most the descriptor ([`spec/release-format.md`](spec/release-format.md), rule
 ## Repository settings
 
 > **This section supersedes, where they differ, the Maturity row of the table below**
-> (`DDD-dec-126`, ruled 2026-12-10, superseding `DDD-dec-81` in part). The method is one live card
+> (`DDD-dec-127`, ruled 2026-12-10, superseding `DDD-dec-81` in part). The method is one live card
 > in four moves (`DDD-dec-124`), so there is no step 1 to report. The property moves from
 > `Experimental` to `Incubating` when **a move of the method is reported**: it held on a case
 > outside the framework's own data, per a field report. A move that fails on such a case returns to
@@ -182,7 +182,7 @@ ready-to-try session moved to one for that reason and re-signed its earlier comm
 
 ## The two boards
 
-> **This section supersedes, where they differ, the roadmap paragraph below** (`DDD-dec-126`,
+> **This section supersedes, where they differ, the roadmap paragraph below** (`DDD-dec-127`,
 > ruled 2026-12-10, superseding `DDD-dec-81` in part). The method's roadmap holds **one card per
 > move of the live card, 1 to 4**. A card moves as its move's register moves, from proposed to
 > ruled to reported, or back to open. The paragraph below stays as written. Replacing the board's
