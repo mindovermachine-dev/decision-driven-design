@@ -1,0 +1,92 @@
+format: 1
+id: DDD-dec-143
+kind: decision
+statement: |
+  The What names the integrations each act uses, data stores included. It declares them as it declares its targets, and the How binds them; an integration is part of the arrangement and never an axis of an act's address. One kind, sdlc:Integration, with the kinds data-store and service. Each integration is declared once on the thing (keptIn on a bounded context, entity or View; sourcedFrom on a ground-sourced context) and each act's integrations are derived; only an outward call is authored on the command (calls). "Using or going to use" is not stored: in use is the How's report, computed. A quality demand may be located at an integration. The vocabulary and six checks, all warnings, join sdlc edition 2; what.md gains §4.3; DDD-address-33 is filed, projected.
+principal: Emil
+made: |
+  2026-12-10 18:40 UTC, Emil's message in the claude.ai project "Decision Driven Design" (verbatim in meta/sessions/2026-12-10-integrations-per-act/prompt.md and issue #135); and G1 of issue #135 on 2026-12-10 at 19:21 UTC, "Accept all recommendations", chosen on a decision card (recorded in the same session's rulings.md); filed by the integrations-per-act session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Emil's requirement (2026-12-10)
+
+  "So I think for the product framework - we need to have the integrations that a given  act in
+  the act map is using or going to use. Without it we cant build the solution from the
+  specification. And the data store is considered an integration"
+
+  ## Ruled at G1 of #135: every recommendation accepted
+
+  - **Q-1.** The What declares integrations, as DDD-dec-57 declares targets. The How binds them to
+    deployed resources. An integration is never an axis of the act address; on the map it is a
+    lens.
+  - **Q-2.** One kind, sdlc:Integration, with a declared value for its kind: data-store and
+    service. A further kind is added by decision when a case needs it.
+  - **Q-3.** Declared once on the thing: sdlc:keptIn on a bounded context or entity (where its
+    events are kept; an entity's overrides its context's) and on a View; sdlc:sourcedFrom on a
+    ground-sourced bounded context. Each act's integrations are derived. Only an outward call is
+    authored on the command, sdlc:calls.
+  - **Q-4.** "Using or going to use" is not stored. Everything declared is to be used. In use is
+    the How's report (a binding exists, a reporter finds the resource), computed, never stored. A
+    store found with no binding to a declared integration is a candidate escape; a migration is a
+    What change by succession.
+  - **Q-5.** A ground-sourced bounded context names the integrations it arrives through.
+    Admission, permission and vetting stay with the application of DDD-dec-116 (issue #119).
+  - **Q-6.** A quality demand may be located at an integration. A demand over every data store is
+    located at the product and reaches data stores by their kind: a class target, not the general
+    applicability predicate edition 2's F-23 asks for.
+  - **Q-7.** Edition 2 carries it, being untagged at G2.
+  - **Q-8.** The buildability rule is filed as DDD-address-33, projected.
+  - **P-1 to P-9.** As written in proposals.md: the property table (within, integrationKind,
+    provider, contract, technology, purpose), the derivation table, checks I-1 to I-6 as
+    warnings (DDD-dec-113 E-2), the fixture, and the claim.
+
+  ## What is filed
+
+  - applications/sdlc/what.md: §4.3 "The What declares its integrations"; a line in §1.3; §3.6's
+    list of where a demand may be within gains an integration; the source table.
+  - Edition 2 (applications/sdlc/what/edition-2/): the vocabulary block in ontology.ttl; the
+    integration shapes (written in the session as integration-shapes.ttl, placed by the edition's
+    build script after the rule-1 shapes); fixtures/integrations.ttl, merged with the edition's
+    acme fixture; eight plants in check.py; expected-warnings.json, where each pinned example and
+    the edition-2 fixture gain I-1 and I-2 ("not specified"), and nothing else changes.
+  - DDD-address-33, projected.
+
+  ## Found at G2
+
+  - F-1. I-5 as ruled ("a scenario showing the unknown outcome") cannot be stated in edition 2: a
+    scenario has thenEmit and thenReject and no outcome for an outward call. The check is filed as
+    far as it can be stated (a command that calls a service is shown by a scenario); the rest
+    waits on an outcome vocabulary, a successor item.
+
+  ## What is not changed
+
+  - Edition 1, and every pinned example and its vectors.
+  - The How, how.md H-4 (an integration is not a binding target), and the How report of
+    undeclared stores, which is a successor item.
+  - product-cli's definition (issue #77 holds Draft 6). Authoring integrations in product-cli is a
+    successor item.
+  - Canon in the principle repository, and the pin.
+basedOn:
+  - DDD-dec-49
+  - DDD-dec-52
+  - DDD-dec-57
+  - DDD-dec-113
+  - DDD-dec-116
+  - DDD-dec-131
+  - DDD-address-02
+  - DDD-address-03
+notes: |
+  Id. Allocated by the project's coordinator; DDD-dec-143 and DDD-address-33 checked free on every
+  branch of both repositories (92 downstream, 28 upstream) at arrival and again at filing,
+  2026-12-10.
+
+  Stacked. This branch merges #111's branch (edition 2, DDD-dec-131), unlanded at filing; it lands
+  after #111.
+
+  Read, not in basedOn because not on this branch at filing: DDD-dec-135 Q-4 and DDD-address-13
+  (a place, and the arrangement, are not the address; PRs #128, #112); DDD-address-20 (an outward
+  act records unknown; PR #128); DDD-dec-132 (constraint sets; PR #124); #81's P-5 (the act site
+  with the system as a ground axis; PR #134, at G1).
+
+  UNVERIFIED — Emil review: the readings of upstream term:arrangement (an integration as a ground
+  channel or the place of the record), and of how.md H-4 as not forbidding a What declaration of
+  an integration.

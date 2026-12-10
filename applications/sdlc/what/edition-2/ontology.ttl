@@ -550,3 +550,45 @@ sdlc:onDimension a owl:ObjectProperty ; rdfs:label "on dimension" ; rdfs:domain 
 sdlc:comparator a owl:ObjectProperty ; rdfs:label "comparator" ; rdfs:domain sdlc:QualityDemand ; rdfs:range sdlc:Comparator ; dct:source "rule 1" .
 sdlc:demandValue a owl:DatatypeProperty ; rdfs:label "demand value" ; rdfs:domain sdlc:QualityDemand ;
   rdfs:comment "A quantity: one xsd:decimal in the dimension's unit. A set: one value per member." ; dct:source "rule 1" .
+
+#################################################################
+#  Integrations (DDD-dec-143; issue #135; what.md §4.3). [PROPOSED until G2 of #135]
+#
+#  The What declares the integrations its acts use, as it declares its targets (DDD-dec-57); the
+#  How binds each to a deployed resource. An integration is part of the arrangement and never an
+#  axis of the act address. It is declared once on the thing (keptIn, sourcedFrom); each act's
+#  integrations are derived. Only an outward call is authored on the command (calls). "In use" is
+#  not stored: it is the How's report, computed.
+#################################################################
+
+sdlc:Integration a owl:Class ; rdfs:subClassOf sdlc:WhatElement ;
+  rdfs:label "Integration" ;
+  rdfs:comment "Something outside the product's own code that an act reads ground through, keeps state in, or acts on: a data store or another system's service. Declared by the What, bound by the How, never in an act's address. Within a system, or within the product when several systems' acts use it (DDD-dec-143)." ;
+  dct:source "DDD-dec-143" .
+sdlc:IntegrationKind a owl:Class ; rdfs:label "Integration kind" ;
+  rdfs:comment "The sort of an integration. A further sort is added by decision when a case needs it (DDD-dec-143, Q-2)." ;
+  dct:source "DDD-dec-143" .
+sdlc:integrationKindDataStore a sdlc:IntegrationKind ; rdfs:label "data-store" ;
+  rdfs:comment "Holds state at rest that acts keep in it or read from it." .
+sdlc:integrationKindService a sdlc:IntegrationKind ; rdfs:label "service" ;
+  rdfs:comment "Another system's service, reached through its published contract." .
+sdlc:integrationKind a owl:ObjectProperty ; rdfs:label "integration kind" ; rdfs:domain sdlc:Integration ;
+  rdfs:range sdlc:IntegrationKind ; dct:source "DDD-dec-143" .
+sdlc:provider a owl:ObjectProperty ; rdfs:label "provider" ; rdfs:domain sdlc:Integration ;
+  rdfs:comment "Who provides it. Absent: the system it is within. A System of this product, or a string naming an outside owner until DDD-dec-116 O-1 is ruled." ;
+  dct:source "DDD-dec-143" .
+sdlc:contract a owl:DatatypeProperty ; rdfs:label "contract" ; rdfs:domain sdlc:Integration ; rdfs:range xsd:string ;
+  rdfs:comment "A dpp/1 reference to an outside provider's published wire contract at an edition (DDD-dec-116 F-2, condition 1)." ;
+  dct:source "DDD-dec-143" .
+sdlc:technology a owl:DatatypeProperty ; rdfs:label "technology" ; rdfs:domain sdlc:Integration ; rdfs:range xsd:string ;
+  rdfs:comment "Named only where the specification needs it. The deployed resource is never named: that is the How's binding." ;
+  dct:source "DDD-dec-143" .
+sdlc:keptIn a owl:ObjectProperty ; rdfs:label "kept in" ; rdfs:range sdlc:Integration ;
+  rdfs:comment "On a bounded context or an entity: the data store its events are kept in; an entity's overrides its context's. On a View: the data store it is kept in. No rdfs:domain, because three kinds carry it; the shapes say which." ;
+  dct:source "DDD-dec-143" .
+sdlc:sourcedFrom a owl:ObjectProperty ; rdfs:label "sourced from" ; rdfs:domain sdlc:BoundedContext ; rdfs:range sdlc:Integration ;
+  rdfs:comment "A ground-sourced bounded context's channel: the integration its ground arrives through, one or more (DDD-dec-116 F-8; DDD-dec-143, Q-5)." ;
+  dct:source "DDD-dec-143" .
+sdlc:calls a owl:ObjectProperty ; rdfs:label "calls" ; rdfs:domain sdlc:Command ; rdfs:range sdlc:Integration ;
+  rdfs:comment "An outward act: the command acts on another system's service. The only use of an integration authored on an act (DDD-dec-143, Q-3)." ;
+  dct:source "DDD-dec-143" .

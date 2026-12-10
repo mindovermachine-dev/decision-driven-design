@@ -701,6 +701,127 @@ sdlc:Rule1JurisdictionValueShape a sh:NodeShape ;
         $this sdlc:onDimension sdlc:dimensionDataStoreJurisdiction ; sdlc:demandValue ?value .
         FILTER (!regex(str(?value), "^[A-Z]{2}$"))
       }""" ] .
+
+#  The integration shapes (DDD-dec-143; issue #135; what.md §4.3), written by hand.
+#  build-edition-2.py places them after the rule-1 shapes and before the generated closed shapes,
+#  and admits their paths on the kinds they target. Every one is sh:Warning (DDD-dec-113 E-2; G1
+#  P-7). Prefixes are supplied by the build.
+
+#  The integration's own form (P-2).
+sdlc:IntegrationFormShape a sh:NodeShape ;
+  sh:targetClass sdlc:Integration ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:within ; sh:or ( [ sh:class sdlc:System ] [ sh:class sdlc:Product ] ) ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-2: an integration is within a system or the product." ] ;
+  sh:property [ sh:path sdlc:integrationKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:IntegrationKind ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-2: an integration has exactly one declared kind." ] ;
+  sh:property [ sh:path sdlc:provider ; sh:maxCount 1 ; sh:or ( [ sh:class sdlc:System ] [ sh:datatype xsd:string ] ) ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-2: a provider is a system of this product or a string naming an outside owner." ] ;
+  sh:property [ sh:path sdlc:contract ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-2: a contract is one dpp/1 reference." ] ;
+  sh:property [ sh:path sdlc:technology ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-2: at most one technology." ] ;
+  sh:property [ sh:path sdlc:purpose ; sh:maxCount 1 ; sh:severity sh:Warning ] ;
+  sh:property [ sh:path sdlc:succeeds ; sh:class sdlc:Integration ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-4: an integration succeeds an integration (a migration is a What change)." ] .
+
+#  Where things are kept (P-3). keptIn has no rdfs:domain; these three shapes say which kinds carry it.
+sdlc:IntegrationKeptInContextShape a sh:NodeShape ;
+  sh:targetClass sdlc:BoundedContext ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:keptIn ; sh:maxCount 1 ; sh:class sdlc:Integration ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-3: a context's events are kept in at most one integration." ] ;
+  sh:property [ sh:path sdlc:sourcedFrom ; sh:class sdlc:Integration ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-5: a ground-sourced context is sourced from integrations." ] .
+sdlc:IntegrationKeptInEntityShape a sh:NodeShape ;
+  sh:targetClass sdlc:Entity ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:keptIn ; sh:maxCount 1 ; sh:class sdlc:Integration ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-3: an entity's events are kept in at most one integration." ] .
+sdlc:IntegrationKeptInViewShape a sh:NodeShape ;
+  sh:targetClass sdlc:View ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:keptIn ; sh:maxCount 1 ; sh:class sdlc:Integration ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-3: a View is kept in at most one integration." ] .
+sdlc:IntegrationCallsShape a sh:NodeShape ;
+  sh:targetClass sdlc:Command ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:calls ; sh:class sdlc:Integration ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-3: a command calls integrations." ] .
+
+#  A store is a data store; a call is to a service. (Core constraints, not SPARQL: pyshacl refuses a
+#  SPARQL constraint whose text contains "SERVICE", which the value's name does.)
+sdlc:IntegrationStoreKindShape a sh:NodeShape ;
+  sh:targetObjectsOf sdlc:keptIn ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:integrationKind ; sh:hasValue sdlc:integrationKindDataStore ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-3: what a thing is kept in is a data store." ] .
+sdlc:IntegrationCallKindShape a sh:NodeShape ;
+  sh:targetObjectsOf sdlc:calls ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:integrationKind ; sh:hasValue sdlc:integrationKindService ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), P-3: what a command calls is a service." ] .
+
+#  The checks of P-7.
+
+#  I-1: an entity a command targets has a store, directly or through its context.
+sdlc:IntegrationI1Shape a sh:NodeShape ;
+  sh:targetObjectsOf sdlc:targets ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Integrations (§4.3), I-1: an entity a command targets is kept in a data store, directly or through its context (not specified)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS { $this sdlc:keptIn ?s }
+        FILTER NOT EXISTS { $this sdlc:within ?c . ?c sdlc:keptIn ?s }
+      }""" ] .
+
+#  I-2: a View is kept somewhere.
+sdlc:IntegrationI2Shape a sh:NodeShape ;
+  sh:targetClass sdlc:View ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:keptIn ; sh:minCount 1 ; sh:severity sh:Warning ;
+    sh:message "Integrations (§4.3), I-2: a View is kept in a data store (not specified)." ] .
+
+#  I-3: an integration no act or component uses is idle.
+sdlc:IntegrationI3Shape a sh:NodeShape ;
+  sh:targetClass sdlc:Integration ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Integrations (§4.3), I-3: an integration is used: something is kept in it, sourced from it, or calls it (idle)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS { ?x sdlc:keptIn $this }
+        FILTER NOT EXISTS { ?x sdlc:sourcedFrom $this }
+        FILTER NOT EXISTS { ?x sdlc:calls $this }
+      }""" ] .
+
+#  I-4: an outside provider's integration names its published contract.
+sdlc:IntegrationI4Shape a sh:NodeShape ;
+  sh:targetClass sdlc:Integration ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Integrations (§4.3), I-4: an integration with an outside provider carries its contract (DDD-dec-116 F-2, condition 1)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        $this sdlc:provider ?p . FILTER (isLiteral(?p))
+        FILTER NOT EXISTS { $this sdlc:contract ?c }
+      }""" ] .
+
+#  I-5, as far as edition 2 can state it: an outward call is shown by a scenario. That the scenario
+#  shows the unknown outcome needs an outcome vocabulary edition 2 does not have (G2 finding F-1).
+sdlc:IntegrationI5Shape a sh:NodeShape ;
+  sh:targetSubjectsOf sdlc:calls ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Integrations (§4.3), I-5: a command that calls a service is shown by a scenario." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        FILTER NOT EXISTS { ?s a sdlc:Scenario ; sdlc:when ?w . ?w sdlc:command $this }
+      }""" ] .
+
+#  I-6: no context is sourced directly from an outside provider's data store.
+sdlc:IntegrationI6Shape a sh:NodeShape ;
+  sh:targetObjectsOf sdlc:sourcedFrom ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Integrations (§4.3), I-6: a context is not sourced from an outside provider's data store (hard coupling, DDD-dec-116 F-2)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        $this sdlc:integrationKind sdlc:integrationKindDataStore ; sdlc:provider ?p . FILTER (isLiteral(?p))
+      }""" ] .
 #  rdfs:comment and sdlc:within are admitted on every kind. sdlc:WhatElement is abstract and
 #  has the identity shapes, not a closed one: closing it would admit every property.
 
@@ -724,7 +845,9 @@ sdlc:Rule1ClosedBoundedContextShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
   sh:property [ sh:path sdlc:definition ] ;
+  sh:property [ sh:path sdlc:keptIn ] ;
   sh:property [ sh:path sdlc:refounds ] ;
+  sh:property [ sh:path sdlc:sourcedFrom ] ;
   sh:property [ sh:path sdlc:succeeds ] ;
   sh:property [ sh:path sdlc:ubiquitousTerm ] ;
   sh:property [ sh:path sdlc:within ] ;
@@ -735,6 +858,7 @@ sdlc:Rule1ClosedCommandShape a sh:NodeShape ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:calls ] ;
   sh:property [ sh:path sdlc:emits ] ;
   sh:property [ sh:path sdlc:fieldOrder ] ;
   sh:property [ sh:path sdlc:refounds ] ;
@@ -826,6 +950,7 @@ sdlc:Rule1ClosedEntityShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:label ] ;
   sh:property [ sh:path sdlc:definition ] ;
   sh:property [ sh:path sdlc:isAggregateRoot ] ;
+  sh:property [ sh:path sdlc:keptIn ] ;
   sh:property [ sh:path sdlc:refounds ] ;
   sh:property [ sh:path sdlc:succeeds ] ;
   sh:property [ sh:path sdlc:within ] ;
@@ -868,6 +993,21 @@ sdlc:Rule1ClosedFlowShape a sh:NodeShape ;
   sh:property [ sh:path sdlc:succeeds ] ;
   sh:property [ sh:path sdlc:within ] ;
   sh:message "Rule 1 (§7.3): a Flow carries only the properties its kind admits." .
+
+sdlc:Rule1ClosedIntegrationShape a sh:NodeShape ;
+  sh:targetClass sdlc:Integration ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:comment ] ;
+  sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:contract ] ;
+  sh:property [ sh:path sdlc:integrationKind ] ;
+  sh:property [ sh:path sdlc:provider ] ;
+  sh:property [ sh:path sdlc:purpose ] ;
+  sh:property [ sh:path sdlc:refounds ] ;
+  sh:property [ sh:path sdlc:succeeds ] ;
+  sh:property [ sh:path sdlc:technology ] ;
+  sh:property [ sh:path sdlc:within ] ;
+  sh:message "Rule 1 (§7.3): a Integration carries only the properties its kind admits." .
 
 sdlc:Rule1ClosedInteractionShape a sh:NodeShape ;
   sh:targetClass sdlc:Interaction ; sh:severity sh:Warning ;
@@ -1128,6 +1268,7 @@ sdlc:Rule1ClosedViewShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
   sh:property [ sh:path sdlc:hasState ] ;
+  sh:property [ sh:path sdlc:keptIn ] ;
   sh:property [ sh:path sdlc:projects ] ;
   sh:property [ sh:path sdlc:public ] ;
   sh:property [ sh:path sdlc:refounds ] ;
@@ -1181,6 +1322,12 @@ sdlc:Rule1ClosedDimensionShape a sh:NodeShape ;
   sh:property [ sh:path sdlc:quantityKind ] ;
   sh:property [ sh:path sdlc:tighter ] ;
   sh:property [ sh:path sdlc:unit ] ;
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
+
+sdlc:Rule1ClosedIntegrationKindShape a sh:NodeShape ;
+  sh:targetClass sdlc:IntegrationKind ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
   sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedInteractionClassShape a sh:NodeShape ;

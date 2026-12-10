@@ -39,3 +39,8 @@ ruled with the proposals they sit in.
 
 - Edition 2 was untagged at G2: PR #111 open, no tag on any ref. So Q-7 (a) applies, and this
   branch is stacked on #111's branch (`claude/project-thread-19rolv`), as #102 did.
+- Filed: `DDD-dec-143`, `DDD-address-33`. `validate-claims.py` gives `DDD-address-33` a rule-1
+  limb warning ("statement joins ~2 limbs"). The statement is P-9's as ruled; the split is Emil's
+  (S-6).
+- Found F-1: I-5 as ruled cannot be stated in edition 2 (a scenario has no outcome for an outward
+  call). Filed as far as it can be stated; the rest is S-4.

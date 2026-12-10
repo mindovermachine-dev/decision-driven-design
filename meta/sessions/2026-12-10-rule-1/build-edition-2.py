@@ -34,7 +34,12 @@ PREFIXES = """@prefix sdlc: <https://decision-driven-design.dk/ns/sdlc#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 """
-hand_g = Graph().parse(data=PREFIXES + open(os.path.join(os.path.dirname(__file__), "rule1-shapes.ttl"), encoding="utf-8").read(), format="turtle")
+# Hand-written shape files, in order: rule 1's, then the integration shapes of issue #135
+# (DDD-dec-143), added by that session. Their paths are admitted on the kinds they target.
+HAND = [os.path.join(os.path.dirname(__file__), "rule1-shapes.ttl"),
+        os.path.join(ROOT, "meta", "sessions", "2026-12-10-integrations-per-act", "integration-shapes.ttl")]
+hand_text = "\n".join(open(f, encoding="utf-8").read() for f in HAND)
+hand_g = Graph().parse(data=PREFIXES + hand_text, format="turtle")
 
 def paths(g, node):
     """Every direct sh:path under a shape, through sh:property and the logical lists."""
@@ -117,7 +122,7 @@ edit("#  The What — SHACL shapes, sdlc edition 1\n",
 edit('sh:in ( "design-system" "content-store" ) ;',
      'sh:in ( "design-system" "content-store" sdlc:targetKindDesignSystem sdlc:targetKindContentStore ) ;  # edition 2: the declared values beside edition 1\'s strings; strings warn (rule 1), never violate (R-6)')
 edit('$this sdlc:targetKind "content-store" .', '$this sdlc:targetKind ?k . FILTER (?k IN ("content-store", sdlc:targetKindContentStore))')
-hand = open(os.path.join(os.path.dirname(__file__), "rule1-shapes.ttl"), encoding="utf-8").read()
+hand = hand_text
 open(os.path.join(WHAT, "edition-2", "shapes.ttl"), "w", encoding="utf-8").write(
     base.rstrip("\n") + "\n\n" + "\n".join(out[:6]) + "\n" + hand + "\n".join(out[6:]) + "\n")
 
