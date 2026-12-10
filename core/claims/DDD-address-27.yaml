@@ -1,0 +1,49 @@
+format: 1
+id: DDD-address-27
+kind: conceptual
+statement: |
+  A correction is a pull: a holder's rejection of an output at one act-site, the gap between that holder's expected state and the observed one; it lands where the gap runs — against the specified state, a defect; against a specification that is short or wrong, the act or a constraint set, the narrowest that holds; against the map's axes or scope, the map — and where it runs against another holder's expected state, or exposes two specifications in conflict, it lands nowhere and is a conflict for the holders.
+status: projected
+region: |
+  Wherever a map's scope is declared (DDD-address-06) and corrections are recorded against act
+  addresses (DDD-dec-142, Q-7). The four states and their gaps are DDD-address-11's and
+  DDD-address-09's; a correction is the pull sighted when a holder rejects an output. Signers are
+  the decision's (DDD-dec-142), not this claim's.
+
+  An edge case is a ground position at an act-site that no declared tolerance and no matching
+  constraint covers: with DDD-address-14, an act-site whose effective tolerance is unbounded on
+  the dimension the correction names. It is a coverage gap, routed to the act or a set, not the
+  occupant's mistake.
+
+  Where a holder's acceptance does not close for the arrangement (upstream term:closure), the
+  floor is non-zero (term:floor): some of that holder's tolerance stays in a head, and a
+  correction can recur that no constraint states. That is canon's non-zero floor, not a
+  counterexample.
+evidence: []
+falsifier: |
+  A correction that cannot be stated as a gap between a holder's expected state and another of the four states, or that fits none of the routes; or a correction whose holder's acceptance is shown to close for the arrangement and that still recurs and cannot be written as a constraint.
+test: |
+  Route every correction recorded in a mapped case through the routes, starting with the "Corrections" sections of this repository's session records (fifteen read at G1, F-4 of meta/sessions/2026-12-10-revise-from-correction/findings.md) and then the first independent application case; record any correction that needs a further route as a finding.
+breaks: |
+  DDD-dec-142's routes and signers; the step card "revise from a correction"; the meter of DDD-address-28, whose unit is a routed correction.
+owner: none
+changed: 2026-12-10, revise-from-correction session (G1; DDD-dec-142)
+notes: |
+  New on 2026-12-10. Ruled by Emil at G1 of #103 ("Accept all recommendations", 18:39 UTC):
+  P2, P8, Q-2 to Q-4 and Q-6 (meta/sessions/2026-12-10-revise-from-correction/rulings.md). Rests
+  on #103's rulings 2 and 3, on DDD-address-09 and -11, and on DDD-address-14 and -15.
+
+  The issue's three landings were defect, act and constraint set. Its first falsifier ("a
+  correction that fits none of the three landings") fired at G1 on the repository's own record
+  (F-4): corrections to the map, a conflict between two specifications (2026-11-17's R-7 point 7
+  against the validate workflow) and disagreeing holders (K-2, K-3 of 2026-11-18). The map route
+  and the conflict route were added at G1 for them.
+
+  Weakest point: the routes are read from recorded prose, by Claude; no correction has yet been
+  recorded against an address, because the record's vocabulary is G2's (Q-7).
+
+  The validator flags the statement as a rule-1 limb candidate (~4 limbs). It is one proposition,
+  a correction is a pull, with the routes as the cases of where its gap runs; splitting the routes
+  into claims is open for Emil at G2. Not cleared by editing (warnings are candidates).
+
+  Projected, not reported: derived and unexercised.
