@@ -59,3 +59,32 @@ Weakest point: the releases gate needs the tags fetched; a shallow clone fails i
 that are not the session's.
 
 **Result:** held, after `git fetch --force --tags origin`: all gates passed.
+
+## G2 — predictions and a miss
+
+**A miss, recorded first.** The edition-2 check was first run with the pull shapes before this
+section was written. Its result on the four existing graphs matched what `proposals.md` P-4
+("Breaks") had said before it: acme-shop-5 gains warnings for findings 2, 7, 8 and 9. That was
+written before the run, but as a consequence, not as a prediction, so it does not count.
+
+## P-5 — acme-shop-6 and the plants (written before acme-shop-6 was first validated)
+
+acme-shop-6.ttl validates under edition 2 with no violation and no warning. Each of the twelve
+planted defects is caught by its own message and raises no violation. Weakest point: a plant that
+breaks an edition-1 form (a field with no wire name, an interaction with no target) raises a
+violation before it reaches the pull check.
+
+**Result:** acme-shop-6 held at the first run: 0 violations, 0 warnings. Three of the twelve plants
+failed on their first run exactly by the weakest point (new violations: a field with no wire name,
+an interaction with no command, which the plants created). Each plant was rewritten to break only
+the pull's relation; all twelve then caught as warnings with no violation.
+
+## P-6 — expected warnings
+
+`--write-expected` adds exactly nine pull warnings to each of the four existing graphs, the same
+nine on each, and removes none. **Result:** held (9 added, 0 removed, 0 not of the pull, on each).
+
+## P-7 — the full gate
+
+`python3 scripts/ci.py` passes, including `what-e2`. Weakest point: the issue-refs and Basis
+gates run only in CI. **Result:** held locally: all gates passed. CI is recorded in the pull request.

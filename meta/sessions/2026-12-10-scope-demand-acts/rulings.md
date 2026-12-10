@@ -29,7 +29,11 @@ again for G2."
 ## How G2 is done
 
 - Q-6 puts the vocabulary in `applications/sdlc/what/edition-2/`, which exists only on #104's
-  branch. This branch merges `claude/project-thread-19rolv` at `ddc1531` (a merge, not a rebase),
-  and the pull request's base is set to that branch, so its diff is this session's alone.
-- Q-7 puts Draft 6 of `product-definition.md` (P-8) in a second pull request, after this one
-  lands. `DDD-dec-141` files P-8 as ruled; the text changes there.
+  branch. This branch merges `claude/project-thread-19rolv` at `ddc1531` (a merge, not a rebase;
+  one conflict, `what.md`'s basis line, resolved by keeping both `DDD-dec-125` and `DDD-dec-131`).
+  The pull request's base stays `main`, because #104's branch does not hold `4439825`: until #111
+  lands, the pull request shows #111's commits too. It lands after #111.
+- Q-7 puts the definition's next draft (P-8) in a second pull request, after this one lands.
+  `DDD-dec-141` files P-8 as ruled; the text changes there. The coordinator reported at 18:39 UTC
+  that #77 (PR #133) is writing Draft 6, so this session's draft will be the one after it,
+  rebased on #133, and not also Draft 6.
