@@ -174,7 +174,7 @@ The other option, **leave it to the superseding sections**, changes nothing and 
 
 | Id | Kind | Holds | Status |
 |---|---|---|---|
-| `DDD-dec-126` | Decision | R-1 to R-10 as Q-1 rules them, the G1 rulings on P-a to P-g, and the live card's change by supersession. `basedOn`: `DDD-dec-124`, `DDD-dec-122`, `DDD-address-01`, `-06`, `DDD-ground-06`, `DDD-frame-01` | Ruled at G1; ratified by the merge |
+| `DDD-dec-128` | Decision | R-1 to R-10 as Q-1 rules them, the G1 rulings on P-a to P-g, and the live card's change by supersession. `basedOn`: `DDD-dec-124`, `DDD-dec-122`, `DDD-address-01`, `-06`, `DDD-ground-06`, `DDD-frame-01` | Ruled at G1; ratified by the merge |
 | `DDD-address-12` | Claim | P-b: an act reads the thing as it stands before it changes it, unless the tolerance is stated elsewhere; its outcome is ground for later acts. Test: P-b's falsifier | Projected |
 | `DDD-address-13` | Claim | P-d: an act's address is its position on declared axes that answer five of `DDD-frame-01`'s six questions, all but the arrangement, which is varied at a fixed address. Test: P-d's falsifier | Projected |
 
@@ -182,7 +182,7 @@ P-a, P-c, P-e, P-f and P-g go on the card as method, `[PROPOSED]`, filed by the 
 
 A successor item names R-9 and R-10 for the upstream repository: whether the derivation of axes from the tuple is actor-general, and so canon there (with Q-5's missing `term:task`).
 
-`DDD-dec-126`, `DDD-address-12` and `-13` were free by file on every branch of both repositories when this was written (`predictions.md`, P-2.5). Three other threads started today name `DDD-dec-126` as the next free id in their session records (for #60, #98 and #99), and none has filed it. The id is taken at filing, after the check runs again; if another thread files first, this decision takes the next free one.
+Decision ids are allocated by the project's coordinator to stop the race between parallel threads (2026-12-10, 15:35 UTC): `DDD-dec-126` to #60, `DDD-dec-127` to #98, and `DDD-dec-128` to this issue. `DDD-dec-128`, `DDD-address-12` and `-13` were free by file on every branch of both repositories when this was written. The check runs again at filing.
 
 **Rests on.** `meta/way-of-working.md` (the claim and decision layers). `DDD-dec-124` (the precedent: one decision, the card changed by supersession).
 
