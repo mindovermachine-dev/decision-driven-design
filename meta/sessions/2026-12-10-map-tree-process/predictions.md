@@ -1,0 +1,27 @@
+# Predictions
+
+Each prediction is written and committed before its operation runs. The result is recorded against it afterwards, and a miss is kept as a miss. These were written after reading the issue, the live card on #90's branch, `DDD-address-06` to `-08` and `-12`, and the acme data, and before writing the record, the proposals or any probe.
+
+## Operation 1 — the session record (deliverable 1)
+
+Written from the issue body, the live card at `1c0d31a`, and canon at `v5.15.2`. Nothing outside `meta/sessions/2026-12-10-map-tree-process/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-1.1 | The issue holds Emil's rulings of 2026-11-21 as Claude's drafting, not his words, except where it quotes him. The record carries them as the issue states them and asks him to confirm at G1 | |
+| P-1.2 | No record of the SDLC trial of 2026-11-21 exists on any branch of this repository | |
+| P-1.3 | Deliverable 2a's "difference between the act's scope and the map's scope" is already filed by #90 (`DDD-address-12`'s region and the live card's "Two scopes"), so 2a reduces to map and tree | |
+| P-1.4 | Ruling 3 differs from `DDD-address-08` in more than the limit ruling 4 names: `DDD-address-08` fixes the view by norths and calls a bound optional, and ruling 3 fixes it by one act | |
+
+## Operation 2 — the proposals (deliverable 2) and one probe
+
+Written after operation 1. The probe reads the acme data (`applications/pdlc/graph/acts.ttl`, `applications/sdlc/acts/acts.ttl`) and changes none of it. Nothing under `core/`, `method/`, `applications/` or `README.md` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-2.1 | If a composite act's readings are taken as the readings its children take from outside it, both per-tree checks of ruling 2 pass on every tree by construction. They have content only where the parent's readings are declared before it is decomposed. This is the weakest point of proposal b | |
+| P-2.2 | Run on the SDLC tree in the acme data, with the parent's readings derived, the per-tree checks find nothing. The scope check finds at least one reading that leaves the tree for the edge of the How owner's map: o1b's reading of oC | |
+| P-2.3 | The How owner's map's scope cuts the SDLC tree in at least one place inside it: "approve" (o10), held by the locus owner | |
+| P-2.4 | The live card's trace makes every reading from outside the map's scope a pull. "A cut is a handoff" makes some of those not pulls. The two meet only if the same crossing is a pull in the map and a handoff in the process view | |
+| P-2.5 | Of `DDD-dec-130`'s evaluation items (#99, PR #110), T-9 (composites and seams) can be taken into the card by this issue. T-10 (the records beside the map) and T-11 cannot | |
+| P-2.6 | `DDD-dec-134` and `DDD-address-15` are still free on every branch of both repositories when the proposals are written | |
