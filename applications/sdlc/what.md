@@ -4,7 +4,7 @@
 reader: architects, developers and product owners specifying a software product, and the people and agents who build or check software against that specification
 act: write a product's What, change it by decision, and hand it to the people and agents who realise it and check against it
 pin: v5.15.2
-basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113]
+basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-126]
 status: current
 supersedes: 84aa466:applications/sdlc/what.md
 -->
@@ -312,6 +312,17 @@ patterns are checked by it". *Who* acts through the channel is a separate edge, 
 the subject kind the trigger acts as. The source called this edge `acts_as`. The subject's nature
 must be one the source admits: `user` → human, `automated` → process, `external` → external.
 
+**Push or pull is How.** A trigger with source `external` records that a fact arrives from outside
+the product's systems. Which side opens the connection is transport, and the How binds it.
+- A source outside the product with no What of its own, such as a registry the product polls, is
+  an external subject kind. Its data enters through an external trigger that acts as that kind.
+- If the data passes §3.1's test for reference data, it is reference data instead, and the
+  source is its declared provenance.
+- A Translation's source is always a system with a What. A source that publishes state, not
+  events, is not one.
+- A Decider is pure (§3.3), so a reading taken from an outside source for a decision arrives on
+  the command as a parameter. It is recorded with the ground it was read over.
+
 *In Acme Shop:* the triggers for Place order and Refund order have source `user` and act as the
 subject kind Customer.
 
@@ -436,6 +447,11 @@ A system is a surface: one way the product is used. It carries:
 
 It owns its page graph, its flows, its UI steps and its triggers. "A flow belongs to exactly one
 system; the behaviour it invokes is shared by all systems referencing that domain".
+
+**Every trigger is within one system, whatever its source.** An external trigger is within the
+system that receives the call. Two systems that receive the same outside call each declare their
+own trigger. The command a trigger issues stays the domain's: the trigger is the system's surface
+onto it.
 System-specific quality demands are within the system (§3.6).
 
 > **System identity is What; deployment identity is How.** … The What says "Acme Shop is a
@@ -607,7 +623,8 @@ How.
 
 **The subject kind.**
 - **Nature.** It has exactly one: `human` (acts through a UI step), `process` (through an
-  automated trigger) or `external` (an outside system through an API call). Nature is a closed
+  automated trigger) or `external` (an outside system, whichever side opens the
+  connection). Nature is a closed
   vocabulary, "*not* a role".
 - **Claims.** It carries typed claims. A claim may be set-valued, and may draw its values from
   reference data.
@@ -971,16 +988,16 @@ merged.
 | §2.3 | `DDD-dec-63` §6; the canonical form: `DDD-dec-73` (Round 3), superseding `DDD-dec-63`. Ontology not hashed: `DDD-dec-113` E-1. Second implementation: successor item M-12 (`DDD-dec-73`). Varve's reproduction: `DDD-dec-113` E-3 |
 | §3, §3.0, §3.0.1 | PF §3, §3.0, §3.0.1. Direction struck: `DDD-dec-42`; PF §7.3. Second genesis: `DDD-dec-46`. Value-anchoring was PF §6/§7 |
 | §3.1 | PF §3.1, §3.2.0 (datatypes). Every box says what it is: `DDD-dec-113` E-7. Context mapping direction: `DDD-dec-113` E-8. Data conformance: PF §13; `DDD-dec-44` |
-| §3.2, §3.2.0 | PF §3.2, §3.2.0. Trigger source and subject: move Round 1, Q-1 and Q-5; PF v1.11.0 §3.2.0. Slices and work units: PF §5 |
+| §3.2, §3.2.0 | PF §3.2, §3.2.0. Trigger source and subject: move Round 1, Q-1 and Q-5; PF v1.11.0 §3.2.0. Push or pull is How: `DDD-dec-126` Q-C2. Slices and work units: PF §5 |
 | §3.2.1 | PF §3.2.1; offered to: Q-1, Q-5, PF v1.11.0 §3.2.1. Concrete controls: `DDD-dec-57`. The reification rule (PF §4.5) is not the What's: `DDD-dec-45` |
 | §3.2.2 | PF §3.2.2. The open point: how.md §6 |
 | §3.2.3 | PF §3.2.3. Criteria not re-minted: `DDD-dec-63` §4. Attestations: `DDD-dec-52`; held by the authority profile (move Round 1, Q-4) |
-| §3.2.4, §3.2.5 | PF §3.2.4, §3.2.5 |
+| §3.2.4, §3.2.5 | PF §3.2.4, §3.2.5. Every trigger within one system: `DDD-dec-126` Q-C1 |
 | §3.3 | PF v1.11.0 §3.3 (signature: Q-1; subject: Q-5); PF §3.3 (scenarios; pure core, PF §4.2) |
 | §3.4 | PF §3.4, PF v1.11.0 §3.4 (Q-5). The checks in `shapes.ttl`: `DDD-dec-113` E-4 |
 | §3.5 | PF §3.5; title `DDD-dec-64` P-5. Oracle conformance was PF §6.3 |
 | §3.6 | PF §3.6; Kind 1 wiring how.md §4.2, H-9 |
-| §3.7 | PF v1.11.0 §3.7, adopted by move Round 1, Q-1 and Q-5. Second authority: `DDD-dec-46`, `DDD-dec-47`. The checks in `shapes.ttl`: `DDD-dec-113` E-4 |
+| §3.7 | PF v1.11.0 §3.7, adopted by move Round 1, Q-1 and Q-5. `external` whichever side opens the connection: `DDD-dec-126` Q-C2. Second authority: `DDD-dec-46`, `DDD-dec-47`. The checks in `shapes.ttl`: `DDD-dec-113` E-4 |
 | §4.1 | `DDD-dec-57`; `DDD-dec-64` P-4. `pf:` classes: Q-3 |
 | §4.2 | `DDD-dec-45`; content as How bindings `DDD-dec-57`; coverage `DDD-dec-58` |
 | §5 | `DDD-dec-44`, `DDD-dec-46`, `DDD-dec-43` |
