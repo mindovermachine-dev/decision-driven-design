@@ -5,7 +5,7 @@ statement: |
   Eight rulings that product-cli's definition needs before its order of work can run from step 1 to step 8. (1) The definition is reworked to DDD-dec-117 in two stages: now, the draft log stays its own dpp/1 system, adoption is an acceptance under a grant, product init founds the genesis grant for the author, the agent surface keeps no adopt verb, and the tool signs through the author's own signer and stores no key material; later, roles and scopes over decision kinds. (2) Field, interaction, state annotation, content key, context of use and declared target gain domain new kinds; an AIO, a WCAG criterion, an attestation, the page graph and the system root gain none. (3) The logic media type is the examples' YAML, unchanged, as application/yaml: a strict subset read by a parser written in the tool, with a closed expression grammar. (4) The tool's dotted member is dk.decision-driven-design.product-cli; the canonical document's format IRI is owned by decision-driven-design; the draft log's system is minted at init; identities in by follow the authority profile. (5) Wire names in the lift are kebab-case for commands, events, invariants and subject kinds and snake_case for fields and claims, and a collision is refused. (6) The workbench's graph layout is computed in the host, and its HTTP reads are not under read-forever. (7) product-cli records its departures from the SDLC and amends its ADR-0014 for a chained run (sdlc.md O-9). (8) An adopter may not register AIOs in edition 1.
 principal: Emil
 made: |
-  2026-12-08, 14:41 Europe/Berlin, in a claude.ai project conversation (message M-5, verbatim in meta/sessions/2026-12-08-product-cli-run-rulings/prompt.md), accepting the eight recommendations Claude gave in answer to M-4, recorded at meta/sessions/2026-12-08-product-cli-run-rulings/rulings.md as R-1 to R-8; Emil's landing of the branch is the ratification act
+  2026-12-08, 14:41 Europe/Berlin, in a claude.ai project conversation (message M-5, verbatim in meta/sessions/2026-12-08-product-cli-run-rulings/prompt.md), accepting the eight recommendations Claude gave in answer to M-4, recorded at meta/sessions/2026-12-08-product-cli-run-rulings/rulings.md as R-1 to R-8; Emil's landing of the branch is the ratification act. Amended 2026-12-10 before landing, in a claude.ai project thread (verbatim in meta/sessions/2026-12-10-product-cli-run-landing/prompt.md), on the three points this decision had left for Emil's review: Emil asked for recommendations and for the branch to be landed, and his approval of the amended head is the ratification act
 resolution: |
   ## The ruling
 
@@ -68,6 +68,21 @@ resolution: |
   ## R-8. Adopter-registered AIOs.
 
   No, for edition 1. The base set stays at ten.
+
+  ## Amended 2026-12-10: the three points left for review.
+
+  - **A-1. DDD-dec-117 already meant it.** DDD-dec-117 superseded product-cli's D1.11, whose
+    words were that the tool "holds no key and no grant, offers no acceptance under a grant". An
+    acceptance under a grant is held only by a log that claims the authority profile. So the
+    clause DDD-dec-91 carries from DDD-dec-72, that the draft log "never" claims the profile,
+    was overridden by DDD-dec-117 on 2026-11-08, and R-1 states the first stage of what 117
+    ruled. DDD-dec-91 stays in force for the re-pin, which is its ruling.
+  - **A-2. One founding per log.** A genesis founds its own log, not the product. The draft
+    log's genesis founds the draft log, and Writ's founds Writ's log, each naming the same P.
+    authority.md §2.2's "a second founding in the same log is refused" is the whole rule. Force
+    stays local to each log (§4.1, A13), so neither founding confers anything in the other.
+  - **A-3. One pull request.** R-1 to R-8 land together. Most of what the run cites rests on
+    R-1, and splitting it would buy nothing.
 basedOn:
   - DDD-dec-117
   - DDD-dec-86
@@ -77,6 +92,7 @@ basedOn:
   - DDD-dec-57
   - DDD-dec-113
   - DDD-dec-115
+
 notes: |
   What each basis carries. DDD-dec-117: product-cli carries grants and roles (R-1). DDD-dec-86:
   the authority profile's records, the acceptance and the genesis among them (R-1). DDD-dec-91:
@@ -86,17 +102,12 @@ notes: |
   DDD-dec-113: edition 1, whose pinned example carries the logic digests (R-3, R-8). DDD-dec-115:
   the SDLC, whose §19 holds O-9 (R-7).
 
-  A departure from a clause, not a supersession. DDD-dec-91 carries from DDD-dec-72 that the
-  draft log never claims the authority profile. R-1 makes adoption an acceptance under a grant,
-  which only a log claiming the profile can hold. Whether DDD-dec-117's "the same grants and
-  roles as the other systems" already meant that, or whether this decision is the first to say
-  it, is not settled by either text. UNVERIFIED — Emil review.
+  DDD-dec-91's clause, overridden by DDD-dec-117 and not superseded here. DDD-dec-91 carries
+  from DDD-dec-72 that the draft log never claims the authority profile. A-1 reads DDD-dec-117
+  as having overridden that clause, the way 117 named D1.11 without a supersedes field, so no
+  supersedes edge to DDD-dec-91 is added: its ruling, the re-pin, stands.
 
-  Two foundings over one product. authority.md §2.2 founds one genesis per log, naming the
-  product IRI P. Under R-1 the draft log founds a genesis for P, and Writ's log founds one for
-  the same P. authority.md §4.1 and property A13 keep force local to each log, so neither
-  confers force in the other. Whether the profile means that to be allowed is not ruled.
-  UNVERIFIED — Emil review.
+  Two foundings over one product: ruled by A-2.
 
   The signer rule is Claude's design, accepted by Emil; it is not a reading of authority.md §5.3,
   which binds keys per product and says nothing about where a key is kept.
