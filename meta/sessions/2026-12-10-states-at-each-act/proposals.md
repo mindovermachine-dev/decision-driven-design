@@ -15,7 +15,7 @@ Each can be answered in a line. The recommended answer comes first.
 | Q-1 | **The record.** `rulings.md` holds R-1 to R-3 in the issue's wording, which Claude drafted from your rulings of 21 November. Does that wording stand as the record of your rulings? | Yes, as drafted. Give your own words for any that it gets wrong | Whether the decision at G2 can quote the issue's wording as yours |
 | Q-2 | **Two senses of "expected"** (F-1). `DDD-address-11` defines expected as the tolerance each holder holds: what they require. R-3 says that before production everything is "only ever expected". Read on its face, that is what a check shows on input we chose: a prediction. Which reading? | **`DDD-address-11`'s, unchanged.** A check before production is a holder's expected, written down as an assertion, run over a copy of the world on input we chose. Its green result says the specified thing meets that expected on the copy. It is not an observation of the system. So R-3 reads: before production, we can only compare specified against expected; we cannot observe. This also agrees with #88's G1 (Q-5): while a map is made, only specified against expected can be read | Whether the four states stay four. The other reading makes "predicted" a fifth state, which is `DDD-address-11`'s falsifier |
 | Q-3 | **Which thing R-3 is about** (F-2). R-3 says "the system". At "write code" (o5), the first reading is the code on `main`, read before production (`DDD-address-12`). Is the code observed there, or only expected? | **R-3 is about the running system, not about an artifact.** The code is the complete outcome of earlier acts. Whoever reads it observes it, wherever they read it. The system's behaviour is the outcome of running that code on the world's input, and that is observed only in production. Each state is always read *about* a named thing, and the card says which | Whether the first reading is an observation, and what "about which thing" in the issue means |
-| Q-4 | **Where software's reading of observed is filed.** The issue proposes it "beside `DDD-address-11`, not as a change to it". As a claim of its own, as a note appended to `DDD-address-11`, or as a section of `production-as-ground.md`? | **A claim of its own, `DDD-address-17`, scoped to software, projected, plus a short note appended to `DDD-address-11` that points to it.** `production-as-ground.md` is cited, not edited | Whether the narrowing has a falsifier of its own |
+| Q-4 | **Where software's reading of observed is filed.** The issue proposes it "beside `DDD-address-11`, not as a change to it". As a claim of its own, as a note appended to `DDD-address-11`, or as a section of `production-as-ground.md`? | **A claim of its own, `DDD-address-18`, scoped to software, projected, plus a short note appended to `DDD-address-11` that points to it.** `production-as-ground.md` is cited, not edited | Whether the narrowing has a falsifier of its own |
 | Q-5 | **No term for environment upstream** (F-6). R-2 says the definition holds outside software, so it is actor-general. Upstream canon is out of this issue's scope. Is a successor item for the principle repository enough? | Yes, as #90 did for `DDD-address-13` (its S-2) | Whether G2 drafts an upstream issue |
 
 ## Part B. The proposals
@@ -73,7 +73,7 @@ For o5, two rows as they would read:
 
 **What it breaks.** Move 1 gains a line: if the map's acts read the same thing in different places, declare where as an axis. Retry cost is not the only cause of environments. Confidentiality and regulation make them too, which is why the definition keeps R-2's "and to whom" and the note claims only a tendency.
 
-**Filed as.** `DDD-address-16`, projected, region actor-general (R-2 says it holds outside software). A successor item for the principle repository (Q-5).
+**Filed as.** `DDD-address-17`, projected, region actor-general (R-2 says it holds outside software). A successor item for the principle repository (Q-5).
 
 ### P-c. Observed in software
 
@@ -103,7 +103,7 @@ For o5 and the acme shop: o7's fast checks read the branch head, and o9's requir
 
 **What it breaks.** The pull statement's Observed field gains a reading in software: before production, it says "not observed", whatever the checks show. The live card's gaps table is read with it. #82's grid of a finished map reads the same line.
 
-**Filed as.** `DDD-address-17`, projected, region software, with a note appended to `DDD-address-11` that points to it (Q-4).
+**Filed as.** `DDD-address-18`, projected, region software, with a note appended to `DDD-address-11` that points to it (Q-4).
 
 ### P-d. Accept the very thing that will land
 
@@ -126,8 +126,8 @@ For the acme shop: o10 approves a SHA, and o12 fast-forwards `main` to that SHA.
 | What | Where |
 |---|---|
 | `DDD-dec-133` | The decision: R-1 to R-3 quoted, the G1 rulings, and what is filed. `DDD-dec-132` is #102's by the coordinator's allocation; both are checked again across every branch of both repositories at filing |
-| `DDD-address-16` | An environment (P-b), projected |
-| `DDD-address-17` | Observed in software (P-c), projected |
+| `DDD-address-17` | An environment (P-b), projected |
+| `DDD-address-18` | Observed in software (P-c), projected |
 | `DDD-address-11` | A note appended: the name "specification fidelity" and its credit (P-a), and the pointer to `-15`. Statement, falsifier and credits not reworded |
 | The live card | One new superseding section, "Amended `[PROPOSED]`: the four states at each act", below #90's. Two new sections after "The readings check": "The four states at each act" and "Environments". The canon table gains `-14` and `-15`. Nothing #92 names is touched |
 | The worked example | "Write code" (o5) gains the State, About and Where columns, as a new subsection after #90's, without rewording it. The draughtsman's spare sheet is the contrast |
