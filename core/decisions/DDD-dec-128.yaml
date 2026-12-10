@@ -1,0 +1,110 @@
+format: 1
+id: DDD-dec-128
+kind: decision
+statement: |
+  An act is described fully when its readings are written down with their sources and checked: the live card method/make-an-act-map.md gains, by supersession and as [PROPOSED] method, the act's scope (A-5) and its material (A-6) in group A; the three in order (the thing as it stands, the change we choose, the thing as changed); six rules for readings, whose test is upstream's admission test; the six questions of DDD-frame-01's tuple as the source of ground axes; and the readings check, run at the end of move 2 as the context specification for whoever occupies the act. The live card also carries the pull statement's form and its gaps table, copied verbatim from step 1's card, and names where the content of steps 1 and 1b went. Two claims are filed, DDD-address-12 and DDD-address-13, both projected.
+principal: Emil
+made: |
+  2026-11-20, in the planning project, rulings R-1 to R-10 of the trial of the four moves on an SDLC act map (as issue #90 states them, verbatim in meta/sessions/2026-12-10-describe-an-act/prompt.md and rulings.md); 2026-11-24, the ruling that the live card's two defects "go into #90"; and G1 of issue #90 on 2026-12-10 at 15:35 UTC, "Accept all recommendations and yes file rhe issues" (verbatim in the same rulings.md); filed by the describing-an-act session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-20 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** Move 3 identifies the act's readings first, and then traces them.
+  - **R-2.** "Change locus" makes no sense to humans. Its plain name is "what we act on".
+  - **R-3.** Acts can always be decomposed, so there is no smallest thing to act on. What we act
+    on is therefore a scope: "we scope what we act on".
+  - **R-4.** Ground is not the change locus. The declared axes are the ground we read in order to
+    act on the change locus.
+  - **R-5.** We must read what we want to change. In order: the thing as it stands (ground,
+    read), the change we choose (the act's decision), the thing as changed (ground for later
+    acts). The act's scope bounds all three. The act's own change locus is the fixed first
+    reading.
+  - **R-6.** We never replace without reading, unless the tolerance is stated elsewhere.
+  - **R-7.** Code has material: the language.
+  - **R-8.** The readings list is the context specification for whoever occupies the act. It is
+    what shows that something is missing.
+  - **R-9.** Ground axes are derived from the six members of DDD-frame-01's tuple, one question
+    each.
+  - **R-10.** The address is the five without the occupant. The arrangement is what is varied at
+    a fixed address.
+
+  ## Ruled at G1 of #90, 2026-12-10: every recommendation accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-10 stands as the record.
+  - **Q-2.** The address answers five questions, every member but the arrangement. The readings
+    check asks all six, and only the arrangement may answer "none".
+  - **Q-3.** R-10 takes the whole arrangement out of the address, not only the occupant.
+  - **Q-4.** "Change locus" holds in two senses at two layers: the coordinate a change moves, in
+    the filed SDLC and PDLC data, and the thing an act acts on, in R-2 to R-5. The card uses
+    "what we act on" for the second. The filed axis is not changed.
+  - **Q-5.** Upstream's missing term for task is a successor item. No upstream issue is opened.
+  - **P-a.** The act's scope, always qualified against the map's scope; field A-5.
+  - **P-b.** The three in order, plain names first, bounded by R-6. Filed as DDD-address-12.
+  - **P-c.** Six rules for readings, the test being upstream term:admission-test; material as
+    field A-6; reading before replaced by checking after only where an acceptance predicate run
+    after the act states the tolerance.
+  - **P-d.** The six questions as the source of axes; each axis lists the questions it answers.
+    Filed as DDD-address-13. Its open point on lc:authorityRead was not a recommendation and is
+    not ruled.
+  - **P-e.** The readings check, with plain answers supplied, fetchable and missing mapped to
+    upstream term:delivery, term:undelivered and DDD-ground-02, at the end of move 2.
+  - **P-f.** The pull statement's form and gaps table carried on the live card, verbatim.
+  - **P-g.** The live card names where steps 1 and 1b went, from their own superseding sections.
+  - **P-h.** This decision and the two claims.
+
+  ## What is filed
+
+  - A superseding section at the top of method/make-an-act-map.md, and new sections below the
+    card's existing text: the act's scope and the three in order, readings, the six questions,
+    the readings check, the pull statement, where the numbered cards went, and a worked example,
+    "write code" in the acme shop through the four moves, with a carpenter carving a chair as the
+    contrast case. Nothing in the card's existing text is reworded.
+  - A paragraph above DDD-dec-124's superseding section on step 1's card, saying the live card
+    now carries the pull statement. Nothing below it is reworded.
+  - DDD-address-12 and DDD-address-13, projected.
+  - This session's row in meta/sessions/README.md.
+
+  ## What is not changed
+
+  - No other claim, and no act or lifecycle data under applications/. What the worked example
+    finds on that data is recorded for #95.
+  - Canon in the principle repository, and the pin.
+  - The method plugin. It reads at the tag v0.8.0. Under DDD-dec-121, the method release that
+    carries this re-pins it in the same change; that release is not cut here.
+
+  ## Relation to earlier decisions
+
+  - **Amends DDD-dec-124 in part,** by addition: group A gains A-5 and A-6, and move 2's exit
+    check gains the readings check. The four moves, their order and their register stand.
+  - **Carries DDD-dec-122's pull statement** onto the live card, verbatim, at its register,
+    [PROPOSED].
+  - **Supersedes** no decision by the supersedes field.
+basedOn:
+  - DDD-dec-124
+  - DDD-dec-122
+  - DDD-dec-121
+  - DDD-address-01
+  - DDD-address-06
+  - DDD-address-07
+  - DDD-address-12
+  - DDD-address-13
+  - DDD-ground-02
+  - DDD-ground-06
+  - DDD-frame-01
+  - DDD-delivery-01
+  - DDD-delivery-02
+notes: |
+  Id. Allocated across the parallel threads of 2026-12-10 by the project's coordinator (126 to
+  #60, 127 to #98, 128 to #90), and checked by file on every branch of both repositories before
+  filing.
+
+  Register. Every part of the method filed here is [PROPOSED]. The trial behind it used the
+  framework's own data; under the G2 ruling on P-10 of the #88 session, a move leaves [PROPOSED]
+  only on a field report from a case outside the framework's own data.
+
+  Upstream terms read at v5.15.2: term:admission-test, term:tolerance, term:arrangement,
+  term:act-address, term:actor (settled); term:delivery and term:undelivered (draft). The
+  readings check rests on two draft terms, and the card says so.
+
+  Open, UNVERIFIED — Emil review: whether lc:authorityRead answers one of the six questions
+  (DDD-address-13's notes); what the example's findings change in the SDLC data (#95).

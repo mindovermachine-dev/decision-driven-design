@@ -1,0 +1,43 @@
+format: 1
+id: DDD-address-13
+kind: conceptual
+statement: |
+  An act's address is its position on declared ground axes that together answer five members of DDD-frame-01's tuple, task, ground, acceptance relation, tolerance and assurance, and never the arrangement.
+status: projected
+region: |
+  Every declaration of ground axes for an act map (DDD-address-06, -07). One question per member,
+  asked at the act: task, what do we act on and to what end; ground, what do we read to decide;
+  acceptance relation, what settles whether the outcome is acceptable; tolerance, where is the
+  acceptable deviation stated; assurance, how sure must we be and how is that shown; arrangement,
+  who or what produces it and through which checks. The arrangement, in the whole of upstream
+  term:arrangement and not only its executor, is what is varied at a fixed address (2026-11-20
+  R-10). An axis may answer more than one question: it answers a question if two positions on it
+  give two different answers to it, all else held. A question that no declared axis answers is a
+  finding for the map's scope: an axis is missing. This refines DDD-ground-06 (the occupant is
+  not in the address) to the whole arrangement.
+evidence: []
+falsifier: |
+  Two act occurrences at one position on axes that answer all five questions, under the same arrangement, that the decisions in force govern differently; or a declared axis that answers none of the six questions and still separates act sites that decisions govern differently.
+test: |
+  For each mapped case, list each declared axis with the questions it answers, and look for a pair of occurrences that the five do not separate and governance does, or an axis outside the six that governance needs. Starting with the SDLC map's three axes, where lc:authorityRead is the first candidate.
+breaks: |
+  Move 1 of method/make-an-act-map.md, which gains a source for its axes (DDD-dec-128); DDD-ground-06's region, which this refines; and every filed map whose axes leave a question unanswered, the SDLC map first (no axis answers tolerance or assurance).
+owner: none
+changed: 2026-12-10, describing an act fully session (G1; DDD-dec-128)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-20 in the planning project: R-9 and R-10 as issue
+  #90 states them (meta/sessions/2026-12-10-describe-an-act/rulings.md), and filed at G1 on
+  2026-12-10 ("Accept all recommendations"), proposal P-d with Q-2 and Q-3 answered as
+  recommended: the five are every member but the arrangement, and R-10 takes the whole
+  arrangement out of the address.
+
+  Pinned upstream at v5.15.2: DDD-frame-01 (projected), DDD-ground-06 (projected),
+  term:arrangement and term:act-address. Upstream registers no term for task and none for
+  acceptance relation (only term:acceptance-predicate); noted, not worked around (G1 Q-5).
+
+  Whether the derivation of axes from the tuple is actor-general, and so canon upstream, is a
+  successor item of the session, not a change to upstream.
+
+  Open, UNVERIFIED — Emil review: whether the SDLC data's lc:authorityRead answers one of the
+  six. Read here as answering none directly (it answers who may act, part of the arrangement's
+  accountable principal), which would make it the falsifier's second limb. Not ruled at G1.

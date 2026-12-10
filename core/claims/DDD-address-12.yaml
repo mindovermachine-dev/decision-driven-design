@@ -1,0 +1,43 @@
+format: 1
+id: DDD-address-12
+kind: conceptual
+statement: |
+  An act reads the thing it acts on, as it stands within the act's scope, before it changes it, unless the tolerance the change must meet is stated elsewhere.
+status: projected
+region: |
+  Every act whose act's scope is not empty: what the act acts on, bounded, since acts can always
+  be decomposed and there is no smallest thing to act on (2026-11-20 R-3). The act's scope is not
+  the map's scope (DDD-address-06): the map's scope is a set of decisions, the act's scope a
+  bound on what is acted on. Read in three in order (R-5): the thing as it stands, which is
+  ground and the act's first reading; the change we choose, which is the act's decision; and the
+  thing as changed, which is ground for later acts through DDD-address-01. "Stated elsewhere"
+  (R-6) means an acceptance predicate that states the tolerance and runs after the act, as a
+  test does for code rewritten until it passes, or a redeployment from scratch whose declaration
+  states the whole of what is to stand. Where the predicate states only part of the tolerance,
+  replacing without reading leaves the rest judgement-mediated (upstream term:closure).
+evidence: []
+falsifier: |
+  An act that changes something it never read, whose tolerance is stated nowhere else, and that lands within tolerance as often as acts at the same address that read it first.
+test: |
+  Counterexample hunt over the act descriptions of each mapped case: for every act with a non-empty act's scope, whether its readings list holds the thing as it stands, and where it does not, whether an acceptance predicate run after the act states the tolerance. Starting with the first independent application case.
+breaks: |
+  The act description's first reading (method/make-an-act-map.md, from DDD-dec-128), and every act on a filed map whose act's scope is not empty and whose data declares no reading of the thing it acts on.
+owner: none
+changed: 2026-12-10, describing an act fully session (G1; DDD-dec-128)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-20 in the planning project: R-3, R-5 and R-6 as
+  issue #90 states them (meta/sessions/2026-12-10-describe-an-act/rulings.md), and filed at G1 on
+  2026-12-10 ("Accept all recommendations"), proposal P-b.
+
+  Arithmetic and modelling kept apart: that an outcome is ground for later acts is
+  DDD-address-01, already projected, and is not what this claim adds. What it adds is the
+  modelling claim that the thing acted on is always read first, bounded by R-6.
+
+  Plain names: "what we act on" for what the act's scope holds (R-2); "the thing as it stands",
+  "the change we choose", "the thing as changed". The SDLC data's axis lc:changeLocus keeps its
+  own meaning, the coordinate a change moves (applications/pdlc/pdlc.md §7); at two layers both
+  hold (G1 Q-4).
+
+  UNVERIFIED — Emil review: the reading of "stated elsewhere" as an acceptance predicate run
+  after the act (P-c, rule 6) is Claude's, accepted at G1 as a recommendation, not given in
+  Emil's words.

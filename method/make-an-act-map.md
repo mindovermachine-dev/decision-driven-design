@@ -1,5 +1,27 @@
 # Make an act map
 
+## Amended `[PROPOSED]`: describing an act fully
+
+**This section supersedes, where they differ, the lines it names below** (`DDD-dec-128`, ruled
+2026-12-10). Those lines stay as written. Every part of what it adds is `[PROPOSED]`, like the
+rest of the card. R-1 to R-10 below are Emil's rulings of 2026-11-20, quoted in `DDD-dec-128`.
+
+- **Group A gains two fields.** A-5, the act's scope, and A-6, the material. See
+  [What we act on](#what-we-act-on-the-acts-scope-and-the-three-in-order) and
+  [Readings](#readings).
+- **Move 2's exit check gains the readings check**, run before move 3. See
+  [The readings check](#the-readings-check).
+- **Move 1's axes have a source**: the six questions. See
+  [The six questions](#the-six-questions-where-ground-axes-come-from).
+- **The pull statement is on this card.** Where the lines below send you to step 1's card for
+  its form or for #103's example, read [The pull statement](#the-pull-statement) on this card
+  instead. Step 1's card is not live.
+- **Where the numbered cards went** is said on this card. See
+  [Where the numbered cards went](#where-the-numbered-cards-went).
+- **The canon table** at the foot also holds `DDD-address-12` and `-13`, both projected.
+- **"Scope" after move 1 is always qualified**: "the map's scope" for move 1's, "the act's
+  scope" for what an act acts on. Where a line below says "the scope", it means the map's scope.
+
 **Register: `[PROPOSED]`, every part of it.** The method is one thing: making an act map. It has
 four moves, and each is `[PROPOSED]`: written down, not ruled as tested. The moves and their order
 are Emil's ruling of 2026-11-19; that steps 2 to 10 are recorded on the acts and decisions is his
@@ -232,6 +254,278 @@ Group A is above. Group B, from the lifecycle documents:
   owner's edge is a dependency.
 - **The stop.** Two findings stand: o1 is one site where the ruling makes two, and oG's readings
   are not described. Whether to stop is the principal's judgement.
+
+## What we act on: the act's scope, and the three in order
+
+`[PROPOSED]` (`DDD-dec-128`). Rests on Emil's rulings of 2026-11-20, R-2 to R-6, and
+`DDD-address-12` (projected).
+
+**Two scopes.** The map's scope is a set of decisions: those the map's holders take without
+asking anyone else (move 1; `DDD-address-06`). The act's scope is a bound on **what the act acts
+on**. Acts can always be decomposed, so there is no smallest thing to act on: "we scope what we
+act on" (R-3). An act is on the map only if it takes a decision inside the map's scope (A-1). Its
+act's scope may reach things whose decisions lie outside the map's scope. It reads them, but a
+change to them crosses the edge. The act's scope never widens the map's scope.
+
+**The three in order** (R-5). The act's scope bounds all three.
+
+| Order | Plain name | In canon | In the act description |
+|---|---|---|---|
+| 1 | **The thing as it stands** | Ground, read | The first reading in A-3 |
+| 2 | **The change we choose** | The act's decision | A-2, the determinable and its outcomes |
+| 3 | **The thing as changed** | The act's outcome, ground for later acts | Read by later acts (`DDD-address-01`) |
+
+**We never replace without reading, unless the tolerance is stated elsewhere** (R-6). "Stated
+elsewhere" means an acceptance predicate that states the tolerance and runs after the act: 500
+lines rewritten until the test is green; a redeployment from scratch. Where that predicate states
+only part of the tolerance, the rest is left to judgement after the act (upstream
+`term:closure`), and replacing without reading can let it escape.
+
+**Field A-5, the act's scope.** What the act acts on, bounded. Value when filled: you know what
+the first reading is. Check: a second practitioner could apply the bound to say whether a given
+thing is inside it (a judgement). Rests on R-3.
+
+"Change locus" is a word in the SDLC data, and it means something else there: the coordinate of
+the tuple a change moves (What, How, ground or assurance; [`pdlc.md`](../applications/pdlc/pdlc.md)
+§7). Both hold, at two layers. The code that "write code" acts on is, one layer down at the
+product's acts, the arrangement, which is why the PDLC files a code change as How. This card says
+"what we act on" (R-2) and leaves the filed axis as it is.
+
+## Readings
+
+`[PROPOSED]` (`DDD-dec-128`). Rests on R-5 to R-8, upstream `term:admission-test` and
+`term:tolerance` (settled), and `DDD-address-12`.
+
+1. **A reading** is ground the act reads before it decides. A-3 lists them, each with its source.
+2. **The test** is canon's admission test: a fact is ground iff varying the world moves the
+   outcome past tolerance. A thing that could vary without moving the outcome past tolerance is
+   not a reading.
+3. **The first reading** is the thing as it stands, inside the act's scope, unless the tolerance
+   is stated elsewhere (R-6).
+4. **Inside and outside the act's scope.** Inside, the thing as it stands holds decisions stated
+   nowhere else, and what the material is. Outside, things are read in order to fit. Both go on
+   the list. Only the inside ones are the first reading.
+5. **Field A-6, the material**: what the thing acted on is made of (R-7). For code, the language
+   at its version. Something whose state does not change between acts, a material or a tool, is
+   read once, when it is declared. Something whose state changes between acts is read at each
+   act.
+6. **Reading before and checking after.** A cheap retry lets a check after the act stand in for
+   the reading before it, only where the check states the tolerance (rule 3). That is R-6, not a
+   second rule.
+
+Rules 4 to 6 rest on no ruling beyond G1 of #90, where Emil accepted them as recommended.
+
+## The six questions: where ground axes come from
+
+`[PROPOSED]` (`DDD-dec-128`). Rests on R-9 and R-10, `DDD-frame-01` (pinned, projected) and
+`DDD-address-13` (projected).
+
+Move 1 declares the ground axes. They come from the six members of `DDD-frame-01`'s tuple, one
+question each, asked at the act.
+
+| Member | The question | In the address |
+|---|---|---|
+| Task | What do we act on, and to what end? | Yes |
+| Ground | What do we read to decide? | Yes |
+| Acceptance relation | What settles whether the outcome is acceptable? | Yes |
+| Tolerance | Where is the acceptable deviation stated? | Yes |
+| Assurance | How sure must we be, and how is that shown? | Yes |
+| Arrangement | Who or what produces it, through which checks? | **No.** The arrangement is varied at a fixed address |
+
+"The arrangement" is the whole of upstream `term:arrangement`: executor, prior commitments,
+ground channels, checks, reviewers, record and accountable principal. The occupant is one part
+of it.
+
+**An axis may answer more than one question.** It answers a question if two positions on it give
+two different answers to that question, with everything else held. When you declare an axis,
+write which questions it answers. A question that no declared axis answers is a finding for move
+1: an axis is missing.
+
+Upstream registers no term for task, and none for acceptance relation (only
+`term:acceptance-predicate`). This card uses both as `DDD-frame-01` words.
+
+## The readings check
+
+`[PROPOSED]` (`DDD-dec-128`). Rests on R-8, `DDD-delivery-01` and `-02` (pinned, projected),
+upstream `term:delivery` and `term:undelivered` (**draft** at the pin, not settled), and
+`DDD-ground-02` (pinned, projected).
+
+**The readings list is the context specification for whoever occupies the act** (R-8). It is
+what shows that something is missing. Run the check at the end of move 2, before the trace.
+
+For each reading, one of three answers:
+
+| Answer | In canon | Means |
+|---|---|---|
+| **Supplied** | Delivered act-triggered (`term:delivery`) | The act gets it without anyone recalling it |
+| **Fetchable** | Delivered judgement-mediated (`term:delivery`) | It reaches the act only if the occupant recalls it and fetches it |
+| **Missing** | Undelivered, or source coverage undeclared or unknown (`term:undelivered`; `DDD-ground-02`) | Nothing supplies it at the act. It is determined by nobody (`DDD-delivery-02`). Write it as a finding |
+
+And for the act: **each of the six questions has at least one reading.** Only the arrangement may
+answer "none". A question with no reading is a finding, like a missing reading.
+
+Move 2's exit check is then: group A filled, each field passing its check, the occupant not in
+the address, and the readings check run with every "missing" written as a finding. Move 3 traces
+every reading. A missing one ends at a finding at once.
+
+## The pull statement
+
+`[PROPOSED]`. Filed by `DDD-dec-122` on step 1's card, and carried here verbatim by `DDD-dec-128`
+so that the live card holds its form. Move 3 writes one for each reading that reaches the edge.
+
+
+One per pull. Each field has a check that passes or fails.
+
+| Field | Holds | Passes when |
+|---|---|---|
+| Scope | The decisions inside, in plain words | Every decision named is marked inside or outside, once |
+| Edge crossing | What crosses in or out, who produces it, who reads it | Exactly one side is inside |
+| Determinable | What can turn out more than one way | It crosses the edge |
+| Outcomes | Two or more | No two can hold together (a judgement) |
+| Specified | The decision in force, cited, or "none" | A citation that resolves, or "none" |
+| Observed | What was seen, by whom, where, or "not observed" | The observer is inside the scope |
+| Expected | One row per holder who bears the outcome | Each row names its holder |
+| Actual | "not read" | It says "not read" |
+| Gap | The two states that disagree | Both are filled, or the gap allows "none" |
+| Kind | The position on the map's declared kind axis | The axis is named and the position is one of its values. The source decides nothing |
+| Rate of change | How often time makes it turn out again, with a unit, or "no unit known" | It is stated |
+| Trace and stop | The chain followed back, and where it stops | Every link but the last is inside. The last is world, or the chain ends inside at the cause (a judgement) |
+| Entry act | The first act inside the scope that reads the pull | It is inside, and the trace reaches it |
+
+**Gaps, as examples, not a full list.**
+
+| Gap | What it is |
+|---|---|
+| Expected, with nothing specified | A need nobody has taken up |
+| Specified, with nothing actual | An approved change not yet built |
+| Specified against actual | A bug. Readable only through its stand-in, specified against observed |
+| Actual against observed | A deviation nobody has seen. It can be suspected, never inspected |
+| Expected against specified | The specification is wrong |
+| Expected against observed | The software matches its specification, and the holder still cannot do the thing |
+
+
+## Where the numbered cards went
+
+Said here so a reader of this card alone can find it. Each row is taken from that card's own
+superseding section, filed by `DDD-dec-124`. Nothing here is a new mapping.
+
+| Old card | Where its content sits now |
+|---|---|
+| [Step 1](01-map-and-index-acts.md) | Its scope (part 1) is move 1. Its parts 2 to 5 are moves 2 and 3. The pull statement and its gaps table are [on this card](#the-pull-statement). The address and the time index are A-4 and B-8 |
+| [Step 1b](01b-map-the-flow-of-demand.md), the flow of demand | Owners per decision and their seams are B-1, B-6 and move 1's scope, since an owner is a scope (`DDD-dec-117`). Tracing an item end to end is moves 3 and 4. Kinds are read on the kind axis declared in move 1. "Sighting is not entry" stands in the pull statement. `DDD-flow-01` to `-04` stand, projected and scoped to the PDLC |
+| Steps 2 to 10 | Group B, in the column "Held by" |
+
+## Worked example: write code
+
+The acme shop is invented, as in the example above. Its data is read and none of it is changed.
+This is exposition, written by Claude inside the framework, not evidence: `UNVERIFIED — Emil
+review`. The act is "work run: change the code and the How decisions on the session branch"
+(o5 in [`acts.ttl`](../applications/sdlc/acts/acts.ttl)), on issue #103: reorder adds an
+out-of-stock line to the basket.
+
+### Move 1. The map's scope and its axes
+
+The map's scope is the How owner's decisions, as in the example above. The data declares three
+axes. Each is written with the questions it answers:
+
+| Axis | Answers | Why |
+|---|---|---|
+| Surface read | Ground; acceptance relation | Its positions differ in what is read, and a check on a branch is feedback while the same check on a candidate is evidence ([`sdlc.md`](../applications/sdlc/sdlc.md) §2) |
+| Change locus | Task | The coordinate the change moves, so what kind of thing is acted on |
+| Authority read | Open | It says who may act, which is part of the arrangement's accountable principal. Whether it answers one of the six is not ruled (`DDD-address-13`, notes) |
+
+**Finding for move 1:** no declared axis answers tolerance or assurance. Two axes are missing.
+
+### Move 2. Place o5 and describe it
+
+| # | Field | o5 |
+|---|---|---|
+| A-1 | Inside the map's scope | Yes: what code and How decisions to write |
+| A-2 | Determinable and outcomes | Which change to the code realises the plan. The outcomes are the changes the occupant could make; one branch head is pushed per run, so they cannot all hold |
+| A-3 | Readings, with their sources | The table below |
+| A-4 | Address | Surface: session branch · locus: declared · authority: none. Layer path PDLC ▸ SDLC ▸ build |
+| A-5 | The act's scope | The reorder and basket code, and the How decisions the plan names |
+| A-6 | Material | The language at its pinned version |
+
+The three in order: the reorder code as it stands; the change the occupant makes; the pushed
+branch head, which "trunk-worthy" (o7) reads.
+
+| # | Reading | Question | Act's scope | Source | Check |
+|---|---|---|---|---|---|
+| 1 | The reorder and basket code as it stands, on `main` at the base SHA | Ground; the first reading | Inside | "fast-forward main" (o12), inside | Fetchable |
+| 2 | The plan on the issue | Task | — | "plan the realisation" (o1b), through the charter o4 commits | Supplied |
+| 3 | The Place order Decider's stock invariant | Tolerance | Outside, read to fit | The What owner, outside the map's scope | Fetchable, if the plan cites it |
+| 4 | The How decisions anchored to the What | Tolerance | Inside | Earlier work runs, landed by o12 | Fetchable |
+| 5 | The tests, the fast checks and the gate's required checks | Acceptance relation | — | Not on the map | **Missing a source** |
+| 6 | The implementation-assurance level | Assurance | — | The dispatcher's header, committed by o4 (`sdlc.md` §13) | Supplied |
+| 7 | The language and its version | Material | Inside | Declared once. No act on the map declares it | **Missing a source** |
+| 8 | The interfaces the basket offers to other code | Ground, read to fit | Outside | o12, inside | Fetchable |
+| — | Arrangement | Arrangement | — | None read. The occupant, model or human, is in the occupancy record | "None" |
+
+**The readings check.** Every one of the six questions has a reading; the arrangement answers
+"none". Two readings are supplied, four are fetchable, and two have no source on the map. The
+data itself declares only one reading, the charter: `lc:dependency` on o4. So the list is the
+context specification the data does not hold. Rows 1 and 3 to 8 reach the occupant only if they
+recall them.
+
+### Move 3. Trace o5 back to the edge
+
+| Reading | Who made it so | Result |
+|---|---|---|
+| 1, 4, 8 | The How owner, by "fast-forward main" (o12), inside | o5 depends on o12. o12 is already on the map, so the dependency is written and o12 is not placed again |
+| 2 | o1b, inside | Already placed and traced in the example above |
+| 6 | o4, inside | o5 depends on o4, as the data says |
+| 3, the stock invariant | The What owner, outside the map's scope | **The edge.** The pull statement is #103's, below. Its entry act is o1b, not o5: o5 reads the invariant, but o1b reads it first |
+| 5, the checks | Unknown | **Finding**: "o5 reads the checks from an unknown source". Who decides what the tests and gates are is not on the map |
+| 7, the language | Unknown | **Finding**: "o5 reads its material from an unknown source". It is read once, at a declaration no act on the map holds |
+
+#103's pull statement, written out:
+
+| Field | #103 |
+|---|---|
+| Scope | The How owner's decisions: how a change is planned, built, checked, landed and deployed |
+| Edge crossing | The stock invariant, produced by the What owner, read by o1b and o5 |
+| Determinable | Whether reorder respects the stock invariant |
+| Outcomes | Never adds an out-of-stock line, or adds one |
+| Specified | The Place order Decider's stock invariant, decided outside the scope |
+| Observed | The out-of-stock line in a basket, on the team's telemetry |
+| Expected | Customers and the people who own what the shop must do: never adds one |
+| Actual | Not read |
+| Gap | Specified against observed, the stand-in for a bug. A customer who sees the line has also found it: expected against observed |
+| Kind | Built |
+| Rate of change | No unit known |
+| Trace and stop | The request to fix reorder ← whether this is a bug or the specification is wrong. That answer lies outside the scope. Stop |
+| Entry act | Plan the realisation (o1b) |
+
+The rows for scope, edge crossing, outcomes and rate of change are added here. The others are
+the brief example on step 1's card, as written.
+
+### Move 4. Do it again
+
+- **Loop 1.** The trace reached o12 and o4, both on the map. o12 is traced next, the same way.
+  Not carried out here.
+- **Loop 2.** Who decides the checks (reading 5) and the material (reading 7) is a decision in
+  the How owner's scope with no act on the map. Each is a candidate act to place.
+- **The edge pass.** Nothing new beyond the example above: the stock invariant already has its
+  entry act.
+- **The stop.** Four findings stand: two axes missing (tolerance, assurance), and two readings of
+  o5 with no source on the map. With the findings of the example above, they are for the mapping
+  of the SDLC (#95). Whether to stop is the principal's judgement.
+
+### The contrast: a carpenter carves a chair's back rail
+
+| | Write code (o5) | Carve the back rail |
+|---|---|---|
+| The act's scope | The reorder and basket code | The rail's blank |
+| The thing as it stands | The code on `main`. May go unread if the tests state the tolerance (R-6) | The wood: grain, knots, moisture. **Always read.** No check after a cut states the tolerance, and a cut cannot be retried |
+| Material | The language at its version. Its state does not change between acts, so it is read once, at declaration | The wood. Its moisture changes between acts, so it is read at each act |
+| A tool | The compiler and the checks, pinned. Read once | The chisel. Its edge dulls, so it is read at each act to secure the tolerance (Emil, 2026-11-20, stated, not ruled) |
+| Tolerance | The stock invariant, the How decisions, the tests | The drawing, where there is one. Otherwise only in the maker's head, and only the maker can check it |
+| Arrangement | Model or human, in a session. An LLM that writes code is an actor, not a tool (upstream `term:actor`) | The carpenter |
+
+The contrast shows rule 6 of [Readings](#readings) at both ends. In code, a cheap retry against a
+check that states the tolerance can stand in for reading first. In wood, neither holds, so every
+reading is made before the act.
 
 ## The canon it rests on
 

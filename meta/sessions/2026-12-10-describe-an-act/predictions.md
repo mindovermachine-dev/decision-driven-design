@@ -29,8 +29,8 @@ Written 2026-12-10 after the G1 ruling was recorded, before any file under `core
 
 | # | Prediction | Result |
 |---|---|---|
-| P-3.1 | `DDD-dec-128`, `DDD-address-12` and `-13` validate first time, and the validator's warning counts do not change, since both claims carry a falsifier | |
-| P-3.2 | The change to `method/make-an-act-map.md` and `method/01-map-and-index-acts.md` is additions only: `git diff --numstat` shows 0 deleted lines under `method/` | |
-| P-3.3 | The plugin gate passes with no re-pin, because the plugin reads at the tag `v0.8.0`, not at `main` | |
-| P-3.4 | Carried through the four moves, "write code" (o5) reaches the edge on at least one reading and stops at a finding on at least one other | |
-| P-3.5 | No act or lifecycle data under `applications/` needs to change for the example to run; every gap it finds is a finding for #95 | |
+| P-3.1 | `DDD-dec-128`, `DDD-address-12` and `-13` validate first time, and the validator's warning counts do not change, since both claims carry a falsifier | Held. Both claims and the decision validated first time; 43 claims, 7 warnings, as before (41 claims, 7 warnings) |
+| P-3.2 | The change to `method/make-an-act-map.md` and `method/01-map-and-index-acts.md` is additions only: `git diff --numstat` shows 0 deleted lines under `method/` | Held. `git diff --numstat method/`: 294 added, 0 deleted on the live card; 2 added, 0 deleted on step 1's card |
+| P-3.3 | The plugin gate passes with no re-pin, because the plugin reads at the tag `v0.8.0`, not at `main` | Held. `plugin` gate ok, plugin still at `0.8.0` |
+| P-3.4 | Carried through the four moves, "write code" (o5) reaches the edge on at least one reading and stops at a finding on at least one other | Held. The edge on reading 3 (the stock invariant, #103's pull, entry act o1b); findings on readings 5 (the checks) and 7 (the material) |
+| P-3.5 | No act or lifecycle data under `applications/` needs to change for the example to run; every gap it finds is a finding for #95 | Held. Nothing under `applications/` changed; four findings recorded for #95 (`successor-items.md`, S-4) |
