@@ -52,3 +52,26 @@ The issue's list, with its wording, is in `prompt.md`. Nothing in `proposals.md`
 | F-9 | `probe.py`, things. The data's `lc:changeLocus` is "declared" at 13 of 21 act sites and "none" at 5. It says which coordinate a change moves, not which thing. So the address can name a place and a coordinate, and no axis names the thing | `probe.py` |
 | F-10 | `probe.py`, outcomes. The outcome vocabulary is `lc:Verdict` with four values: passed, failed, refused, done. None is unknown, and `shapes.ttl` requires exactly one per occurrence. Dispatch (o3), which starts a session in another system, records "done"; deploy (o13) records "passed". The data cannot hold R-3. The class is named "verdict" and commented "An occurrence's outcome", which upstream `term:outcome` keeps apart from a verdict | `probe.py`; `applications/sdlc/acts/shapes.ttl` |
 | F-11 | No act in the acme data applies infrastructure, and none sends a message out of the system other than dispatch and deploy. Emil ruled on 2026-11-21 that the SDLC needs infrastructure as code, and that applying it is its own act; that is #95's, not this issue's | `probe.py`; the issue's scope |
+
+## G1, 2026-12-10
+
+Given by Emil at 17:05 UTC, on a decision card in the planning project's thread for #93. The card asked "Rule #93's G1: accept the recommendations in proposals.md?". He chose, verbatim:
+
+> Accept all recommendations
+
+| Item | Ruled, as recommended in `proposals.md` |
+|---|---|
+| Q-1 | The issue's wording of R-1 to R-4 stands as the record, with "what cannot be restored" for "the irreplaceable" |
+| Q-2 | The order of R-4 is an entry into move 1, used when no act can be placed. Not a fifth move |
+| Q-3 | A thing we act on is what an act's scope bounds (A-5). "The change locuses" in Emil's sentence are the things we act on |
+| Q-4 | A place is part of the arrangement, not of the address. The SDLC data's `lc:surfaceRead` is a finding for #95 |
+| Q-5 | Option A: the principle is filed as `DDD-address-19`, projected, with a successor item for upstream |
+| Q-6 | The recorded outcome of an outward act is filed as `DDD-address-20`, projected |
+| Q-7 | The sustained example is the acme shop's "realise a change" |
+| P-a | On the card, as proposed |
+| P-b, P-c | On the card, as proposed |
+| P-d | As proposed, filed as `DDD-address-19` |
+| P-e | As proposed, filed as `DDD-address-20` |
+| P-f | As proposed, with the filing ids checked at filing |
+
+Every item was accepted as a recommendation. None was given in Emil's own words beyond the line above. The readings of each item are Claude's: `UNVERIFIED — Emil review` where they go past the proposal's text.

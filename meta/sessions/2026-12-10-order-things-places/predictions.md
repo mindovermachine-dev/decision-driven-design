@@ -25,3 +25,14 @@ Written after operation 1. The probe reads the acme data (`applications/pdlc/gra
 | P-2.4 | The weakest point of the issue is the place: the four things a place fixes (who changes it, who reads it, what is checked, what changes together) are members of upstream `term:arrangement`, which `DDD-address-13` keeps out of the address. Yet the data puts the surface in the address || Held, with a second limb: the data shows a place does not fix who may change what it holds, since three holders change the issue thread. The weakest point; Q-4 |
 | P-2.5 | Ruling 4 makes the order a precursor inside move 1, so the four moves are not reordered or added to, and `DDD-dec-129`'s count for 1.0 is unchanged if Emil accepts that reading || Held as a proposal: Q-2, recommended. Whether it holds is Emil's ruling |
 | P-2.6 | `DDD-dec-135`, `DDD-address-19` and `-20` are still free on every branch of both repositories when the proposals are written || Held. At the re-check (86 branches downstream, 28 upstream) none of the three is named anywhere. The coordinator allocated `DDD-address-19` and `-20` during the session; `DDD-dec-136` is named on another thread's branch |
+
+## Operation 3 — filing and the card (G2)
+
+Written after Emil's G1 ruling and before any file under `core/` or `method/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-135`, `DDD-address-19` and `-20` are still free on every branch of both repositories at filing | |
+| P-3.2 | The card's changes are additions only: 0 lines deleted under `method/`, and no line filed by `DDD-dec-124`, `-128` or `-134` reworded | |
+| P-3.3 | `python3 scripts/ci.py` passes with the two claims and the decision filed, and `validate-claims.py`'s warning count does not grow, since both claims carry a falsifier | |
+| P-3.4 | Nothing under `applications/` changes. The worked example finds, on the acme data, the four findings F-8 to F-11 and nothing that contradicts a G1 ruling | |
