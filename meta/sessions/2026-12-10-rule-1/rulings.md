@@ -40,6 +40,26 @@ R-2 to R-5 of the same conversation are about constraints and are recorded on #1
 | A set of allowed values | Fewer | "EU only" beats "EU or US" |
 | A set of required values | More | "web and iOS" beats "web" |
 
-## G1
+## G1 (2026-12-10, 15:35 UTC)
 
-Not yet given. Rulings at G1 are recorded here, verbatim, when they are given.
+Emil, in the planning project, in answer to the proposals of PR #111 (`proposals.md`):
+
+> Accept all recommendations and yes file rhe issues
+
+Read as: every recommendation in `proposals.md` is ruled as written. That is Q-1 to Q-4, P1 to
+P5, and the id `DDD-dec-131`, which the planning project's coordinator allocated to this session at
+15:35 UTC to stop parallel sessions racing for ids. "File the issues" answers the planning
+project's triage, not this session: this session proposed no issue.
+
+| # | Ruled |
+|---|---|
+| Q-1 | An open question is a decision-side `[OPEN]` record anchored to the What element it is about, carried in the decision log and listed by the What-version record; counted per position and never hashed into the What graph |
+| Q-2 | Point 1 covers the vocabulary's enumeration classes. Each gets a closed shape admitting `rdfs:label` and `rdfs:comment` only |
+| Q-3 | Point 1 covers untyped structural nodes, by `sh:node` from the property that holds them. A binding's shape is closed over `sdlc:field` and `sdlc:value` |
+| Q-4 | A literal typed `xsd:string` is admitted where the field it binds declares `xsd:string`. "With a unit" applies to quantities; a value with no quantity kind needs no unit |
+| P1 | Comment 1's table is the audit's draft verdicts, with three corrections (`sdlc:value` settled by a shape; the class side of point 1; the scramble probe recorded as R-8's first run on the shapes, to run again where a generator runs). The verdicts are reviewed at G2 |
+| P2 | Per row, in edition 2, as warnings: (1) quality demands typed by #102's R-2 on R-10's dimension kind, `statement` kept for people, waiting on #102's G1; (2) an invariant names at least one Decider rejection scenario that holds it, its statement kept for people; (3) `intent` and `emphasis` are open questions under Q-1; (4) `StateAnnotation.meaning` by `sdlc:references` to a content key, the waiver staying; (5) the six enumerations held as strings become declared values closed by `sh:in`; (6) the three unpatterned tokens get digest, media-type and BCP 47 patterns |
+| P3 | Shapes closed per node kind in edition 2, as warnings, the admitted list built from the ontology's domains and the examples, with `rdf:type`, `rdfs:label`, `rdfs:comment` and `sdlc:within` admitted on every element kind; a table of kind against admitted properties for G2. A pinned example that warns under closure is a finding for that example, never a reason to widen the list without a ruling |
+| P4 | Rule 1 holds for the What now. The act vocabulary, the How vocabulary, the authority vocabulary and the PDLC's each come under it by a decision of their own, after an audit of their own |
+| P5 | Rule 1 is filed as a decision, cited by a new `what.md` §7.3, with no claim. The issue's falsifiers go in the decision's notes as review triggers |
+| Id | `DDD-dec-131` |

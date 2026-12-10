@@ -36,3 +36,15 @@ rule at G1.
 | P-2.1 | `DDD-dec-126` is free on every branch of both repositories when the proposals are written: no file and no mention | **Half held.** No file holds `DDD-dec-126` on any branch or tag of either repository. Three parallel sessions of today mention it as free, in their bootstraps; none reserves it (`proposals.md`, Ids). The prediction's "no mention" limb missed |
 | P-2.2 | At least one proposal meets an existing rule already in force that says part of what a ruling says, so that the ruling applies it rather than adds it | Held, and not blind: §7.2 had been read before this was written. R-6 applies §7.2's rule for requirements added after a pinned example (F-9) |
 | P-2.3 | `python3 scripts/ci.py` passes after the proposals are committed | Held. `all gates passed`, run on the tree committed with the proposals |
+
+## Operation 3 — file DDD-dec-131 and write `what.md` §7.3 (on the G1 rulings)
+
+Written after the G1 rulings were recorded and before any file outside the session directory
+changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-131` is free by file on every branch of both repositories at filing; the only mention is this session's own `proposals.md` | Held. No file on any branch of either repository; the only mention is this session's `proposals.md` |
+| P-3.2 | `DDD-dec-131` passes `validate-claims.py --decisions` on the first run, every `basedOn` id resolving | Held. `valid: 105 decisions, ids unique, format rules satisfied` on the first run |
+| P-3.3 | `what.md` changes by additions only: §7.3 and one line in §1.3's list of rulings, if §1.3 lists decisions. No ontology or shape file changes in this operation, so the What gate's results are unchanged | Held, with three changed lines that are extensions, not rewordings: the `ddd:doc` basis list and the §1.3 row of "Where this comes from" each gain `DDD-dec-131`. §1.3's list gains one line, §7.3 and its source row are added. No ontology or shape file changed |
+| P-3.4 | `python3 scripts/ci.py` passes | Held. `all gates passed` |
