@@ -58,3 +58,10 @@ The check is run again at filing.
 A peer Claude's instruction for this thread. Not Emil's words.
 
 > Work GitHub issue #94 in mindovermachine-dev/decision-driven-design (project instructions apply: Claude proposes, Emil rules; stop at every gate). It follows #93 (G1 ruled; G2 in progress on draft PR #128, filing DDD-dec-135 and DDD-address-19/-20; stacked on #92's PR #126 and #90's PR #112). Base on #93's branch; all amend method/make-an-act-map.md, expect rebases. #95 runs in parallel. Ids: use DDD-dec-137; claim ids DDD-address-23 and -24 if needed (12–22 taken/reserved). Verify across all branches of both repos at filing. Open a PR; do not merge. Note: the `agent review` CI check has been failing on every PR today.
+
+## Added during the session
+
+| # | What | When |
+|---|---|---|
+| V-6 | #93's branch moved during the session to `7dcc13d`, its G2 (`DDD-dec-135`, `DDD-address-19` and `-20` filed, the live card amended). This session's commits were rebased onto it before the push. The proposals were written at `46ff5c9` and cite `DDD-address-19` and `-20` by #93's proposal text; they now exist as files on the base | 2026-12-10, 17:40 UTC |
+| V-7 | At the push, the remote branch `claude/project-thread-24tqpl` no longer existed, so it was created, not moved from `bf563f6` | 2026-12-10, 17:45 UTC |
