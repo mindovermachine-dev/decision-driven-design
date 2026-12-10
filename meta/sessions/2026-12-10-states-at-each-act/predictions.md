@@ -19,7 +19,7 @@ Written after operation 1. Nothing under `core/`, `method/`, `applications/` or 
 
 | # | Prediction | Result |
 |---|---|---|
-| P-2.1 | Claude's unruled line "the line between expected and observed is who chooses the input" fails on Claude's own fifth proposal: a replay before production is input we did not choose, and ruling 3 still calls it expected. The weakest point of proposal c is there | |
-| P-2.2 | Every proposal can be stated as a new column or section on the live card, or a claim, without rewording any line `DDD-dec-124` or `DDD-dec-128` filed, and without touching #92's sections (the trace's exit checks and "When to stop") | |
-| P-2.3 | The definition of an environment (proposal b) reduces to a position on a declared ground axis, so it needs no new kind of thing on the map. Its weakest point is that it then adds only a name | |
-| P-2.4 | `DDD-dec-133` and `DDD-address-14` are still free on every branch of both repositories when the proposals are written | |
+| P-2.1 | Claude's unruled line "the line between expected and observed is who chooses the input" fails on Claude's own fifth proposal: a replay before production is input we did not choose, and ruling 3 still calls it expected. The weakest point of proposal c is there | Held. P-c's weakest point. Not foreseen: it fails the other way too, on a batch job with fixed input in production |
+| P-2.2 | Every proposal can be stated as a new column or section on the live card, or a claim, without rewording any line `DDD-dec-124` or `DDD-dec-128` filed, and without touching #92's sections (the trace's exit checks and "When to stop") | Held. P-a and P-d add columns and a question to move 2's readings check; P-b adds a line to move 1; nothing touches the trace's exit checks or "When to stop" |
+| P-2.3 | The definition of an environment (proposal b) reduces to a position on a declared ground axis, so it needs no new kind of thing on the map. Its weakest point is that it then adds only a name | Held. P-b's weakest point |
+| P-2.4 | `DDD-dec-133` and `DDD-address-14` are still free on every branch of both repositories when the proposals are written | Held. Checked at 2026-12-10 after the proposals were written: no `DDD-dec-132` or higher, and no `DDD-address-14` or higher, on any branch of either repository |
