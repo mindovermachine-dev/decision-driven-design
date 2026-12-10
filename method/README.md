@@ -22,6 +22,14 @@ say, the trace stops at a finding, not at a pull.
 marked not live. Its version rule, "below 1.0 until all ten steps are ruled" (`DDD-dec-82`), is not
 changed by this section and waits on its own decision.
 
+**The version rule is now `DDD-dec-129`** (ruled 2026-12-10, superseding in part `DDD-dec-82`).
+This paragraph supersedes, where they differ, the line above that says the rule waits, and the
+version rule under "Registers" below. 1.0 comes when every move on the live card is ruled, each on a
+field report from a case outside the framework's own data. A change that a map made under the
+previous release would fail is MINOR below 1.0 and MAJOR from it. A change to what a practitioner
+does, fills in or is checked against is MINOR. Anything else is PATCH. Nothing above or below is
+reworded.
+
 ---
 
 ## As it stood at v0.7.0

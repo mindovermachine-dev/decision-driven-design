@@ -113,6 +113,17 @@ when the session's last gate is ruled.
 
 ### Releases
 
+**This paragraph supersedes, where they differ, the next one**
+([`DDD-dec-129`](core/decisions/DDD-dec-129.yaml), ruled 2026-12-10, superseding in part
+`DDD-dec-82`). The version rule counts moves on the live card, not steps. Each change is judged by
+one test: would a map made and checked under the previous release still pass every exit check of
+this one? If not, MINOR below 1.0 and MAJOR from 1.0. If so, but what a practitioner does, fills in
+or is checked against has changed, MINOR. Otherwise PATCH. The decision tables the test over moves,
+cards, the act description's fields and exit checks. 1.0 is reached when every move on the live
+card is ruled, and a ruling that moves a move to ruled names, in its `basedOn`, the principal's
+decision accepting a field report from a case outside the framework's own data. 1.0 does not by
+itself lift "ready to try (preview)" (`DDD-dec-74`). The next paragraph stays as written.
+
 **The version is the method's** ([`DDD-dec-75`](core/decisions/DDD-dec-75.yaml)), under SemVer as
 mapped by [`DDD-dec-82`](core/decisions/DDD-dec-82.yaml). The version stays below 1.0 until all
 ten steps are ruled. MINOR moves when a step card is added or a step's register moves. PATCH moves
