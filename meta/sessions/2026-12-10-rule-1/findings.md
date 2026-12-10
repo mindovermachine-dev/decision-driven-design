@@ -30,3 +30,25 @@ here is ruled.
 | F-9 | **R-6 is in force already as a rule of `what.md` §7.2.** "A requirement added to an edition after an example is pinned enters as `sh:Warning`. It may become a violation only in a later edition, once the pinned examples carry it." R-6 applies that rule to rule 1, and names edition 2. Filing R-6 cites §7.2 and `DDD-dec-113`; it does not add the rule a second time |
 | F-10 | **Closing a shape meets the merged data graph.** The validation regime merges the ontology into the data graph (§7.2). Enumerated individuals carry `rdfs:label`; elements carry `rdfs:label`, `rdf:type` and `sdlc:within`. A closed shape must list or ignore these (`sh:ignoredProperties`), or every element warns. The list each kind admits is P3's, and must be in the same change |
 | F-11 | **Edition 2 does not exist yet.** The ontology's header says edition 1, and no branch of this repository holds an edition 2. #102's edition work and this issue's share it (#102, comment 1: "#104 gates this issue's edition work") |
+
+## The edition 2 change (operation 4), for G2
+
+Built in `applications/sdlc/what/edition-2/` (L-1). `check.py` there passes, and `ci.py` runs it as
+the `what-e2` gate. Every rule-1 shape is `sh:Warning`.
+
+| # | Finding, or choice made where no ruling fixed it | For G2 |
+|---|---|---|
+| F-12 | **The value sets are Claude's.** `SystemKind`: application, website, service, cli (from edition 1's comment, whose list ended "…"). `ContentRole`: heading, body, empty-message, error-message, help, legal (also ended "…"). `ContextDimension`: platform, form factor, modality, terminal capability (§3.2.2). `ScopeOperator`: equals, member-of. `TargetKind`: design-system, content-store. `Cardinality`: one-to-one, one-to-many, many-to-one, many-to-many. **No example uses cardinality**, so that set has no ground in the repository. `UNVERIFIED — Emil review` | Rule each set, or name its values |
+| F-13 | **16 kind and property pairs are used in the examples and declared nowhere.** For example, `wireName` on Event, Field, Invariant and SubjectKind; `logicMediaType` on Decider and Projector; `purpose` on Product; `mustSatisfy` and `references` on UIStep. The closed shapes admit them (`admitted.md`, ⚑). Without that, every example would warn on them | Admit them as listed, or give the ontology the domains |
+| F-14 | **Two of the three invariants in every example have no rejecting scenario** (`order has lines`, `refund by owner`). This is the first finding rule 1 makes about the worked example itself, under P2 row 2 | None. A later What-version adds the scenarios |
+| F-15 | **One edition 1 violation shape is widened in edition 2.** `targetKind`'s `sh:in` and the content-store SPARQL accept the declared values as well as the strings. Without this, a graph written in edition 2's form would violate. The strings warn and never violate (R-6) | Confirm |
+| F-16 | **Q-4's check is targeted on the binding** (`sh:targetObjectsOf sdlc:with`) as well as reached by `sh:node`. Under `sh:node`, pyshacl reports a SPARQL constraint only through its parent, so the finding would not name the binding. Closure itself stays under `sh:node`, as Q-3 rules | Confirm |
+| F-17 | **`sdlc:WhatElement` has no closed shape.** It is abstract, and closing it would admit every property. Its shapes are the identity shapes. A kind with subclasses (`QualityDemand`) admits its subclasses' properties, because SHACL class targets reach subclass instances | Confirm |
+| F-18 | **Residency does not warn yet.** R-6 expected `acme-shop-5.ttl`'s residency constraint to warn first. It cannot until P2 row 1 lands with #102 | None |
+| F-19 | **Q-1's `[OPEN]` record is a shape's message, not yet a record.** Edition 2 warns where `intent` or `emphasis` is in the graph. How the decision log and the What-version record (`dpp/1`) carry an `[OPEN]` record is a record-format change, and it is not made here | Rule where the record format changes |
+| F-20 | **The scramble set grew.** `check.py` also scrambles `sdlc:statement` and `sdlc:meaning`, because edition 2 keeps them for people. No result changes | None |
+
+Ten planted defects are each caught as a warning, with no violation: an undeclared property on an
+element, a third property on a binding, a value of the wrong type, a string enumeration, a
+non-BCP 47 locale, an oracle pin that is not a digest, `intent` in the graph, a meaning with no
+content key, a property on an enumerated value, and a fourth property on a scope key.
