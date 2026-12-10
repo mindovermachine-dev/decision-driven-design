@@ -49,6 +49,7 @@ The check is run again at filing.
 | V-2 | The model is not recorded here | Earlier sessions keep model identifiers out of files pushed to the repository |
 | V-3 | `predictions.md` is not in this first commit | It is written before each later operation |
 | V-4 | The base is an unlanded branch, not `main` | The issue depends on #92, and the coordinator asked for #92's branch as base |
+| V-5 | After G0 and the first predictions were committed, this branch was rebased onto #92's G2 head, `7ede5f6`, which files `DDD-dec-134` and `DDD-address-16` and retires `DDD-address-08`. The two commits were replayed unchanged; this row is the only later edit to this file | #92's thread reported its G2 filing at 16:16 UTC. The record and proposals were written against `28eeb40` and checked against `7ede5f6` before commit |
 
 ## Emil's message, verbatim
 
