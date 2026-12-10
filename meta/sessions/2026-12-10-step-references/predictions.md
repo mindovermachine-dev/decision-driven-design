@@ -34,3 +34,14 @@ Written before any file under `applications/` is changed. Read at `bf563f6`.
 | P-3.1 | Both lines in `GOVERNANCE.md` restate `DDD-dec-81` (item 12 and the maturity row). Changing either needs a decision that supersedes that part of `DDD-dec-81`, not only an edit || Held. Both restate rows of `DDD-dec-81`'s resolution table (item 12, and the Maturity row). Q-3 proposes one decision |
 | P-3.2 | The roadmap board as a real GitHub project is not readable from this session, so what its cards say now cannot be checked || Held. The organisation's projects API is refused to this session |
 | P-3.3 | The maturity trigger's weakest point is that "reported" has no subject once step 1 is gone: no move can be reported until P-10's field report exists || Half held. The weakest point named is that "reported" is not defined for a move at all, which comes before whether P-10's report exists |
+
+## Operation 4 — on the G1 rulings: deliverables 3 to 6 and 8
+
+Written after the G1 ruling was recorded, before `core/` or `GOVERNANCE.md` changed.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-4.1 | `DDD-dec-126` is still free by file on every branch at filing | **Missed in effect.** Free by file at 15:35 UTC, and filed. Minutes later #60's branch filed it too, and the coordinator allocated `-126` to #60 and `-127` to #98. Renamed before landing |
+| P-4.2 | The claim notes leave `validate-claims.py`'s warning count unchanged (7) | Held: 7 before, 7 after |
+| P-4.3 | No claim beyond the five #98 names has notes naming a method step | **Missed.** `DDD-flow-02` and `-03` carry the same promotion line ("a second process mapped with the method step"). Notes appended to both |
+| P-4.4 | The whole `validate` workflow passes at the G2 head | See the pull request's description |
