@@ -1,0 +1,25 @@
+# Predictions
+
+Each prediction is written and committed before its operation runs. The result is recorded against it afterwards, and a miss is kept as a miss.
+
+## Operation 1 — the session record (deliverable 1)
+
+Written from the issue body, the live card at `1c0d31a`, and canon at `v5.15.2`. Nothing outside `meta/sessions/2026-12-10-states-at-each-act/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-1.1 | As in #90, the issue holds Emil's rulings as Claude's drafting, not his verbatim words, except where it quotes him. The record carries them as the issue states them, and asks Emil to confirm the wording at G1 | |
+| P-1.2 | Ruling 3 uses "expected" in a sense that differs from `DDD-address-11`'s. There, expected is the tolerance held by each holder who bears the outcome. Ruling 3 reads it as what a check before production shows, on input we chose. The two must be reconciled before anything is filed, or the four states gain a fifth, which is `DDD-address-11`'s own falsifier | |
+| P-1.3 | Ruling 3 ("we can only ever observe the system in production") meets the first reading of `DDD-address-12` and the live card (#90): at "write code" (o5), the code as it stands is read before production. Ruling 3 holds of the running system, not of an artifact. The record must say which thing each state is about | |
+| P-1.4 | The SDLC data already holds the environments of ruling 2 as positions on a declared axis: surface read (issue thread, session branch, candidate, trunk, production; `applications/sdlc/sdlc.md` §2) | |
+
+## Operation 2 — the proposals (deliverable 2)
+
+Written after operation 1. Nothing under `core/`, `method/`, `applications/` or `README.md` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-2.1 | Claude's unruled line "the line between expected and observed is who chooses the input" fails on Claude's own fifth proposal: a replay before production is input we did not choose, and ruling 3 still calls it expected. The weakest point of proposal c is there | |
+| P-2.2 | Every proposal can be stated as a new column or section on the live card, or a claim, without rewording any line `DDD-dec-124` or `DDD-dec-128` filed, and without touching #92's sections (the trace's exit checks and "When to stop") | |
+| P-2.3 | The definition of an environment (proposal b) reduces to a position on a declared ground axis, so it needs no new kind of thing on the map. Its weakest point is that it then adds only a name | |
+| P-2.4 | `DDD-dec-133` and `DDD-address-14` are still free on every branch of both repositories when the proposals are written | |
