@@ -1,0 +1,69 @@
+format: 1
+id: DDD-dec-126
+kind: decision
+statement: |
+  With the method one live card in four moves (DDD-dec-124), two rows of DDD-dec-81's applicability table are restated without numbered steps. The upstream roadmap board holds one card per move of the live card, 1 to 4, and a card moves as its move's register moves, from proposed to ruled to reported, or back to open. The Maturity property moves from Experimental to Incubating when a move of the method is reported: it held on a case outside the framework's own data, per a field report. This supersedes in part DDD-dec-81: item 12's "one card per method step" and the Maturity row's "Incubating when step 1 is reported". Nothing else in DDD-dec-81 changes.
+principal: Emil
+made: |
+  2026-12-10 at 15:33 UTC, G1 of issue #98, given by Emil's tap on a decision card in the planning project ("Accept all as recommended"), recorded verbatim in meta/sessions/2026-12-10-step-references/rulings.md; filed by the step-references session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## The ruling
+
+  > Question: "Rule G1 of #98: accept the roadmap and maturity proposals as recommended?"
+  > Option chosen: "Accept all as recommended" — "Roadmap gets one card per move. Incubating
+  > when a move held on an outside case. Leave what.md. Fix README's quick-start paragraph. One
+  > decision, then items 4-8."
+
+  The proposals ruled are G-1 and G-2 of meta/sessions/2026-12-10-step-references/proposals.md,
+  each as its option A.
+
+  ## What is ruled
+
+  | DDD-dec-81 row | As it stood | Now |
+  |---|---|---|
+  | Item 12, the upstream roadmap board | One card per method step | One card per move of the live card, 1 to 4, moving with the move's register |
+  | Maturity property | Incubating when step 1 is reported | Incubating when a move of the method is reported: it held on a case outside the framework's own data, per a field report |
+
+  "Reported", said of a move, means here what it meant for step 1: exercised on a case outside
+  the framework's own data, and held. A move that fails on such a case returns to [OPEN] and is
+  not reported.
+
+  ## What is filed
+
+  - GOVERNANCE.md: a superseding section above "Repository settings" (the Maturity row) and one
+    above "The two boards" (the roadmap). The lines below stay as written.
+
+  ## What is not changed
+
+  - The organisation property, which reads Experimental, and the roadmap board's cards on
+    GitHub Projects. Changing either is an admin act, Emil's, and this session cannot read the
+    board.
+  - DDD-dec-82's version rule and the evidence a ruling that moves a move rests on (P-10 of
+    #88's G2). Both are #97's.
+  - The rest of DDD-dec-81.
+
+  ## Relation to earlier decisions
+
+  - **Supersedes in part DDD-dec-81**: item 12's grain and the Maturity row's trigger. Not by the
+    supersedes field, because DDD-dec-81 is not wholly replaced.
+  - **Follows DDD-dec-124**, which left "the versions, roadmap and maturity property that count
+    ten steps" for later (its "What is not changed").
+basedOn:
+  - DDD-dec-81
+  - DDD-dec-124
+  - DDD-dec-74
+notes: |
+  Id. Checked at filing (2026-12-10, 15:35 UTC) on every branch of both repositories: 81 branches
+  downstream, every branch upstream. The highest decision file anywhere is DDD-dec-125
+  (claude/product-cli-run-rulings-2026-12-08, PR #106). No file holds DDD-dec-126. Three other
+  threads started the same day name DDD-dec-126 as the next free id in their session records
+  (the rule-1, t2b-four-moves and describe-an-act sessions, on their own branches). None filed
+  it. Whichever of them files next must take the next id free at its filing.
+
+  Weakest point, from proposals.md: "reported" was not defined for a move before this decision.
+  It is defined here for the Maturity trigger only. If #97 files a different meaning for the
+  version rule, this decision is read under it and the trigger follows (G-2, "What it breaks").
+
+  Falsifiers, from proposals.md. G-1: a ruling that moves the register of something smaller than
+  a move, which one card per move cannot show. G-2: a move reported under this trigger whose
+  field report a second outside case contradicts before any other move is reported.

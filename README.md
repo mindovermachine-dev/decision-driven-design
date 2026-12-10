@@ -64,15 +64,17 @@ A step added or moving register is a MINOR release (`DDD-dec-82`).
 
 ## Quick start
 
-[`method/quick-start.md`](method/quick-start.md) runs step 1 on the HTTP slice of Varve's own quick
-start, at Varve's release `v0.1.0-preview.15`. The slice is five requests: write a name, delete
-it, read now, read as of the first commit, list the commits. You map them into five act
-occurrences, give each an address, and order them causally. The as-of read turns out to depend on
-the write alone, although it runs after the delete.
+[`method/quick-start.md`](method/quick-start.md) makes an act map, in the four moves, of the HTTP
+slice of Varve's own quick start, at Varve's release `v0.1.0-preview.15`. The slice is five
+requests: write a name, delete it, read now, read as of the first commit, list the commits. You
+scope the map to the person running them, place the as-of read, and trace it back to the edge,
+where its pull is the request to go back. The trace shows that the as-of read depends on the write
+alone, although it runs after the delete. Doing it again finds that nothing in the request names
+the delete.
 
 Varve is the **subject** of the design, not a dependency. The example is **exposition, not
-evidence**. It is falsified by the junior-engineer test: someone at first contact performs the step
-and cannot name the value it gave them. Running that test is Emil's act, and it has not been run.
+evidence**. It is falsified by the junior-engineer test: someone at first contact makes the map
+and, after a move, cannot name the value it gave them. Running that test is Emil's act, and it has not been run.
 
 ## Run it in Claude Code
 
