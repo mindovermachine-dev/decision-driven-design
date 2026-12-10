@@ -64,3 +64,10 @@ The check is run again at filing.
 A peer Claude's instruction for this thread. Not Emil's words.
 
 > Work GitHub issue #93 in mindovermachine-dev/decision-driven-design (project instructions apply: Claude proposes, Emil rules; stop at every gate). It follows #92 (G1 ruled, G2 in progress on draft PR #126, stacked on #90's PR #112) and #90 (DDD-dec-128). All amend method/make-an-act-map.md; base on #92's branch and expect rebases. #97 (DDD-dec-129) noted #93 proposes a different move order, which bears on 1.0. #94 and #95 follow yours; #95 also gets four SDLC data gaps #90 found. Taken ids: DDD-dec-126 to 134; use DDD-dec-135. Claim ids DDD-address-12 to 16 are taken. Verify across all branches of both repos at filing. Open a PR; do not merge.
+
+## Added during the session
+
+| # | What | When |
+|---|---|---|
+| V-6 | The coordinator allocated `DDD-address-19` and `-20` to this session, and said `DDD-address-12` to `-18` are taken elsewhere. The id table above, written at arrival, named `-18` onwards as free | 2026-12-10, 16:15 UTC |
+| V-7 | #92's branch moved during the session (to `7ede5f6`, its G2). This session's commits add files under its own directory only, so the branch is rebased onto #92's head before it is pushed | 2026-12-10 |
