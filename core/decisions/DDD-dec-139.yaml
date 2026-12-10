@@ -1,5 +1,5 @@
 format: 1
-id: DDD-dec-137
+id: DDD-dec-139
 kind: decision
 statement: |
   The three points DDD-dec-125 left for Emil's review are ruled. (A-1) DDD-dec-117 overrode the clause DDD-dec-91 carries, that product-cli's draft log never claims the authority profile; DDD-dec-91 stands for the re-pin. (A-2) A genesis founds its own log, not the product: two logs, such as product-cli's draft log and Writ's log, may each found a genesis naming the same product IRI. (A-3) R-1 to R-8 land in one pull request.

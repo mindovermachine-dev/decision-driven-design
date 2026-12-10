@@ -130,7 +130,7 @@ The genesis is founded, not accepted.
   same content.
 - **One per product.** A second founding in the same log is refused. The genesis's `id` names the
   genesis decision for the life of the product.
-- **A founding is of its log.** *Amended 2026-12-10 (`DDD-dec-137`, A-2).* Two logs may each found
+- **A founding is of its log.** *Amended 2026-12-10 (`DDD-dec-139`, A-2).* Two logs may each found
   a genesis naming the same product IRI, as product-cli's draft log and Writ's log do. Neither
   founding confers anything in the other log (§4.1, A13).
 
@@ -520,7 +520,7 @@ its own log, in a first stage:
 Roles, scopes over decision kinds and grants to others come with the rework named in "Not settled
 yet". Force there is local to the draft log, as it is in any log (§4.7, A13): nothing accepted in
 a draft log is in force in Writ's log of the same product, or the reverse. Each log founds its
-own genesis naming the same product IRI (§2.2, `DDD-dec-137`, A-2).
+own genesis naming the same product IRI (§2.2, `DDD-dec-139`, A-2).
 
 ---
 
