@@ -50,3 +50,12 @@ needed.
 
 **Result:** held on every row. One query added after the predictions, and so not predicted: the
 rejections reachable through a step, which found finding 13 (`survey.md` §3).
+
+## P-4 — the full gate before G1
+
+`python3 scripts/ci.py` passes on the branch with deliverables 1 to 3. The session changes only
+files under `meta/sessions/`, which no gate reads except the session index.
+Weakest point: the releases gate needs the tags fetched; a shallow clone fails it for reasons
+that are not the session's.
+
+**Result:** held, after `git fetch --force --tags origin`: all gates passed.
