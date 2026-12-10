@@ -25,3 +25,15 @@ Written after operation 1. The probe reads the acme data (`applications/pdlc/gra
 | P-2.4 | The live card's trace makes every reading from outside the map's scope a pull. "A cut is a handoff" makes some of those not pulls. The two meet only if the same crossing is a pull in the map and a handoff in the process view || Held. P-c's weakest point: in the map a cut is a pull at the edge, in the view a handoff |
 | P-2.5 | Of `DDD-dec-130`'s evaluation items (#99, PR #110), T-9 (composites and seams) can be taken into the card by this issue. T-10 (the records beside the map) and T-11 cannot || Held in part. T-9's second half can be taken in; its first half stays as a check on the method. T-10 and T-11 stay (P-e) |
 | P-2.6 | `DDD-dec-134` and `DDD-address-15` are still free on every branch of both repositories when the proposals are written || Missed in part. `DDD-dec-134` is free. `DDD-address-15` is named, with `-14`, in #102's proposals (PR #124), found at the re-check. The proposals name `DDD-address-16`, taken at filing |
+
+## Operation 3 — filing and the card (deliverable 3)
+
+Written 2026-12-10 after the G1 ruling was recorded, before any file under `core/` or `method/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-134` and `DDD-address-16` validate first time. Retiring `DDD-address-08` needs `retired_from: projected` and passes. The validator's warning count rises by at most one, a rule-1 limb candidate on the new claim's statement | |
+| P-3.2 | The change to `method/make-an-act-map.md` is additions only: `git diff --numstat` against `1c0d31a` shows 0 deleted lines under `method/` | |
+| P-3.3 | The plugin gate passes with no re-pin, because the plugin reads at the tag `v0.8.0` | |
+| P-3.4 | Drawn with declared readings, the SDLC composite act ("realise a change") fails at least one per-tree check at a stage composite, because the stages' readings as the lifecycle documents state them do not match their children's | |
+| P-3.5 | No data under `applications/` changes. Every gap the example finds is a finding for #95 | |
