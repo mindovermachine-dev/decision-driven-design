@@ -24,3 +24,15 @@ The probe reads `applications/pdlc/graph/acts.ttl`, `applications/sdlc/acts/acts
 | P-2.4 | The weakest point of the issue is ruling 7 against the map's scope: user acceptance inside the SDLC puts a decision held by someone outside the How owner's team inside the How owner's scope, against `DDD-address-06`'s "the people doing the work can make without asking anyone else". Either the scope's holder is wider than the team, or user acceptance is a cut, as the issue's own last line on it says | Held. The weakest point at the top of `proposals.md`, with Q-2. Sharper than foreseen: the issue's own gloss of `DDD-address-06` narrows "holders" to "the people doing the work" (K-4) |
 | P-2.5 | Two new claims are proposed at most, `DDD-address-25` and `-26`. One of them is the scope of a map as a list of decisions with a side each. Neither is needed if Emil reads the SDLC findings as data changes only | Held for the count: `DDD-address-25` and `-26`. **Missed** on the content: neither is the scope as a list of decisions, which stays SDLC text. They are user acceptance (P-a) and the shields (P-e) |
 | P-2.6 | `DDD-dec-138`, `DDD-address-25` and `-26` are still free on every branch of both repositories when the proposals are written | Held. At the re-check (87 branches downstream, 28 upstream) none of the three is named, nor the new act ids o5r, o5c, o13a, oUA |
+
+## Operation 3 — filing and the changes to the SDLC (G2)
+
+Written after the G1 ruling and before any file outside the session directory changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-138`, `DDD-address-25` and `-26` are still free on every branch of both repositories at filing | |
+| P-3.2 | Making o13 a composite moves every reference to "the deployment" from o13 to o13d: the four DORA queries, `forecast.py`, the restoration shape, `demand-flow.ttl`'s traces and discharges, and the PDLC's reads of o13. The four DORA readings over the example record keep their values, since the swap takes o13's place in each issue | |
+| P-3.3 | The thing axis restates the act labels: no two act sites differ only on it (the weakest point of P-b). So the probe finds zero pairs, and the axis is kept on the ruling while the falsifier stays open | |
+| P-3.4 | Both checkers and `ci.py` pass after the change, with every existing plant still caught after its address is rewritten, and new plants for unknown outside an outward act, oUA on an issue whose tolerance is not held by a person, and an address that carries a place | |
+| P-3.5 | Nothing under `core/claims/` other than the two new claims changes, and no upstream file changes | |

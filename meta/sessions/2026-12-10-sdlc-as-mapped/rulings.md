@@ -74,3 +74,13 @@ The issue's own findings are in `prompt.md`, "Findings on filed material", and a
 | F-10 | `sdlc.md` §13's bootstrap header already carries "the implementation-assurance level" per issue. So assurance is declared on the issue, as the locus is, but the address does not carry it | `applications/sdlc/sdlc.md` §13, §2 |
 | F-11 | `DDD-address-06` makes the scope "the decisions its holders take" and a decision outside it "world to the map", reaching the map "only as ground crossing its edge". `DDD-address-16` lets the process run past the scope, with cuts as handoffs. #92's worked example already found o10 at locus What to be a cut inside the SDLC's tree | `core/claims/DDD-address-06.yaml`, `-16`; the live card's "realise a change" |
 | F-12 | `pdlc.md` §12 makes o16 refuse a turning-on without a ready-for-users verdict, and `sdlc.md` §7 makes the toggle store enforce it. R-1's order ("the What does user acceptance, and then the When can release") is already filed, at the PDLC's layer | `applications/sdlc/sdlc.md` §7; `applications/pdlc/graph/acts.ttl` (o16 depends on oR) |
+
+## G1, 2026-12-10
+
+Ruled by Emil on a decision card in this thread at 18:15 UTC. The card's question and the option he chose, verbatim:
+
+> Rule #95's G1: accept the recommendations in proposals.md?
+>
+> **Accept all recommendations** — I file DDD-dec-138, DDD-address-25 and -26, and change applications/sdlc/ by supersession, with the acme stock change as the example.
+
+Read as: Q-1 to Q-6 take their recommended answers, and P-a to P-f stand as proposed (`proposals.md`, Part C). That includes the items `proposals.md` marks `UNVERIFIED — Emil review` inside an accepted proposal: they are carried into the filing as written, and each keeps its mark there, since the card ruled the recommendations and did not confirm the reasoning item by item.
