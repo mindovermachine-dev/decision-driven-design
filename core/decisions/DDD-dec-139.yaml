@@ -1,0 +1,43 @@
+format: 1
+id: DDD-dec-139
+kind: decision
+statement: |
+  The three points DDD-dec-125 left for Emil's review are ruled. (A-1) DDD-dec-117 overrode the clause DDD-dec-91 carries, that product-cli's draft log never claims the authority profile; DDD-dec-91 stands for the re-pin. (A-2) A genesis founds its own log, not the product: two logs, such as product-cli's draft log and Writ's log, may each found a genesis naming the same product IRI. (A-3) R-1 to R-8 land in one pull request.
+principal: Emil
+made: |
+  2026-12-10, in a claude.ai project thread (verbatim in meta/sessions/2026-12-10-product-cli-run-landing/prompt.md): Emil asked for Claude's recommendations on the three points and for the change to be landed ("give me your receommendations and then you land it"); Emil's approval of this branch's head is the ratification act
+resolution: |
+  ## A-1. DDD-dec-117 already meant it.
+
+  DDD-dec-117 superseded product-cli's D1.11, whose words were that the tool "holds no key and no
+  grant, offers no acceptance under a grant". An acceptance under a grant is held only by a log
+  that claims the authority profile. So the clause DDD-dec-91 carries from DDD-dec-72, that the
+  draft log "never" claims the profile, was overridden by DDD-dec-117 on 2026-11-08, and
+  DDD-dec-125 R-1 states the first stage of what 117 ruled. DDD-dec-91 stays in force for the
+  re-pin, which is its ruling, so no supersedes edge is added.
+
+  ## A-2. One founding per log.
+
+  A genesis founds its own log, not the product. The draft log's genesis founds the draft log, and
+  Writ's founds Writ's log, each naming the same P. authority.md §2.2's "a second founding in the
+  same log is refused" is the whole rule. Force stays local to each log (§4.1, A13), so neither
+  founding confers anything in the other. The (open) marks in product-definition.md and
+  authority.md are closed.
+
+  ## A-3. One pull request.
+
+  R-1 to R-8 land together. Most of what product-cli's run cites rests on R-1, and splitting it
+  would buy nothing. This was already so when #106 and #107 landed through #113 on 2026-12-10;
+  A-3 records it.
+basedOn:
+  - DDD-dec-125
+  - DDD-dec-117
+  - DDD-dec-91
+  - DDD-dec-86
+notes: |
+  Why a new decision and not an edit. DDD-dec-125 had landed (main 4439825) before these points
+  were applied, so they are filed here rather than written into it. DDD-dec-125's notes still mark
+  the three points UNVERIFIED — Emil review; this decision is their answer.
+
+  Review trigger. A reader needs force to cross from the draft log to Writ's log, or a single log
+  must hold two genesis records for one P: A-2's ground is gone.

@@ -21,7 +21,7 @@ merged on 2026-11-02, and no point in it is open or waiting for a ruling. One la
 (2026-11-08) amends it: the product framework carries roles, and a scope also ranges over decision
 kinds. §3.1, §3.2 and Appendix B's roles row have not yet been reworked to it ("Not settled yet"). A
 decision of 2026-12-08 changes who claims the profile, and nothing in it: product-cli's draft log
-does, for its own log (§6.3). That leaves one point open ("Not settled yet"). It has been executed over
+does, for its own log (§6.3), and each log founds its own genesis (§2.2, amended 2026-12-10). It has been executed over
 one hand-built worked example (§9) and over generated histories (§8.3). Neither shows that any
 other implementation or any real log holds it.
 
@@ -130,6 +130,9 @@ The genesis is founded, not accepted.
   same content.
 - **One per product.** A second founding in the same log is refused. The genesis's `id` names the
   genesis decision for the life of the product.
+- **A founding is of its log.** *Amended 2026-12-10 (`DDD-dec-139`, A-2).* Two logs may each found
+  a genesis naming the same product IRI, as product-cli's draft log and Writ's log do. Neither
+  founding confers anything in the other log (§4.1, A13).
 
 ### 2.3 Transfer
 
@@ -516,8 +519,8 @@ its own log, in a first stage:
 
 Roles, scopes over decision kinds and grants to others come with the rework named in "Not settled
 yet". Force there is local to the draft log, as it is in any log (§4.7, A13): nothing accepted in
-a draft log is in force in Writ's log of the same product, or the reverse. Whether two logs may
-each found a genesis naming one product IRI is not ruled ("Not settled yet").
+a draft log is in force in Writ's log of the same product, or the reverse. Each log founds its
+own genesis naming the same product IRI (§2.2, `DDD-dec-139`, A-2).
 
 ---
 
@@ -705,10 +708,6 @@ ledger" is not a reason for anything here. Each row says why it was kept, change
   decision kinds as well as What element kinds. §3.1 and §3.2 still define a scope as a set of
   ontology classes. Reworking them is the specification-feasibility work's. Which of its items the
   roles row belongs to is that decision's own reading, not yet confirmed by Emil.
-- **One product, two foundings** (§2.2, §6.3) *(open)*. §2.2 refuses a second founding in the same
-  log. product-cli's draft log and Writ's log are two logs, and each founds a genesis naming the
-  same product IRI. Force is local to each, so neither reaches the other. Deciding it would say
-  whether a draft log's genesis is a founding of the product, or only of the draft.
 
 ---
 
