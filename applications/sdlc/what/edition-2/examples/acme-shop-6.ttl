@@ -1,0 +1,235 @@
+# The acme-shop What in sdlc edition 2 with its pulls (#81, DDD-dec-141; what.md §3.8). An example,
+# not a What-version: nothing pins it yet, so it has no vectors (they are written once, when a
+# What-version first pins it). A test product only.
+#
+# It is fixtures/acme-shop-5-in-edition-2.ttl (acme-shop-5.ttl in edition 2's forms) with these
+# changes, and nothing else:
+#   - three pulls, each with two outcomes: a consumer wants to buy, a customer wants part of an
+#     order back, a partner shop wants to place an order for its customer; the two user triggers
+#     and a new external trigger each answer one (C1, C3);
+#   - two declared origins outside the scope, the buying pulls' ground (C8; the ruling of
+#     2026-11-18, 10:47). There is no catalogue View: no event in the example could build one;
+#   - a "Checkout" step in a "buy" flow offering Place order to Customer (finding 7, C5), with
+#     its heading key, and the root navigates to it;
+#   - an "All orders" step offered to Staff, showing Order summary (finding 8, C6);
+#   - a subject kind "Partner shop" of nature external, and the trigger within shop-api through
+#     which it places orders (finding 9, C7);
+#   - four scenarios: refund part of an order; refund another customer's order (rejects by
+#     refund-by-owner); place an order with no lines (rejects by order-has-lines); place an order
+#     as a partner shop. Every scenario shows one outcome of a pull (C4). The two invariants that
+#     warned in the fixture now have rejecting scenarios.
+@prefix sdlc: <https://decision-driven-design.dk/ns/sdlc#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix w:    <https://acme.example/products/shop/what/> .
+
+<https://acme.example/products/shop> a sdlc:Product ;
+    rdfs:label "Acme Shop" ;
+    sdlc:purpose "Sell to consumers and refund them, over one ordering model." .
+
+# ---- §3.1 the Ordering domain
+w:01M610JNAMYTKTBXP8KD0BQ2G0 a sdlc:Domain ; sdlc:within <https://acme.example/products/shop> ; rdfs:label "Ordering" ;
+    sdlc:purpose "Take orders from customers, and give back what they ask to have refunded." .
+w:01M610JNAMH5Y3FP9BFRZJ6QSS a sdlc:BoundedContext ; sdlc:within w:01M610JNAMYTKTBXP8KD0BQ2G0 ; rdfs:label "Ordering" ;
+    sdlc:definition "Placing an order and refunding part of what was paid for it. Here an order is one paid purchase by one customer." ;
+    sdlc:ubiquitousTerm "Order" , "Refund" .
+
+w:01M610JNAMCAGMKBDKSY0GQ0S1 a sdlc:Entity ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Order" ;
+    sdlc:definition "A placed, paid order." ; sdlc:isAggregateRoot true .
+w:01M610JNAM71CMH9AJ4YSGX3MV a sdlc:Field ; sdlc:within w:01M610JNAMCAGMKBDKSY0GQ0S1 ; rdfs:label "customer_id" ; sdlc:fieldType xsd:string .
+w:01M610JNAMBV0GKE9KYASYPJCA a sdlc:Field ; sdlc:within w:01M610JNAMCAGMKBDKSY0GQ0S1 ; rdfs:label "paid_total" ; sdlc:fieldType xsd:integer .
+w:01M610JNAMHGKDY5GHJRB7FGRM a sdlc:Field ; sdlc:within w:01M610JNAMCAGMKBDKSY0GQ0S1 ; rdfs:label "refunded_total" ; sdlc:fieldType xsd:integer .
+
+w:01M610JNAMBF0DD4V6Y2W1XFC7 a sdlc:Invariant ; sdlc:within w:01M610JNAMCAGMKBDKSY0GQ0S1 ; rdfs:label "order has lines" ;
+    sdlc:wireName "order-has-lines" ; sdlc:statement "An order cannot be placed with no lines." .
+w:01M610JNAMRDJE9PM59PYRRD3J a sdlc:Invariant ; sdlc:within w:01M610JNAMCAGMKBDKSY0GQ0S1 ; rdfs:label "refund by owner" ;
+    sdlc:wireName "refund-by-owner" ; sdlc:statement "Only the order's customer may request its refund." .
+w:01M610JNAMBBMM4NHG16BQTNRE a sdlc:Invariant ; sdlc:within w:01M610JNAMCAGMKBDKSY0GQ0S1 ; rdfs:label "refund within paid" ;
+    sdlc:wireName "refund-within-paid" ; sdlc:statement "refunded_total + amount <= paid_total." .
+
+# ---- §3.2 events and commands, with payload fields in order
+w:01M610JNAMCQ2R6MG31Q07DWMX a sdlc:Command ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Place order" ; sdlc:wireName "place-order" ;
+    sdlc:targets w:01M610JNAMCAGMKBDKSY0GQ0S1 ; sdlc:emits w:01M610JNAM3FKSYQJ0NPEMRJQ5 ; sdlc:fieldOrder ( w:01M610JNAMPJPTACP44JCE5B2S w:01M6DV7NZXBJYTCMTHJY6FQMRZ ) .
+w:01M610JNAMPJPTACP44JCE5B2S a sdlc:Field ; sdlc:within w:01M610JNAMCQ2R6MG31Q07DWMX ; rdfs:label "lines" ; sdlc:wireName "lines" ; sdlc:fieldType xsd:integer .
+w:01M6DV7NZXBJYTCMTHJY6FQMRZ a sdlc:Field ; sdlc:within w:01M610JNAMCQ2R6MG31Q07DWMX ; rdfs:label "currency" ; sdlc:wireName "currency" ; sdlc:fieldType xsd:string .
+w:01M610JNAMC74SDA3DVDE332WB a sdlc:Command ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Refund order" ; sdlc:wireName "refund-order" ;
+    sdlc:targets w:01M610JNAMCAGMKBDKSY0GQ0S1 ; sdlc:emits w:01M610JNAMJPDE0DG2T4TY6X9A ; sdlc:fieldOrder ( w:01M610JNAMXAPW6HP60ZS6H37V ) .
+w:01M610JNAMXAPW6HP60ZS6H37V a sdlc:Field ; sdlc:within w:01M610JNAMC74SDA3DVDE332WB ; rdfs:label "amount" ; sdlc:wireName "amount" ; sdlc:fieldType xsd:integer .
+
+w:01M610JNAM3FKSYQJ0NPEMRJQ5 a sdlc:Event ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Order placed" ; sdlc:wireName "order-placed" ;
+    sdlc:changes w:01M610JNAMCAGMKBDKSY0GQ0S1 ; sdlc:fieldOrder ( w:01M610JNAM0RKJ7T4099SW1N77 w:01M610JNAM959BR6Y50HZ3WME4 ) .
+w:01M610JNAM0RKJ7T4099SW1N77 a sdlc:Field ; sdlc:within w:01M610JNAM3FKSYQJ0NPEMRJQ5 ; rdfs:label "customer_id" ; sdlc:wireName "customer_id" ; sdlc:fieldType xsd:string .
+w:01M610JNAM959BR6Y50HZ3WME4 a sdlc:Field ; sdlc:within w:01M610JNAM3FKSYQJ0NPEMRJQ5 ; rdfs:label "paid_total" ; sdlc:wireName "paid_total" ; sdlc:fieldType xsd:integer .
+w:01M610JNAMJPDE0DG2T4TY6X9A a sdlc:Event ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Order refunded" ; sdlc:wireName "order-refunded" ;
+    sdlc:changes w:01M610JNAMCAGMKBDKSY0GQ0S1 ; sdlc:fieldOrder ( w:01M610JNAM2HPRB9QBTYD15XZ7 ) .
+w:01M610JNAM2HPRB9QBTYD15XZ7 a sdlc:Field ; sdlc:within w:01M610JNAMJPDE0DG2T4TY6X9A ; rdfs:label "amount" ; sdlc:wireName "amount" ; sdlc:fieldType xsd:integer .
+
+# ---- §3.3 the Decider, its logic by digest, and one scenario
+w:01M610JNAMMP5V59XRNHD39R5A a sdlc:Decider ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Order" ;
+    sdlc:decidesFor w:01M610JNAMCAGMKBDKSY0GQ0S1 ; sdlc:handles w:01M610JNAMCQ2R6MG31Q07DWMX , w:01M610JNAMC74SDA3DVDE332WB ;
+    sdlc:reads w:01M610JNAM71CMH9AJ4YSGX3MV , w:01M610JNAMBV0GKE9KYASYPJCA , w:01M610JNAMHGKDY5GHJRB7FGRM , w:01M610JNAMQHZ7H4Y0GVEQAWBG ;
+    sdlc:rejects w:01M610JNAMBF0DD4V6Y2W1XFC7 , w:01M610JNAMRDJE9PM59PYRRD3J , w:01M610JNAMBBMM4NHG16BQTNRE ;
+    sdlc:logic "sha256:24c18e0148752eab9667545a85182b9ee7ab03d8d7c60d8259f5b69e6a260e6b" ; sdlc:logicMediaType "application/yaml" .
+w:01M610JNAM51J0KCR35NQCD9YC a sdlc:Scenario ; sdlc:within w:01M610JNAMMP5V59XRNHD39R5A ; rdfs:label "refund beyond what was paid" ;
+    sdlc:given ( [ sdlc:event w:01M610JNAM3FKSYQJ0NPEMRJQ5 ;
+                   sdlc:with [ sdlc:field w:01M610JNAM0RKJ7T4099SW1N77 ; sdlc:value "c-1" ] , [ sdlc:field w:01M610JNAM959BR6Y50HZ3WME4 ; sdlc:value "100"^^xsd:integer ] ] ) ;
+    sdlc:when [ sdlc:command w:01M610JNAMC74SDA3DVDE332WB ; sdlc:asSubject w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+                sdlc:with [ sdlc:field w:01M610JNAMXAPW6HP60ZS6H37V ; sdlc:value "150"^^xsd:integer ] , [ sdlc:field w:01M610JNAMQHZ7H4Y0GVEQAWBG ; sdlc:value "c-1" ] ] ;
+    sdlc:thenReject w:01M610JNAMBBMM4NHG16BQTNRE ;
+    sdlc:shows w:01M9GM7T4HKF0TGQ11A9ZR5SCM .
+w:01M6R528AR7NHDH4S9NBMDRXR5 a sdlc:Scenario ; sdlc:within w:01M610JNAMMP5V59XRNHD39R5A ; rdfs:label "place an order as a customer" ;
+    sdlc:given () ;
+    sdlc:when [ sdlc:command w:01M610JNAMCQ2R6MG31Q07DWMX ; sdlc:asSubject w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+                sdlc:with [ sdlc:field w:01M610JNAMPJPTACP44JCE5B2S ; sdlc:value "2"^^xsd:integer ] , [ sdlc:field w:01M6DV7NZXBJYTCMTHJY6FQMRZ ; sdlc:value "DKK" ] ,
+                          [ sdlc:field w:01M610JNAMQHZ7H4Y0GVEQAWBG ; sdlc:value "c-1" ] ] ;
+    sdlc:thenEmit ( [ sdlc:event w:01M610JNAM3FKSYQJ0NPEMRJQ5 ] ) ;
+    sdlc:shows w:01M9GM7T4HD00NHX6KGGEKEE1V .
+
+# ---- §3.2, §3.4 the View and its Projector, keyed for scoping
+w:01M610JNAMFTV81M9FR1TXEN03 a sdlc:View ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Order summary" ;
+    sdlc:projects w:01M610JNAM3FKSYQJ0NPEMRJQ5 , w:01M610JNAMJPDE0DG2T4TY6X9A ; sdlc:hasState sdlc:statePresent , sdlc:stateEmpty .
+w:01M610JNAM10QDGKF29GWXSHK1 a sdlc:Field ; sdlc:within w:01M610JNAMFTV81M9FR1TXEN03 ; rdfs:label "customer_id" ; sdlc:wireName "customer_id" ; sdlc:fieldType xsd:string .
+w:01M610JNAMD2PDDKQRCW18Z0E4 a sdlc:Projector ; sdlc:within w:01M610JNAMH5Y3FP9BFRZJ6QSS ; rdfs:label "Order summary" ;
+    sdlc:projectsFor w:01M610JNAMFTV81M9FR1TXEN03 ; sdlc:folds w:01M610JNAM3FKSYQJ0NPEMRJQ5 , w:01M610JNAMJPDE0DG2T4TY6X9A ; sdlc:keyedBy w:01M610JNAM10QDGKF29GWXSHK1 ;
+    sdlc:logic "sha256:a39a05f9c3f992f4f839c892bab65c7d45fc23a1f5e52a1ca9a793045f93770d" ; sdlc:logicMediaType "application/yaml" .
+
+# ---- §3.7 subject kinds, their claims, and the View's scope
+w:01M610JNAMMSAY8ZWD1TMMZ8HH a sdlc:SubjectKind ; sdlc:within w:01M610JNAMYTKTBXP8KD0BQ2G0 ; rdfs:label "Customer" ; sdlc:wireName "customer" ; sdlc:nature sdlc:natureHuman ;
+    sdlc:definition "A person who buys from the shop, and may ask for a refund of their own orders." .
+w:01M610JNAMQHZ7H4Y0GVEQAWBG a sdlc:Field ; sdlc:within w:01M610JNAMMSAY8ZWD1TMMZ8HH ; rdfs:label "customer_id" ; sdlc:wireName "customer_id" ; sdlc:fieldType xsd:string .
+w:01M610JNAMHKDH8MYYBGG3DBMA a sdlc:SubjectKind ; sdlc:within w:01M610JNAMYTKTBXP8KD0BQ2G0 ; rdfs:label "Staff" ; sdlc:wireName "staff" ; sdlc:nature sdlc:natureHuman ;
+    sdlc:definition "A person who works for the shop, and may see every order." .
+w:01M610JNAMF373V3PH2FNTY837 a sdlc:ScopeRule ; sdlc:within w:01M610JNAMFTV81M9FR1TXEN03 ; rdfs:label "customers see their own orders" ;
+    sdlc:forSubject w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+    sdlc:key [ sdlc:viewField w:01M610JNAM10QDGKF29GWXSHK1 ; sdlc:claim w:01M610JNAMQHZ7H4Y0GVEQAWBG ; sdlc:operator sdlc:operatorEquals ] .
+w:01M610JNAM10YNEPYPSXB6RMCT a sdlc:ScopeRule ; sdlc:within w:01M610JNAMFTV81M9FR1TXEN03 ; rdfs:label "staff see every order" ;
+    sdlc:forSubject w:01M610JNAMHKDH8MYYBGG3DBMA .
+
+# ---- §3.2.5 the systems
+w:01M610JNAMV23W7Y9YQKZPJ4ZA a sdlc:System ; sdlc:within <https://acme.example/products/shop> ; rdfs:label "shop-api" ;
+    sdlc:systemKind sdlc:systemKindService ; sdlc:purpose "The ordering service other systems call." ;
+    sdlc:referencesDomain w:01M610JNAMYTKTBXP8KD0BQ2G0 .
+w:01M610JNAM8K9PG653537FE7EG a sdlc:System ; sdlc:within <https://acme.example/products/shop> ; rdfs:label "shop-bff" ;
+    sdlc:systemKind sdlc:systemKindApplication ; sdlc:purpose "The customer-facing web shop." ;
+    sdlc:referencesDomain w:01M610JNAMYTKTBXP8KD0BQ2G0 ; sdlc:targetsClass sdlc:GUI ; sdlc:targetsContext w:01M610JNAMPMZF1RVXMWH5WTHK .
+w:01M610JNAMPMZF1RVXMWH5WTHK a sdlc:ContextOfUse ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "web" ; sdlc:dimension sdlc:dimensionPlatform .
+w:01M610JNAMM87QX4FY174WWP2R a sdlc:DeclaredTarget ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "Acme design system" ;
+    sdlc:targetKind sdlc:targetKindDesignSystem ; sdlc:edition "DS@1@https://design.acme.example/packages/acme-ds" .
+w:01M610JNAM4J9NN1M290V2F9WH a sdlc:DeclaredTarget ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "Acme content store" ;
+    sdlc:targetKind sdlc:targetKindContentStore ; sdlc:edition "CS@1@https://design.acme.example/packages/acme-content" ;
+    sdlc:locale "en-GB" , "da-DK" .
+
+# ---- §3.2.0, §3.2.1, §3.2.4 triggers, a flow, a UI step, the root
+w:01M610JNAMGPYXD4X3VAE9RBC0 a sdlc:Trigger ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "customer places an order" ;
+    sdlc:source sdlc:sourceUser ; sdlc:subject w:01M610JNAMMSAY8ZWD1TMMZ8HH ; sdlc:issues w:01M610JNAMCQ2R6MG31Q07DWMX ;
+    sdlc:answers w:01M9GM7T4GJQ44R9RP88JFJRV0 .
+w:01M610JNAMHZ5N0XY7Z0YCH227 a sdlc:Trigger ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "customer asks for a refund" ;
+    sdlc:source sdlc:sourceUser ; sdlc:subject w:01M610JNAMMSAY8ZWD1TMMZ8HH ; sdlc:issues w:01M610JNAMC74SDA3DVDE332WB ;
+    sdlc:answers w:01M9GM7T4HT7XHJEAT6S4ZVNY8 .
+
+w:01M610JNAM18X2V4SPKEV6G1M5 a sdlc:SystemRoot ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "shop-bff root" ; sdlc:navigatesFromRoot w:01M610JNAMWPGKQNH3B0N3KBTH , w:01M9GM7T4HTN749PZE3TMFF8Q7 .
+w:01M610JNAMWPGKQNH3B0N3KBTH a sdlc:Flow ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "refund" ; sdlc:entryPage w:01M610JNAM76HYQ9AXTP6ZDY81 .
+w:01M610JNAM76HYQ9AXTP6ZDY81 a sdlc:UIStep ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "Order detail" ; sdlc:inFlow w:01M610JNAMWPGKQNH3B0N3KBTH ;
+    sdlc:offeredTo w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+    sdlc:references w:01M610JNAM8Y7FS4CTRQQV5KR5 ;
+    sdlc:mustSatisfy <https://www.w3.org/TR/WCAG22/#target-size-minimum> .
+w:01M610JNAM967F0A5307C936ZR a sdlc:Interaction ; sdlc:within w:01M610JNAM76HYQ9AXTP6ZDY81 ; rdfs:label "show the order" ;
+    sdlc:projection w:01M610JNAMFTV81M9FR1TXEN03 ; sdlc:typedAs sdlc:aioDisplayValue .
+w:01M610JNAM9S56WC3FTWZWGS35 a sdlc:Interaction ; sdlc:within w:01M610JNAM76HYQ9AXTP6ZDY81 ; rdfs:label "enter the amount" ;
+    sdlc:field w:01M610JNAMXAPW6HP60ZS6H37V ; sdlc:typedAs sdlc:aioNumericEntry .
+w:01M610JNAMEGJXF540DC0FMQXC a sdlc:Interaction ; sdlc:within w:01M610JNAM76HYQ9AXTP6ZDY81 ; rdfs:label "ask for the refund" ;
+    sdlc:command w:01M610JNAMC74SDA3DVDE332WB ; sdlc:typedAs sdlc:aioTriggerAction .
+w:01M610JNAMJD5JN6VT0J0KZQW0 a sdlc:StateAnnotation ; sdlc:within w:01M610JNAM76HYQ9AXTP6ZDY81 ; rdfs:label "no such order" ;
+    sdlc:forState sdlc:stateEmpty ; sdlc:meaning "The order is not the customer's or does not exist; offer the way back to their orders." ;
+    sdlc:references w:01M6E2R1E1F1XTRE0000000001 .
+w:01M6E2R1E1F1XTRE0000000001 a sdlc:ContentKey ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "no such order message" ; sdlc:role sdlc:roleEmptyMessage .
+w:01M610JNAM8Y7FS4CTRQQV5KR5 a sdlc:ContentKey ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "order detail heading" ; sdlc:role sdlc:roleHeading .
+
+# ---- §3.6 a product-wide architectural constraint
+w:01M610JNAMGQQ2DJENWGA6MWCK a sdlc:ArchitecturalConstraint ; sdlc:within <https://acme.example/products/shop> ;
+    rdfs:label "personal data resides in the EU" ;
+    sdlc:statement "Every store of personal data, in every deployment of every system, is in an EU-jurisdiction region." ;
+    sdlc:onDimension sdlc:dimensionDataStoreJurisdiction ; sdlc:comparator sdlc:comparatorWithin ; sdlc:demandValue "EU" .
+
+# ---- §3.8 the pulls, their outcomes and origins
+w:01M9GM7T4GJQ44R9RP88JFJRV0 a sdlc:Pull ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "a consumer wants to buy" ;
+    sdlc:heldBy w:01M610JNAMMSAY8ZWD1TMMZ8HH ; sdlc:about w:01M610JNAMBV0GKE9KYASYPJCA ;
+    sdlc:arisesFrom w:01M9GM7T4HZZRM1GDGJ1N86HCM ; sdlc:tolerates w:01M9GM7T4HD00NHX6KGGEKEE1V .
+w:01M9GM7T4HD00NHX6KGGEKEE1V a sdlc:Outcome ; sdlc:within w:01M9GM7T4GJQ44R9RP88JFJRV0 ; rdfs:label "placed and paid" .
+w:01M9GM7T4H79A67C6VRPC3AXW0 a sdlc:Outcome ; sdlc:within w:01M9GM7T4GJQ44R9RP88JFJRV0 ; rdfs:label "refused" .
+w:01M9GM7T4HZZRM1GDGJ1N86HCM a sdlc:Origin ; sdlc:within <https://acme.example/products/shop> ; rdfs:label "the shop's listing on a price-comparison site" .
+
+w:01M9GM7T4HT7XHJEAT6S4ZVNY8 a sdlc:Pull ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "a customer wants part of an order back" ;
+    sdlc:heldBy w:01M610JNAMMSAY8ZWD1TMMZ8HH ; sdlc:about w:01M610JNAMHGKDY5GHJRB7FGRM ;
+    sdlc:arisesFrom w:01M610JNAMFTV81M9FR1TXEN03 ; sdlc:tolerates w:01M9GM7T4H91N4F3VXWETS70SJ .
+w:01M9GM7T4H91N4F3VXWETS70SJ a sdlc:Outcome ; sdlc:within w:01M9GM7T4HT7XHJEAT6S4ZVNY8 ; rdfs:label "given back" .
+w:01M9GM7T4HKF0TGQ11A9ZR5SCM a sdlc:Outcome ; sdlc:within w:01M9GM7T4HT7XHJEAT6S4ZVNY8 ; rdfs:label "refused" .
+
+w:01M9GM7T4H314PZEPBPM3G3VFT a sdlc:Pull ; sdlc:within w:01M610JNAMV23W7Y9YQKZPJ4ZA ; rdfs:label "a partner shop wants to place an order for its customer" ;
+    sdlc:heldBy w:01M9GM7T4HNQMTJ3A3C7WG5V00 ; sdlc:about w:01M610JNAMBV0GKE9KYASYPJCA ;
+    sdlc:arisesFrom w:01M9GM7T4H4YAJQGXKGBDNKQ68 ; sdlc:tolerates w:01M9GM7T4HREHBVFZ9EBT5ZGT8 .
+w:01M9GM7T4HREHBVFZ9EBT5ZGT8 a sdlc:Outcome ; sdlc:within w:01M9GM7T4H314PZEPBPM3G3VFT ; rdfs:label "placed and paid" .
+w:01M9GM7T4H3QC7C5FHX2EXJBEW a sdlc:Outcome ; sdlc:within w:01M9GM7T4H314PZEPBPM3G3VFT ; rdfs:label "refused" .
+w:01M9GM7T4H4YAJQGXKGBDNKQ68 a sdlc:Origin ; sdlc:within <https://acme.example/products/shop> ; rdfs:label "the partner shop's own storefront" .
+
+# ---- §3.7, §3.2.5 the partner shop, and its entry into shop-api
+w:01M9GM7T4HNQMTJ3A3C7WG5V00 a sdlc:SubjectKind ; sdlc:within w:01M610JNAMYTKTBXP8KD0BQ2G0 ; rdfs:label "Partner shop" ; sdlc:wireName "partner-shop" ; sdlc:nature sdlc:natureExternal ;
+    sdlc:definition "Another shop's system that places orders here for its own customers." .
+w:01M9GM7T4HCF75JPW108NWPRSF a sdlc:Trigger ; sdlc:within w:01M610JNAMV23W7Y9YQKZPJ4ZA ; rdfs:label "partner shop places an order" ;
+    sdlc:source sdlc:sourceExternal ; sdlc:subject w:01M9GM7T4HNQMTJ3A3C7WG5V00 ; sdlc:issues w:01M610JNAMCQ2R6MG31Q07DWMX ;
+    sdlc:answers w:01M9GM7T4H314PZEPBPM3G3VFT .
+
+# ---- §3.2.1 the checkout step, its flow, and the staff step
+w:01M9GM7T4HTN749PZE3TMFF8Q7 a sdlc:Flow ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "buy" ; sdlc:entryPage w:01M9GM7T4HS25TNAADZ6TGJ1FG .
+w:01M9GM7T4HS25TNAADZ6TGJ1FG a sdlc:UIStep ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "Checkout" ; sdlc:inFlow w:01M9GM7T4HTN749PZE3TMFF8Q7 ;
+    sdlc:offeredTo w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+    sdlc:references w:01M9GM7T4HDX8NT67APN8CMKYA ;
+    sdlc:mustSatisfy <https://www.w3.org/TR/WCAG22/#target-size-minimum> .
+w:01M9GM7T4H5G12QK6GB0CFB8T4 a sdlc:Interaction ; sdlc:within w:01M9GM7T4HS25TNAADZ6TGJ1FG ; rdfs:label "enter the lines" ;
+    sdlc:field w:01M610JNAMPJPTACP44JCE5B2S ; sdlc:typedAs sdlc:aioNumericEntry .
+w:01M9GM7T4HHYPCNM2BZ43CCW6N a sdlc:Interaction ; sdlc:within w:01M9GM7T4HS25TNAADZ6TGJ1FG ; rdfs:label "enter the currency" ;
+    sdlc:field w:01M6DV7NZXBJYTCMTHJY6FQMRZ ; sdlc:typedAs sdlc:aioTextEntry .
+w:01M9GM7T4H06WRF1YZDS5FQ2KC a sdlc:Interaction ; sdlc:within w:01M9GM7T4HS25TNAADZ6TGJ1FG ; rdfs:label "place the order" ;
+    sdlc:command w:01M610JNAMCQ2R6MG31Q07DWMX ; sdlc:typedAs sdlc:aioTriggerAction .
+w:01M9GM7T4HDX8NT67APN8CMKYA a sdlc:ContentKey ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "checkout heading" ; sdlc:role sdlc:roleHeading .
+
+w:01M9GM7T4HV4BE86ZDDZ0EYADA a sdlc:UIStep ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "All orders" ;
+    sdlc:offeredTo w:01M610JNAMHKDH8MYYBGG3DBMA ;
+    sdlc:references w:01M9GM7T4HE5K1KBQ63DEQCM8E ;
+    sdlc:mustSatisfy <https://www.w3.org/TR/WCAG22/#target-size-minimum> .
+w:01M9GM7T4HBBZGQ8EAPTQRRGG0 a sdlc:Interaction ; sdlc:within w:01M9GM7T4HV4BE86ZDDZ0EYADA ; rdfs:label "show every order" ;
+    sdlc:projection w:01M610JNAMFTV81M9FR1TXEN03 ; sdlc:typedAs sdlc:aioDisplayCollection .
+w:01M9GM7T4HMSD0H3MX59M72HYV a sdlc:StateAnnotation ; sdlc:within w:01M9GM7T4HV4BE86ZDDZ0EYADA ; rdfs:label "no orders yet" ;
+    sdlc:forState sdlc:stateEmpty ; sdlc:meaning "No order has been placed." ;
+    sdlc:references w:01M9GM7T4H2ASP2YDEJABNMC01 .
+w:01M9GM7T4HE5K1KBQ63DEQCM8E a sdlc:ContentKey ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "all orders heading" ; sdlc:role sdlc:roleHeading .
+w:01M9GM7T4H2ASP2YDEJABNMC01 a sdlc:ContentKey ; sdlc:within w:01M610JNAM8K9PG653537FE7EG ; rdfs:label "no orders message" ; sdlc:role sdlc:roleEmptyMessage .
+
+# ---- §3.3, §3.8 four scenarios, each showing an outcome of a pull
+w:01M9GM7T4HF8PDMQ58MDD601JT a sdlc:Scenario ; sdlc:within w:01M610JNAMMP5V59XRNHD39R5A ; rdfs:label "refund part of an order" ;
+    sdlc:given ( [ sdlc:event w:01M610JNAM3FKSYQJ0NPEMRJQ5 ;
+                   sdlc:with [ sdlc:field w:01M610JNAM0RKJ7T4099SW1N77 ; sdlc:value "c-1" ] , [ sdlc:field w:01M610JNAM959BR6Y50HZ3WME4 ; sdlc:value "100"^^xsd:integer ] ] ) ;
+    sdlc:when [ sdlc:command w:01M610JNAMC74SDA3DVDE332WB ; sdlc:asSubject w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+                sdlc:with [ sdlc:field w:01M610JNAMXAPW6HP60ZS6H37V ; sdlc:value "40"^^xsd:integer ] , [ sdlc:field w:01M610JNAMQHZ7H4Y0GVEQAWBG ; sdlc:value "c-1" ] ] ;
+    sdlc:thenEmit ( [ sdlc:event w:01M610JNAMJPDE0DG2T4TY6X9A ; sdlc:with [ sdlc:field w:01M610JNAM2HPRB9QBTYD15XZ7 ; sdlc:value "40"^^xsd:integer ] ] ) ;
+    sdlc:shows w:01M9GM7T4H91N4F3VXWETS70SJ .
+w:01M9GM7T4HBKRYM45YCBAZMDFM a sdlc:Scenario ; sdlc:within w:01M610JNAMMP5V59XRNHD39R5A ; rdfs:label "refund another customer's order" ;
+    sdlc:given ( [ sdlc:event w:01M610JNAM3FKSYQJ0NPEMRJQ5 ;
+                   sdlc:with [ sdlc:field w:01M610JNAM0RKJ7T4099SW1N77 ; sdlc:value "c-1" ] , [ sdlc:field w:01M610JNAM959BR6Y50HZ3WME4 ; sdlc:value "100"^^xsd:integer ] ] ) ;
+    sdlc:when [ sdlc:command w:01M610JNAMC74SDA3DVDE332WB ; sdlc:asSubject w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+                sdlc:with [ sdlc:field w:01M610JNAMXAPW6HP60ZS6H37V ; sdlc:value "40"^^xsd:integer ] , [ sdlc:field w:01M610JNAMQHZ7H4Y0GVEQAWBG ; sdlc:value "c-2" ] ] ;
+    sdlc:thenReject w:01M610JNAMRDJE9PM59PYRRD3J ;
+    sdlc:shows w:01M9GM7T4HKF0TGQ11A9ZR5SCM .
+w:01M9GM7T4HWZS8JPK9Y87C2549 a sdlc:Scenario ; sdlc:within w:01M610JNAMMP5V59XRNHD39R5A ; rdfs:label "place an order with no lines" ;
+    sdlc:given () ;
+    sdlc:when [ sdlc:command w:01M610JNAMCQ2R6MG31Q07DWMX ; sdlc:asSubject w:01M610JNAMMSAY8ZWD1TMMZ8HH ;
+                sdlc:with [ sdlc:field w:01M610JNAMPJPTACP44JCE5B2S ; sdlc:value "0"^^xsd:integer ] , [ sdlc:field w:01M6DV7NZXBJYTCMTHJY6FQMRZ ; sdlc:value "DKK" ] ,
+                          [ sdlc:field w:01M610JNAMQHZ7H4Y0GVEQAWBG ; sdlc:value "c-1" ] ] ;
+    sdlc:thenReject w:01M610JNAMBF0DD4V6Y2W1XFC7 ;
+    sdlc:shows w:01M9GM7T4H79A67C6VRPC3AXW0 .
+w:01M9GM7T4H6FSK4XHP47N9B1NA a sdlc:Scenario ; sdlc:within w:01M610JNAMMP5V59XRNHD39R5A ; rdfs:label "place an order as a partner shop" ;
+    sdlc:given () ;
+    sdlc:when [ sdlc:command w:01M610JNAMCQ2R6MG31Q07DWMX ; sdlc:asSubject w:01M9GM7T4HNQMTJ3A3C7WG5V00 ;
+                sdlc:with [ sdlc:field w:01M610JNAMPJPTACP44JCE5B2S ; sdlc:value "1"^^xsd:integer ] , [ sdlc:field w:01M6DV7NZXBJYTCMTHJY6FQMRZ ; sdlc:value "DKK" ] ] ;
+    sdlc:thenEmit ( [ sdlc:event w:01M610JNAM3FKSYQJ0NPEMRJQ5 ] ) ;
+    sdlc:shows w:01M9GM7T4HREHBVFZ9EBT5ZGT8 .

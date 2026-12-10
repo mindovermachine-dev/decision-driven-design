@@ -1,0 +1,34 @@
+format: 1
+id: DDD-address-31
+kind: conceptual
+statement: |
+  In a software product's What, every entry, a user or external trigger, answers one pull, held by the subject kind the trigger acts as and about a field of the entity its command targets, so that the pull and the act that takes it in sit at one ground position.
+status: projected
+region: |
+  The act map of a software product in use, with the product as its scope (what.md §3.0) and the
+  What as its ground and tolerance (DDD-dec-41). An entry is a trigger whose source is user or
+  external; an automated trigger is a dependency inside the map, not an entry. A pull is
+  DDD-address-09's, read in the What as sdlc:Pull (what.md §3.8). The ground position is the
+  entity acted on and the subject kind; the system of the trigger is a further axis of the act
+  site (DDD-dec-141, Q-2) and does not enter this claim. Checked in sdlc edition 2 by C1 and C3,
+  as warnings.
+evidence: []
+falsifier: |
+  A pull whose answering trigger issues a command that targets an entity other than the one owning the pull's field, or acts as a subject kind other than the pull's holder, where the pull cannot be restated as two pulls each at one position; or a user or external trigger that answers no pull in a What whose holders, shown it, name none.
+test: |
+  Counterexample hunt over each product What that carries pulls, starting with edition 2's acme-shop-6.ttl (zero C1 and C3 findings, by construction) and the first independent application case: count C3 findings that the product's holders do not resolve by splitting a pull.
+breaks: |
+  The checks C1 and C3 of what.md §3.8, and the act site of DDD-dec-141 (Q-2), which reads the pull's position off the entry.
+owner: none
+changed: 2026-12-10, scope, demand and acts session (G2, on the G1 rulings; DDD-dec-141)
+notes: |
+  New on 2026-12-10. Proposed as P-9 of meta/sessions/2026-12-10-scope-demand-acts/proposals.md,
+  ruled at G1 ("Accept all recommendations"), where the alternative of filing no claim was not
+  chosen.
+
+  The statement is the issue's falsifier made positive. It is software-specific, so it lives
+  here and not upstream. acme-shop-6.ttl was written to satisfy it, so it is no evidence.
+
+  UNVERIFIED — Emil review: that a pull about a composite state (several fields at once) never
+  needs one pull with two fields. #81's survey found one candidate in acme, the buying pull,
+  read here as about paid_total.

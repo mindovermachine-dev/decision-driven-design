@@ -1,0 +1,98 @@
+format: 1
+id: DDD-dec-141
+kind: decision
+statement: |
+  The What starts from scope and demand. The pull is a kind of the What, sdlc:Pull, within the product or a system, held by one subject kind, about one field, arising from a View of the product's or a declared sdlc:Origin, with two or more sdlc:Outcome elements and the ones its holder tolerates; a user or external trigger answers it, and a scenario shows an outcome. The product is the scope of its act map and a system a nested scope; scope rule, authoring scope and quality demand keep their names and are not the map's scope or demand. Purpose and intent stay; a missing pull is debt that intent is promoted into. The checks C1 to C8 and the pull's form enter sdlc edition 2 as warnings; the residual at a UI step is a report, not a shape. An act site of the product in use is a command, the subject kind it acts as, and the system of its trigger; the UI step is the edge; the named algorithm is a component; ownership is not the layer path. Flows and journeys stay elements, and a flow's pulls are derived. The vocabulary joins edition 2 before its tag; no pinned example or vector changes, and edition 2's acme-shop-6.ttl carries the pulls with no findings. Product-cli's definition follows in its own pull request after this one: scope first, a stated pull for each verb, and the phase order scope, demand, structure, behaviour, surface, superseding W9's text.
+principal: Emil
+made: |
+  2026-12-10, G1 of the scope-demand-acts session (issue #81), given by Emil at 18:38 UTC by choosing "Accept all recommendations" on the decision card in the session's claude.ai project thread, recorded at meta/sessions/2026-12-10-scope-demand-acts/rulings.md; Emil's landing of the branch is the ratification act
+resolution: |
+  The question and proposal numbers are those of
+  meta/sessions/2026-12-10-scope-demand-acts/proposals.md. Every recommendation is accepted.
+
+  ## The questions
+
+  - **Q-1 (a).** The pull is a kind of the What, `sdlc:Pull` (P-1).
+  - **Q-2 (a).** The system of the trigger is a further ground axis of an act site (P-5).
+  - **Q-3 (a).** A known origin outside the scope is a small kind, `sdlc:Origin`, within the
+    product. An origin that cannot be known is not modelled.
+  - **Q-4 (a).** The UI step is the edge; the named algorithm is a component. The second was
+    marked UNVERIFIED in the proposal and is ruled with it.
+  - **Q-5 (a).** Product-cli's phase order becomes scope, demand, structure, behaviour, surface.
+  - **Q-6 (a).** The pull joins sdlc edition 2 before it is tagged (#104, `DDD-dec-131`).
+  - **Q-7 (b).** The What and product-cli's definition land as two pull requests, the What
+    first.
+
+  ## The proposals
+
+  - **P-1.** `sdlc:Pull` with `sdlc:heldBy` (one subject kind), `sdlc:about` (one field),
+    `sdlc:arisesFrom` (a View or an Origin), `sdlc:Outcome` elements within it (two or more),
+    `sdlc:tolerates` (its own outcomes); `sdlc:answers` from a trigger; `sdlc:shows` from a
+    scenario. The four states are derived: specified is the Decider and invariants in force,
+    expected is `sdlc:tolerates`, observed is the verdict, computed and never stored
+    (`DDD-dec-49`, `DDD-dec-52`), actual is not read. Applied: what.md §3.8.
+  - **P-2.** The product is the scope of its act map; a system is a nested scope
+    (`DDD-address-07`); a domain referenced across a product boundary is outside it. The other
+    uses of "scope" and "demand" keep their names. Applied: what.md §3.0.
+  - **P-3.** `sdlc:purpose` and intent stay. A missing pull is added to what intent is promoted
+    into; a step's pull is derived. Applied: what.md §3.2.1. Under edition 2 (`DDD-dec-131`,
+    #104 Q-1) intent is an open question off the graph; the debt rule reads the same.
+  - **P-4.** The checks C1 to C8, all `sh:Warning` by `DDD-dec-113` E-2's clause. The residual at
+    a step is a report, which over-reports until rejections are tied to commands (successor S-1).
+    Applied: edition 2's shapes.
+  - **P-5.** The act site is a command, its subject kind and the system of its trigger. The UI
+    step is the edge. `sdlc:within` is ownership, not the layer path; the layer path is read.
+    Applied: what.md §3.8. No vocabulary.
+  - **P-6.** Flows and journeys stay elements; a flow's pulls are derived; a flow whose steps
+    answer no pull is a finding. Applied: a warning shape in edition 2. Read against
+    `DDD-address-08` as on main; if #92 retires it, against `DDD-address-16`.
+  - **P-7.** The vocabulary goes into edition 2 (`applications/sdlc/what/edition-2/`). Edition 1,
+    `acme-shop.ttl`, `-4`, `-5` and their vectors do not change. A new example,
+    `edition-2/examples/acme-shop-6.ttl`, carries the pulls and has no findings. The hash law
+    (`DDD-dec-63`, `DDD-dec-73`) does not change. Product-cli's pin (`DDD-dec-72`) moves only by
+    a re-pin decision.
+  - **P-8.** Product-cli's definition, in its own pull request after this one: the chapter order
+    stays; chapter 1 opens with the tool's scope; chapter 3's verbs each name the pull they
+    answer; W9's phase order is superseded by scope, demand, structure, behaviour, surface, with
+    a pull whose field does not yet exist held by an open question that gates leaving the
+    structure phase. W9 and the MCP phase order cite no `D1` ruling, so this supersedes the
+    definition's text and no ruling.
+  - **P-9.** This decision, and the claim `DDD-address-31` (projected).
+
+  ## What stands
+
+  `DDD-dec-41` to `-64`, `DDD-dec-113`, `DDD-dec-122`, `DDD-dec-124`, `DDD-dec-125`, every `D1`
+  ruling, the edition pin and the hash law (effects.md).
+basedOn:
+  - DDD-dec-41
+  - DDD-dec-49
+  - DDD-dec-52
+  - DDD-dec-63
+  - DDD-dec-72
+  - DDD-dec-113
+  - DDD-dec-122
+  - DDD-dec-124
+  - DDD-dec-131
+notes: |
+  Weakest points, carried from proposals.md. P-1: a pull's outcomes and the Decider's are
+  authored separately and can drift; C4 catches an unshown outcome, not an unnamed one, until
+  rejections are tied to commands. P-5: the system axis splits a site for one command that
+  automated triggers in two systems reach for one reason. P-7: the vocabulary is coupled to
+  #104's pull request. P-8: a demand phase before structure authors a forward reference to a
+  field.
+
+  Falsifiers: P-1, a pull whose entry sits at another entity or subject kind (DDD-address-31);
+  P-2, a product whose map must stop inside one of its own systems; P-4, a What with no
+  findings under C1 to C8 whose holders name a pull it does not carry; P-5, a governing decision
+  stated only about the Decider as a whole; P-6, a decision anchored to a flow that cannot be
+  restated over the sites its pulls reach; P-8, an agent session that retracts more guessed
+  fields than not.
+
+  Deviation from P-7, for G2: P-7 named a catalogue View with its Projector in acme-shop-6.ttl,
+  and vectors-6.json. No event in the example could build a catalogue, so the buying pull arises
+  from a declared origin instead, which the ruling of 2026-11-18, 10:47 admits. No vectors are
+  written: edition 1's check.py writes vectors for edition 1's examples only, and acme-shop-6.ttl
+  is pinned by no What-version; its vectors are written once, when one first pins it.
+
+  The basedOn list leaves out DDD-dec-126 (#60), DDD-dec-134 (#92) and DDD-address-16, which are
+  on unlanded branches.

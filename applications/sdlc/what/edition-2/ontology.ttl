@@ -550,3 +550,36 @@ sdlc:onDimension a owl:ObjectProperty ; rdfs:label "on dimension" ; rdfs:domain 
 sdlc:comparator a owl:ObjectProperty ; rdfs:label "comparator" ; rdfs:domain sdlc:QualityDemand ; rdfs:range sdlc:Comparator ; dct:source "rule 1" .
 sdlc:demandValue a owl:DatatypeProperty ; rdfs:label "demand value" ; rdfs:domain sdlc:QualityDemand ;
   rdfs:comment "A quantity: one xsd:decimal in the dimension's unit. A set: one value per member." ; dct:source "rule 1" .
+
+#################################################################
+#  §3.8  THE PULL — demand at the edge (#81, DDD-dec-141) [PROPOSED until G2 of #81]
+#  dct:source "§3.8" for every term below. A pull is what the act map of the product in use
+#  starts from: an actor outside the product's decisions, a state they want settled, the ground
+#  they read it from, the outcomes, and the ones they tolerate (DDD-address-09, -11, -31).
+#################################################################
+
+sdlc:Pull a owl:Class ; rdfs:subClassOf sdlc:WhatElement ;
+  rdfs:label "Pull" ;
+  rdfs:comment "Demand that arrives at the product's edge: held by one subject kind, about one determinable field, arising from declared ground, with two or more outcomes and the ones its holder tolerates. Within the product or a system. A pull with no state is not demand (ruling of 2026-11-18, 10:47)." ;
+  dct:source "§3.8" .
+sdlc:Outcome a owl:Class ; rdfs:subClassOf sdlc:WhatElement ;
+  rdfs:label "Outcome" ;
+  rdfs:comment "One outcome of a pull's determinable, within the pull. A pull's outcomes cannot all hold together (2026-11-18 R-1)." ;
+  dct:source "§3.8" .
+sdlc:Origin a owl:Class ; rdfs:subClassOf sdlc:WhatElement ;
+  rdfs:label "Origin" ;
+  rdfs:comment "A known origin of a pull outside the product's scope, such as an advertisement or a partner's listing: ground the product declares and does not produce. Within the product. An origin that cannot be known is not modelled; it may be observed (ruling of 2026-11-18, 10:52)." ;
+  dct:source "§3.8" .
+
+sdlc:heldBy a owl:ObjectProperty ; rdfs:label "held by" ; rdfs:domain sdlc:Pull ; rdfs:range sdlc:SubjectKind ;
+  rdfs:comment "The actor who decides, outside the product's decisions. Exactly one: two holders with different tolerances are two pulls." ; dct:source "§3.8" .
+sdlc:about a owl:ObjectProperty ; rdfs:label "about" ; rdfs:domain sdlc:Pull ; rdfs:range sdlc:Field ;
+  rdfs:comment "The determinable: one field, within its entity." ; dct:source "§3.8" .
+sdlc:arisesFrom a owl:ObjectProperty ; rdfs:label "arises from" ; rdfs:domain sdlc:Pull ;
+  rdfs:comment "The ground the holder read: a View of the product's, or a declared Origin outside the scope. One or more." ; dct:source "§3.8" .
+sdlc:tolerates a owl:ObjectProperty ; rdfs:label "tolerates" ; rdfs:domain sdlc:Pull ; rdfs:range sdlc:Outcome ;
+  rdfs:comment "The outcomes the holder expects: the expected state of DDD-address-11. One or more of the pull's own outcomes." ; dct:source "§3.8" .
+sdlc:answers a owl:ObjectProperty ; rdfs:label "answers" ; rdfs:domain sdlc:Trigger ; rdfs:range sdlc:Pull ;
+  rdfs:comment "The pull a user or external trigger takes in: the entry. At most one." ; dct:source "§3.8" .
+sdlc:shows a owl:ObjectProperty ; rdfs:label "shows" ; rdfs:domain sdlc:Scenario ; rdfs:range sdlc:Outcome ;
+  rdfs:comment "The outcome of a pull that this scenario shows the product producing." ; dct:source "§3.8" .

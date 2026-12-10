@@ -1,6 +1,42 @@
 {
  "../examples/acme-shop.ttl": [
   [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMHZ5N0XY7Z0YCH227"
+  ],
+  [
+   "Pull (§3.8), C5: a user trigger's command is offered at a UI step offered to its subject.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAM8K9PG653537FE7EG"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "shop"
+  ],
+  [
+   "Pull (§3.8), C6: a subject kind given ground by a scope rule holds a pull, acts through a trigger, is offered a step or acts in a scenario.",
+   "01M610JNAMHKDH8MYYBGG3DBMA"
+  ],
+  [
+   "Pull (§3.8), C7: a system has a trigger within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), P-6: a flow's steps offer a command that a trigger answering a pull issues.",
+   "01M610JNAMWPGKQNH3B0N3KBTH"
+  ],
+  [
    "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
    "01M610JNAMGQQ2DJENWGA6MWCK"
   ],
@@ -82,6 +118,42 @@
   ]
  ],
  "../examples/acme-shop-4.ttl": [
+  [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMHZ5N0XY7Z0YCH227"
+  ],
+  [
+   "Pull (§3.8), C5: a user trigger's command is offered at a UI step offered to its subject.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAM8K9PG653537FE7EG"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "shop"
+  ],
+  [
+   "Pull (§3.8), C6: a subject kind given ground by a scope rule holds a pull, acts through a trigger, is offered a step or acts in a scenario.",
+   "01M610JNAMHKDH8MYYBGG3DBMA"
+  ],
+  [
+   "Pull (§3.8), C7: a system has a trigger within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), P-6: a flow's steps offer a command that a trigger answering a pull issues.",
+   "01M610JNAMWPGKQNH3B0N3KBTH"
+  ],
   [
    "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
    "01M610JNAMGQQ2DJENWGA6MWCK"
@@ -165,6 +237,42 @@
  ],
  "../examples/acme-shop-5.ttl": [
   [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMHZ5N0XY7Z0YCH227"
+  ],
+  [
+   "Pull (§3.8), C5: a user trigger's command is offered at a UI step offered to its subject.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAM8K9PG653537FE7EG"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "shop"
+  ],
+  [
+   "Pull (§3.8), C6: a subject kind given ground by a scope rule holds a pull, acts through a trigger, is offered a step or acts in a scenario.",
+   "01M610JNAMHKDH8MYYBGG3DBMA"
+  ],
+  [
+   "Pull (§3.8), C7: a system has a trigger within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), P-6: a flow's steps offer a command that a trigger answering a pull issues.",
+   "01M610JNAMWPGKQNH3B0N3KBTH"
+  ],
+  [
    "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
    "01M610JNAMGQQ2DJENWGA6MWCK"
   ],
@@ -227,6 +335,42 @@
  ],
  "fixtures/acme-shop-5-in-edition-2.ttl": [
   [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C1: a user or external trigger answers a pull.",
+   "01M610JNAMHZ5N0XY7Z0YCH227"
+  ],
+  [
+   "Pull (§3.8), C5: a user trigger's command is offered at a UI step offered to its subject.",
+   "01M610JNAMGPYXD4X3VAE9RBC0"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAM8K9PG653537FE7EG"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), C6: a scope with a purpose has a pull within it.",
+   "shop"
+  ],
+  [
+   "Pull (§3.8), C6: a subject kind given ground by a scope rule holds a pull, acts through a trigger, is offered a step or acts in a scenario.",
+   "01M610JNAMHKDH8MYYBGG3DBMA"
+  ],
+  [
+   "Pull (§3.8), C7: a system has a trigger within it.",
+   "01M610JNAMV23W7Y9YQKZPJ4ZA"
+  ],
+  [
+   "Pull (§3.8), P-6: a flow's steps offer a command that a trigger answering a pull issues.",
+   "01M610JNAMWPGKQNH3B0N3KBTH"
+  ],
+  [
    "Rule 1 (§7.3), P2: an invariant names at least one scenario that rejects by it; its statement is for people.",
    "01M610JNAMBF0DD4V6Y2W1XFC7"
   ],
@@ -234,5 +378,6 @@
    "Rule 1 (§7.3), P2: an invariant names at least one scenario that rejects by it; its statement is for people.",
    "01M610JNAMRDJE9PM59PYRRD3J"
   ]
- ]
+ ],
+ "examples/acme-shop-6.ttl": []
 }

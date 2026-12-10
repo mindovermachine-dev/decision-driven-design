@@ -13,7 +13,8 @@ What it checks:
   2. shapes      the three examples of edition 1 and the fixture have no violation, and exactly the
                  warnings in expected-warnings.json (by message and focus key);
   3. plants      each rule-1 shape catches its planted defect in the fixture, as a warning, and the
-                 plant raises no violation;
+                 plant raises no violation; each pull check (C1 to C8, P-1, P-6; #81) catches its
+                 planted defect in examples/acme-shop-6.ttl the same way;
   4. scramble    R-8: replacing every literal of the for-people properties with "x" changes no
                  result on any graph.
 Needs rdflib and pyshacl. Without them the steps are reported as SKIP, and the exit is non-zero.
@@ -23,7 +24,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDLC = "https://decision-driven-design.dk/ns/sdlc#"
 GRAPHS = ["../examples/acme-shop.ttl", "../examples/acme-shop-4.ttl", "../examples/acme-shop-5.ttl",
-          "fixtures/acme-shop-5-in-edition-2.ttl"]
+          "fixtures/acme-shop-5-in-edition-2.ttl", "examples/acme-shop-6.ttl"]
 EXPECTED = os.path.join(HERE, "expected-warnings.json")
 failures, report = [], []
 
@@ -150,6 +151,54 @@ for fn, expect in PLANTS:
     ok(not (v - base_v) and any(m.startswith(expect) for m, _ in new),
        f"plant {fn.__name__[6:]}: caught as a warning ({expect}…), no violation"
        + "".join(f"\n       new violation: {m} ({f})" for m, f in sorted(v - base_v))
+       + ("" if any(m.startswith(expect) for m, _ in new) else "".join(f"\n       new warning: {m} ({f})" for m, f in sorted(new)) or "\n       no new warning"))
+
+# ---- 3b. the pull's plants (#81, DDD-dec-141; what.md §3.8), on acme-shop-6.ttl, the example
+# with pulls and no warnings. Each plant breaks one check, C1 to C8 and P-6.
+SIX = graphs["examples/acme-shop-6.ttl"]
+six_v, six_w = results["examples/acme-shop-6.ttl"]
+def lab(g, label): return next(s for s in g.subjects(RDFS.label, Literal(label)))
+def p6_unanswered_trigger(g):   # C1
+    g.remove((lab(g, "customer asks for a refund"), S.answers, None))
+def p6_unanswered_pull(g):      # C2
+    g.remove((lab(g, "partner shop places an order"), S.answers, None))
+def p6_wrong_holder(g):         # C3, subject
+    p = lab(g, "a consumer wants to buy"); g.remove((p, S.heldBy, None)); g.add((p, S.heldBy, lab(g, "Staff")))
+def p6_wrong_entity(g):         # C3, entity: the pull is about the Customer's claim, not a field of Order
+    p = lab(g, "a customer wants part of an order back"); g.remove((p, S.about, None))
+    g.add((p, S.about, next(f for f in g.subjects(RDFS.label, Literal("customer_id")) if g.value(f, S.within) == lab(g, "Customer"))))
+def p6_unshown_outcome(g):      # C4
+    g.remove((lab(g, "refund part of an order"), S.shows, None))
+def p6_no_step(g):              # C5: the checkout step offers Refund order instead
+    i = lab(g, "place the order"); c = g.value(lab(g, "customer asks for a refund"), S.issues)
+    g.remove((i, S.command, None)); g.add((i, S.command, c))
+def p6_idle_subject(g):         # C6, subject
+    g.remove((lab(g, "All orders"), S.offeredTo, None))
+def p6_scope_no_pull(g):        # C6, scope
+    p = lab(g, "a partner shop wants to place an order for its customer"); g.remove((p, S.within, None))
+    g.add((p, S.within, lab(g, "shop-bff")))
+def p6_no_entry(g):             # C7
+    t = lab(g, "partner shop places an order"); g.remove((t, S.within, None)); g.add((t, S.within, lab(g, "shop-bff")))
+def p6_no_ground(g):            # C8
+    g.remove((lab(g, "a consumer wants to buy"), S.arisesFrom, None))
+def p6_one_outcome(g):          # P-1, two or more outcomes
+    o = sorted(g.subjects(RDFS.label, Literal("refused")))[0]
+    g.remove((o, S.within, None)); g.add((o, S.within, lab(g, "shop-bff")))
+def p6_flow_no_pull(g):         # P-6
+    g.remove((lab(g, "customer places an order"), S.answers, None)); g.remove((lab(g, "partner shop places an order"), S.answers, None))
+PULL_PLANTS = [(p6_unanswered_trigger, "Pull (§3.8), C1:"), (p6_unanswered_pull, "Pull (§3.8), C2:"),
+               (p6_wrong_holder, "Pull (§3.8), C3: a trigger acts as"), (p6_wrong_entity, "Pull (§3.8), C3: a trigger's command targets"),
+               (p6_unshown_outcome, "Pull (§3.8), C4:"), (p6_no_step, "Pull (§3.8), C5:"),
+               (p6_idle_subject, "Pull (§3.8), C6: a subject kind"), (p6_scope_no_pull, "Pull (§3.8), C6: a scope"),
+               (p6_no_entry, "Pull (§3.8), C7:"), (p6_no_ground, "Pull (§3.8), C8:"),
+               (p6_one_outcome, "Pull (§3.8), P-1: a pull has two or more outcomes"), (p6_flow_no_pull, "Pull (§3.8), P-6:")]
+for fn, expect in PULL_PLANTS:
+    g = Graph(); g += SIX; fn(g)
+    v, w = validate(g)
+    new = w - six_w
+    ok(not (v - six_v) and any(m.startswith(expect) for m, _ in new),
+       f"plant {fn.__name__[3:]}: caught as a warning ({expect}…), no violation"
+       + "".join(f"\n       new violation: {m} ({f})" for m, f in sorted(v - six_v))
        + ("" if any(m.startswith(expect) for m, _ in new) else "".join(f"\n       new warning: {m} ({f})" for m, f in sorted(new)) or "\n       no new warning"))
 
 # ---- 4. scramble (R-8)

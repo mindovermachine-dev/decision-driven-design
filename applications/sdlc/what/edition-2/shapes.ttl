@@ -919,6 +919,26 @@ sdlc:Rule1ClosedNamedAlgorithmShape a sh:NodeShape ;
   sh:property [ sh:path sdlc:within ] ;
   sh:message "Rule 1 (§7.3): a Named-algorithm primitive carries only the properties its kind admits." .
 
+sdlc:Rule1ClosedOriginShape a sh:NodeShape ;
+  sh:targetClass sdlc:Origin ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:comment ] ;
+  sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:refounds ] ;
+  sh:property [ sh:path sdlc:succeeds ] ;
+  sh:property [ sh:path sdlc:within ] ;
+  sh:message "Rule 1 (§7.3): a Origin carries only the properties its kind admits." .
+
+sdlc:Rule1ClosedOutcomeShape a sh:NodeShape ;
+  sh:targetClass sdlc:Outcome ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:comment ] ;
+  sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:refounds ] ;
+  sh:property [ sh:path sdlc:succeeds ] ;
+  sh:property [ sh:path sdlc:within ] ;
+  sh:message "Rule 1 (§7.3): a Outcome carries only the properties its kind admits." .
+
 sdlc:Rule1ClosedProductShape a sh:NodeShape ;
   sh:targetClass sdlc:Product ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
@@ -944,6 +964,20 @@ sdlc:Rule1ClosedProjectorShape a sh:NodeShape ;
   sh:property [ sh:path sdlc:succeeds ] ;
   sh:property [ sh:path sdlc:within ] ;
   sh:message "Rule 1 (§7.3): a Projector carries only the properties its kind admits." .
+
+sdlc:Rule1ClosedPullShape a sh:NodeShape ;
+  sh:targetClass sdlc:Pull ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:comment ] ;
+  sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:about ] ;
+  sh:property [ sh:path sdlc:arisesFrom ] ;
+  sh:property [ sh:path sdlc:heldBy ] ;
+  sh:property [ sh:path sdlc:refounds ] ;
+  sh:property [ sh:path sdlc:succeeds ] ;
+  sh:property [ sh:path sdlc:tolerates ] ;
+  sh:property [ sh:path sdlc:within ] ;
+  sh:message "Rule 1 (§7.3): a Pull carries only the properties its kind admits." .
 
 sdlc:Rule1ClosedQualityDemandShape a sh:NodeShape ;
   sh:targetClass sdlc:QualityDemand ; sh:severity sh:Warning ;
@@ -1008,6 +1042,7 @@ sdlc:Rule1ClosedScenarioShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:label ] ;
   sh:property [ sh:path sdlc:given ] ;
   sh:property [ sh:path sdlc:refounds ] ;
+  sh:property [ sh:path sdlc:shows ] ;
   sh:property [ sh:path sdlc:succeeds ] ;
   sh:property [ sh:path sdlc:thenEmit ] ;
   sh:property [ sh:path sdlc:thenReject ] ;
@@ -1085,6 +1120,7 @@ sdlc:Rule1ClosedTriggerShape a sh:NodeShape ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:answers ] ;
   sh:property [ sh:path sdlc:issues ] ;
   sh:property [ sh:path sdlc:refounds ] ;
   sh:property [ sh:path sdlc:source ] ;
@@ -1231,3 +1267,149 @@ sdlc:Rule1ClosedTriggerSourceShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
   sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
+
+#################################################################
+#  THE PULL (§3.8; #81, DDD-dec-141) — edition 2, every shape below sh:Warning
+#  (DDD-dec-113 E-2's clause: a requirement added after the examples are pinned enters as a
+#  warning). Hand-written in meta/sessions/2026-12-10-scope-demand-acts/pull-shapes.ttl and
+#  appended by meta/sessions/2026-12-10-rule-1/build-edition-2.py.
+#################################################################
+
+#  The pull's own form (P-1). Warnings in this edition; a later edition may make them violations.
+
+sdlc:PullFormShape a sh:NodeShape ;
+  sh:targetClass sdlc:Pull ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:heldBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:SubjectKind ; sh:severity sh:Warning ;
+    sh:message "Pull (§3.8), P-1: a pull is held by exactly one subject kind." ] ;
+  sh:property [ sh:path sdlc:about ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:Field ; sh:severity sh:Warning ;
+    sh:message "Pull (§3.8), P-1: a pull is about exactly one field, its determinable." ] ;
+  sh:property [ sh:path sdlc:arisesFrom ; sh:minCount 1 ; sh:severity sh:Warning ;
+    sh:or ( [ sh:class sdlc:View ] [ sh:class sdlc:Origin ] ) ;
+    sh:message "Pull (§3.8), C8: a pull arises from a View of the product's or a declared origin." ] ;
+  sh:property [ sh:path sdlc:tolerates ; sh:minCount 1 ; sh:class sdlc:Outcome ; sh:severity sh:Warning ;
+    sh:message "Pull (§3.8), P-1: a pull tolerates at least one outcome." ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), P-1: a pull has two or more outcomes within it." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        { SELECT $this (COUNT(?o) AS ?n) WHERE { OPTIONAL { ?o a sdlc:Outcome ; sdlc:within $this } } GROUP BY $this }
+        FILTER (?n < 2) }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), P-1: a pull tolerates only its own outcomes." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this ?value WHERE { $this sdlc:tolerates ?value . FILTER NOT EXISTS { ?value sdlc:within $this } }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), P-1: a pull is within the product or a system." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { $this sdlc:within ?s . FILTER NOT EXISTS { ?s a sdlc:Product } FILTER NOT EXISTS { ?s a sdlc:System } }""" ] .
+
+sdlc:OutcomeWithinPullShape a sh:NodeShape ;
+  sh:targetClass sdlc:Outcome ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), P-1: an outcome is within a pull." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { FILTER NOT EXISTS { $this sdlc:within ?p . ?p a sdlc:Pull } }""" ] .
+
+sdlc:OriginWithinProductShape a sh:NodeShape ;
+  sh:targetClass sdlc:Origin ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), Q-3: an origin is within the product." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { FILTER NOT EXISTS { $this sdlc:within ?p . ?p a sdlc:Product } }""" ] .
+
+#  C1: every user or external trigger answers a pull. C3: at one ground position.
+
+sdlc:PullEntryShape a sh:NodeShape ;
+  sh:targetClass sdlc:Trigger ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:answers ; sh:maxCount 1 ; sh:class sdlc:Pull ; sh:severity sh:Warning ;
+    sh:message "Pull (§3.8): a trigger answers at most one pull." ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C1: a user or external trigger answers a pull." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { $this sdlc:source ?s . FILTER (?s IN (sdlc:sourceUser, sdlc:sourceExternal))
+        FILTER NOT EXISTS { $this sdlc:answers ?p } }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C3: a trigger acts as the subject kind that holds the pull it answers." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this ?value WHERE { $this sdlc:answers ?value . ?value sdlc:heldBy ?h .
+        FILTER NOT EXISTS { $this sdlc:subject ?h } }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C3: a trigger's command targets the entity whose field the pull it answers is about." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this ?value WHERE { $this sdlc:answers ?value ; sdlc:issues ?c . ?value sdlc:about ?f .
+        FILTER NOT EXISTS { ?c sdlc:targets ?e . ?f sdlc:within ?e } }""" ] .
+
+#  C2: every pull is answered; one that is not is "expected, with nothing specified".
+#  C4: every tolerated outcome is shown by a scenario acting as the pull's holder.
+
+sdlc:PullAnsweredShape a sh:NodeShape ;
+  sh:targetClass sdlc:Pull ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C2: a pull is answered by a trigger; one that is not is expected, with nothing specified." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { FILTER NOT EXISTS { ?t sdlc:answers $this } }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C4: every tolerated outcome is shown by a scenario that acts as the pull's holder." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this ?value WHERE { $this sdlc:tolerates ?value ; sdlc:heldBy ?h .
+        FILTER NOT EXISTS { ?s sdlc:shows ?value ; sdlc:when ?w . ?w sdlc:asSubject ?h } }""" ] .
+
+#  C5: a user trigger acting as a human subject has its command offered at a UI step offered to it.
+
+sdlc:PullStepShape a sh:NodeShape ;
+  sh:targetClass sdlc:Trigger ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C5: a user trigger's command is offered at a UI step offered to its subject." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { $this sdlc:source sdlc:sourceUser ; sdlc:subject ?k ; sdlc:issues ?c .
+        FILTER NOT EXISTS { ?i a sdlc:Interaction ; sdlc:command ?c ; sdlc:within ?u . ?u sdlc:offeredTo ?k } }""" ] .
+
+#  C6: ground with no demand; a scope with a purpose and no pull. C7: a scope with no entry.
+
+sdlc:PullSubjectDemandShape a sh:NodeShape ;
+  sh:targetClass sdlc:SubjectKind ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C6: a subject kind given ground by a scope rule holds a pull, acts through a trigger, is offered a step or acts in a scenario." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { ?r a sdlc:ScopeRule ; sdlc:forSubject $this .
+        FILTER NOT EXISTS { ?p sdlc:heldBy $this } FILTER NOT EXISTS { ?t sdlc:subject $this }
+        FILTER NOT EXISTS { ?u sdlc:offeredTo $this } FILTER NOT EXISTS { ?w sdlc:asSubject $this } }""" ] .
+
+sdlc:PullScopeShape a sh:NodeShape ;
+  sh:targetClass sdlc:Product , sdlc:System ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C6: a scope with a purpose has a pull within it." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { $this sdlc:purpose ?x . FILTER NOT EXISTS { ?p a sdlc:Pull ; sdlc:within+ $this } }""" ] .
+
+sdlc:PullSystemEntryShape a sh:NodeShape ;
+  sh:targetClass sdlc:System ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), C7: a system has a trigger within it." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { FILTER NOT EXISTS { ?t a sdlc:Trigger ; sdlc:within+ $this } }""" ] .
+
+#  P-6: a flow's pulls are derived; a flow whose steps answer no pull is a finding.
+
+sdlc:PullFlowShape a sh:NodeShape ;
+  sh:targetClass sdlc:Flow ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Pull (§3.8), P-6: a flow's steps offer a command that a trigger answering a pull issues." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE { FILTER NOT EXISTS { ?u sdlc:inFlow $this . ?i sdlc:within ?u ; sdlc:command ?c .
+        ?t sdlc:issues ?c ; sdlc:answers ?p } }""" ] .

@@ -4,7 +4,7 @@
 reader: architects, developers and product owners specifying a software product, and the people and agents who build or check software against that specification
 act: write a product's What, change it by decision, and hand it to the people and agents who realise it and check against it
 pin: v5.15.2
-basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125, DDD-dec-131]
+basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125, DDD-dec-131, DDD-dec-141]
 status: current
 supersedes: 84aa466:applications/sdlc/what.md
 -->
@@ -213,6 +213,18 @@ The direction the product is moving toward is not carried. Direction was Deliver
 
 A second product is a second genesis, with its own P.
 
+**The product is the scope of its act map** (#81, `DDD-dec-141`, P-2). The act map of the product
+in use has the product as its scope. A system is a nested scope, so a map of one system is a
+second map (`DDD-address-07`). A domain the product references across a boundary is outside the
+scope: its events are ground that crosses the edge. Three other words in this document sound like
+the map's and are not:
+
+| Word | Here | In the act map |
+|---|---|---|
+| scope rule | a View's visibility per subject kind (§3.7) | tolerance on a ground reading |
+| authoring scope | a grant over element kinds (§5) | authority over the specification, not the product in use |
+| quality demand | §3.6 | tolerance, not demand in the sense of a pull (§3.8) |
+
 #### 3.0.1 Journeys — flows that span systems
 
 A journey is "a **product-level, derived composition**: a declared path through single-system
@@ -370,6 +382,11 @@ The rate is a What-side signal, and stays one. The source's list of what intent 
 included "a missing reification rule". The reification rule is not the What's. What is promoted
 into the What is the missing AIO, context of use, or meaning declaration. A missing reification
 is a missing binding, which is debt on the How's coverage (how.md §8).
+
+**A missing pull is debt too** (#81, `DDD-dec-141`, P-3). When a step's intent says why a person
+acts there, and no pull says it, the reason is promoted into a pull (§3.8). A step's pull is
+derived, never authored: the step offers a command, a trigger issues it, and the trigger answers
+the pull.
 
 #### 3.2.2 Abstract Interaction Objects and the context of use
 
@@ -657,6 +674,77 @@ The coverage and justification checks are warnings: each finds what is not yet m
 malformed element (§7.2).
 
 ---
+
+### 3.8 The pull — demand at the edge
+
+`[PROPOSED]` in sdlc edition 2 until it is tagged. Ruled at G1 of #81 and filed as
+`DDD-dec-141`. Its claim, `DDD-address-31`, is projected.
+
+The What says what the product is and does. The pull says why anyone uses it. Specifying a product
+follows the method's moves: set the scope (§3.0), find the demand at the edge, then map the acts
+that answer it. The rest of the What stays as the ground and the axes that demand and acts are
+placed on.
+
+**A pull** (`sdlc:Pull`) is demand that arrives at the product's edge. It is within the product or
+a system.
+
+| Part | Property | What it is |
+|---|---|---|
+| Who decides | `sdlc:heldBy`, one subject kind | An actor outside the product's decisions. Two holders with different tolerances are two pulls |
+| The state it is about | `sdlc:about`, one field | The determinable, within its entity |
+| What the holder read | `sdlc:arisesFrom`, a View or an `sdlc:Origin` | A View of the product's, or a known origin outside the scope |
+| Its outcomes | `sdlc:Outcome` elements within the pull | Two or more that cannot all hold together |
+| What the holder expects | `sdlc:tolerates`, one or more of its outcomes | The expected state of `DDD-address-11` |
+| Its entry | `sdlc:answers`, from a trigger | The user or external trigger that takes it in |
+
+A scenario shows an outcome with `sdlc:shows`.
+
+**A pull with no state is not demand.** Every pull is about a state and arises from ground someone
+read. Demand is created by supplying the information people decide on. Where that ground is the
+product's, such as a catalogue, it is a View. Where it is not, it is an origin the product declares.
+An origin that cannot be known is not modelled. Where a pull actually came from is observed, in the
+record of what happened, never specified here.
+
+**Derived, not authored.** Where the outcome lands: the trigger issues a command, the Decider emits
+events or rejects by an invariant. The four states: specified is the Decider and invariants in
+force; expected is `sdlc:tolerates`; observed is the verdict, computed and never stored (§7.2);
+actual is never read directly. A flow's pulls are the pulls answered by the triggers whose commands
+its steps offer.
+
+**The act site and the edge.** An act site of the product in use is a command with the subject kind
+it acts as and the system of its trigger. The Decider is not a site: it is the component its sites
+pull, their shared state and invariants. A UI step is the edge, where the product hands ground to
+a person and receives the pull back. The person's decision there is world to the map. Ownership
+(`sdlc:within`) is where an element is specified. It is not the act's layer path, which is read:
+product, then the trigger's system, then the command's bounded context.
+
+**The checks.** All are warnings in edition 2 (§7.2: a requirement added after an example is
+pinned enters as a warning).
+
+| # | Check |
+|---|---|
+| C1 | Every user or external trigger answers a pull |
+| C2 | Every pull is answered by a trigger. One that is not is expected, with nothing specified |
+| C3 | A pull and its entry sit at one ground position: the trigger acts as the holder, and its command targets the entity that owns the field |
+| C4 | Every tolerated outcome is shown by a scenario that acts as the holder |
+| C5 | A user trigger's command is offered at a UI step offered to its subject |
+| C6 | A subject kind with ground holds a pull, acts or is offered a step; a scope with a purpose has a pull |
+| C7 | A system has a trigger within it |
+| C8 | A pull arises from a View or a declared origin |
+| — | A pull has one holder, one field, two or more outcomes, and tolerates only its own; a flow's steps answer a pull |
+
+**Not a shape: the residual at a step.** A rejection a person can reach through a UI step is a
+decision the step could have fixed in advance, left to an actor who cannot be taught. Count such
+rejections per step, as a report. Until a rejection is tied to the command that can meet it, the
+count reads every invariant of the Decider, and over-reports.
+
+*In Acme Shop* (edition 2's `examples/acme-shop-6.ttl`): three pulls. "A consumer wants to buy" is
+held by Customer, about `paid_total`, and arises from the shop's listing on a price-comparison site.
+"A customer wants part of an order back" is about `refunded_total` and arises from "Order summary".
+"A partner shop wants to place an order for its customer" enters through an external trigger
+within `shop-api`. Under edition 2, `acme-shop-5.ttl` has nine pull findings: two unanswered
+triggers, a command offered at no step, three scopes with no pull, Staff with ground and no demand,
+`shop-api` with no entry, and a flow that answers nothing.
 
 ## 4. Declared targets, and the obligations on the What
 
@@ -1028,6 +1116,7 @@ merged.
 | §3.5 | PF §3.5; title `DDD-dec-64` P-5. Oracle conformance was PF §6.3 |
 | §3.6 | PF §3.6; Kind 1 wiring how.md §4.2, H-9 |
 | §3.7 | PF v1.11.0 §3.7, adopted by move Round 1, Q-1 and Q-5. Second authority: `DDD-dec-46`, `DDD-dec-47`. The checks in `shapes.ttl`: `DDD-dec-113` E-4 |
+| §3.8 | Not from the source. Issue #81, `DDD-dec-141`; the rulings of 2026-11-18 recorded in the issue; `DDD-address-06`, `-09`, `-11`, `-31`; edition 2 |
 | §4.1 | `DDD-dec-57`; `DDD-dec-64` P-4. `pf:` classes: Q-3 |
 | §4.2 | `DDD-dec-45`; content as How bindings `DDD-dec-57`; coverage `DDD-dec-58` |
 | §5 | `DDD-dec-44`, `DDD-dec-46`, `DDD-dec-43` |
