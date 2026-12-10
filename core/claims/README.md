@@ -21,8 +21,9 @@ IDs travel with their claims when a claim relocates and are never reused.
 and **session-authored** (`UNVERIFIED — Emil review` in `notes:`) — flagged, never struck, and never
 presented as canon. The `flow` claims are the same: **projected**, **session-authored**,
 `UNVERIFIED — Emil review` in `notes:`, and scoped by `region` to the PDLC only. Their generality is
-not claimed; promoting any of them upstream waits on a second process mapped with method step 1b
-(`DDD-dec-118`). The `cost` claims are not so flagged: they entered through the ratified canon
+not claimed; promoting any of them upstream waits on a second process mapped with the method's
+four moves ([`make-an-act-map.md`](../../method/make-an-act-map.md); `DDD-dec-118`, read under
+`DDD-dec-124`). The `cost` claims are not so flagged: they entered through the ratified canon
 sessions (statuses as filed; `DDD-cost-06` reported as arithmetic).
 
 **Validate:**

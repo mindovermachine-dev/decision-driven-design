@@ -120,3 +120,11 @@ notes: |
 
   Review trigger. The first case mapped with the four moves outside this repository's own data:
   whether group A finds the pull, and whether a junior engineer can follow the trace.
+
+  Appended 2026-12-10 (item 6 of #98, meta/sessions/2026-12-10-step-references/). The notes above
+  mark both limits on the trace UNVERIFIED — Emil review. The first, that the axis that splits an
+  act into inside and outside is a ground axis and never the occupant, Emil confirmed at G2 of #88
+  on 2026-11-20 at 11:57 UTC: "Confirmed. Clear its UNVERIFIED flag." (verbatim in
+  meta/sessions/2026-11-20-method-as-act-map/rulings.md, G2, L-1). Its flag is cleared. The
+  second, that declaring a missing axis makes a second map and a wider map sharing the act splits
+  it too, was not confirmed (L-2) and stays UNVERIFIED — Emil review. Nothing above is reworded.
