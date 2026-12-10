@@ -8,8 +8,9 @@ filed on PR #111 and not yet landed.
 
 ## Weakest point first
 
-**Effective tolerance must not be part of the act address.** #90 proposes that the address answer
-five questions, tolerance among them (F-4). If the address held the *effective* tolerance, every
+**Effective tolerance must not be part of the act address.** #90's G1 ruled that the address
+answers five questions, tolerance among them (R-10 of #90, filed in `DDD-dec-128` on PR #112, not
+yet landed; F-4). If the address held the *effective* tolerance, every
 applied set would move the acts it matches, change which occurrences coincide, and so edit the
 acts in all but name. That breaks ruling 5. Q-1 asks Emil to rule the line: the address and the
 act's description carry the act's *own* declaration; a set's contribution is computed at the
@@ -23,7 +24,7 @@ set applied today would only add dimensions.
 
 | # | Question | Recommendation |
 |---|---|---|
-| Q-1 | Is a matching constraint part of the act, its address or its description? | **No.** The act's address and description carry its own tolerance declaration, which answers #90's question "where is the acceptable deviation stated?". A matching set is found by predicate at the act-site and is never written on the act. Applying or removing a set moves no act. Decide together with #90's Q-2. `UNVERIFIED — Emil review` |
+| Q-1 | Is a matching constraint part of the act, its address or its description? | **No.** The act's address and description carry its own tolerance declaration, which answers #90's question "where is the acceptable deviation stated?". A matching set is found by predicate at the act-site and is never written on the act. Applying or removing a set moves no act. This reads #90's ruled R-10 narrowly; it does not change it. `UNVERIFIED — Emil review` |
 | Q-2 | An act declares no value on a dimension (comment 1, opened item 2: "today a command carries none"). What does a matching constraint do? | **It adds the dimension.** The act's declared tolerance is unbounded on that dimension; the effective value is the constraint's. P7's readout shows it as *added*, not *tightened*. Nothing on the act changes, so no act needs a tolerance before a set applies. This also answers F-3 for now |
 | Q-3 | §3.6's two kinds (comment 1, opened item 1): keep `sdlc:RuntimeBound` and `sdlc:ArchitecturalConstraint`, or remove them now that measured-or-inspected is a property of the dimension? | **Keep both in edition 2.** Add a warning that a demand's kind agrees with its dimension's measured-or-inspected. Removing them is a supersession of §3.6 in a later edition, by its own decision. Edition 2 enters as warnings (`DDD-dec-113`, R-6 of #104), and removal is not additive |
 | Q-4 | Where do dimensions live (comment 1, opened item 3)? | **In edition 2, the two proving dimensions (response time, data-store jurisdiction) are framework vocabulary in the `sdlc` namespace, like the AIOs.** Whether adopters may register dimensions is the same open question as registering AIOs (`what.md`, "Not settled yet"), and is recorded beside it, not decided here. A shared package across products needs that route first |
