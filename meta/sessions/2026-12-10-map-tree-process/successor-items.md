@@ -10,3 +10,4 @@ Recorded at G2. None is acted on by this session.
 | S-4 | T-12 and the narrowed T-9 go into `prereg-t2b.md` when it is written. If PR #110 changes before it lands, P-e is checked against it again | The T2b session | P-e |
 | S-5 | The four flow claims (`DDD-flow-01` to `-04`) still say "a second process mapped with the method step" in their notes. `DDD-dec-134` gives the reading; the claims are not edited | Whoever next amends them | P-e |
 | S-6 | Lean's andon reads as a second declaration of scope. Whether that holds, and for which Lean practices, is untested | A case outside software | P-f's weakest point |
+| S-7 | One person may hold the What and the When scopes (`DDD-dec-114`), so a cut between them changes no hands: `DDD-address-16`'s second falsifier limb, allowed by the acme PDLC's rule. Found by #96's session (its F-10) after filing; flagged in the claim's notes | Emil | Whether "changes hands" is read as "where the holders differ", or the limb fires |
