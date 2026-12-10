@@ -1,7 +1,7 @@
 # Proposals for G1
 
 Every row here is `[PROPOSED]`. Claude proposes; Emil rules. Each recommendation is Claude's, and
-is marked `UNVERIFIED — Emil review` where canon or a ruling does not settle it. Read at `2255f84`,
+is marked `UNVERIFIED — Emil review` where canon or a ruling does not settle it. Read at `a343df5` (#102's G2 head, which adds P7's readout to the method),
 pin `v5.15.2`. The rulings this rests on are the issue's 1 to 5 (Emil, 2026-12-05), verbatim in
 `prompt.md`, and `DDD-dec-132` (constraint sets, #102), filed on PR #124 and not yet landed.
 
@@ -70,10 +70,10 @@ the retired claim.
 ## The sustained example
 
 **This repository's own SDLC map** (the record of F-4). The 2026-11-17 session reported the gate
-passing on `ci.py` alone. Emil's correction was observed at o5 and o7 (`SessionBranch`). Read as a
-gap: the pipeline *specified* `Refs #N` on every commit, and the observed pushes missed it, a
+passing on `ci.py` alone; the correction is recorded in the 2026-11-18 pull-and-scope rulings,
+against the pushes at o5 and o7 (`SessionBranch`). Read as a gap: the pipeline *specified* `Refs #N` on every commit, and the observed pushes missed it, a
 defect. But R-7 point 7 also specified "no issue number on the commits". Two specifications
-conflicted, so it went to the holder as a conflict, and #80 superseded R-7 point 7. Promoting
+conflicted, and #80 superseded R-7 point 7: under Q-3 that is the conflict route, settled by the holder. Promoting
 "check every workflow, not only `ci.py`" from o5 and o7 binds o4 as well, which is right: o4 also
 pushes.
 

@@ -1,7 +1,7 @@
 # Findings — revise an act or a constraint set from a correction, 2026-12-10
 
 Read at `2255f84` (PR #124's head after #102's filing of `DDD-dec-132`, `DDD-address-14` and `-15`),
-pin `v5.15.2`. The session arrived at `574d2f8` and was rebased onto `2255f84` before the probes;
+pin `v5.15.2`. The session arrived at `574d2f8`, was rebased onto `2255f84` before the probes, and onto `a343df5` (#102's method readout, additions only) before G1;
 #102's filing changed nothing this session reads except to file it. Each finding names the
 operation in `predictions.md` that produced it.
 
