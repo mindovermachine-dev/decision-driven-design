@@ -46,3 +46,29 @@ The issue records one correction of Claude's earlier work by implication. On 202
 | F-7 | The SDLC example record holds no batch: each of its 14 occurrences carries one issue (`lc:issue`). The release tag (o14), the act most like a batch, was retired in Round 2 (`acts.ttl` header) | `applications/sdlc/acts/example-record.ttl` |
 | F-8 | `DDD-dec-130` (#99, PR #110, at G2, not landed) registers T-9 (composites and seams) and T-10 (the records beside the map) as evaluation items for T2b, and leaves "whether the card takes them in" to #92 (its Q-2). The 2026-12-10 note of the project's coordinator says #99's thread flagged T-9 to T-11 | `claude/project-thread-ll3s5c` at `c1c2692` |
 | F-9 | `DDD-address-08` lists what it breaks: step 1b's use of "a process" as its unit, and the promotion condition of `DDD-flow-01` to `-04` ("a second process"). Step 1b is not live (`DDD-dec-124`); the four flow claims still name "a second process" in their notes | As F-3 |
+
+## G1, received 2026-12-10 at 16:10 UTC
+
+Emil chose an option on a decision card in this thread. The card's question and the option's label, verbatim, as he read them:
+
+> Rule #92's G1: accept the recommendations in proposals.md?
+>
+> Accept all recommendations
+
+The option's stated consequence on the card: "I file DDD-dec-134 and the process claim, amend the live card by supersession, and draw the change process as a tree with its cuts marked."
+
+Read as follows. Each reading is Claude's, `UNVERIFIED — Emil review`.
+
+| Item | Read as |
+|---|---|
+| Q-1 | The issue's wording of R-1 to R-4 stands as the record of his rulings |
+| Q-2 | A composite act's readings are declared, before it is decomposed |
+| Q-3 | The per-scope check runs on top acts' trees |
+| Q-4 | A process keeps its north; the act fixes the view |
+| Q-5 | Option A: a new claim, and `DDD-address-08` retired |
+| Q-6 | "Realise a change" is the SDLC composite act |
+| P-a to P-c, P-e | Accepted as proposed |
+| P-d | On the card only, not a claim. The batch: option A, a second tree |
+| P-f | On the card, as one paragraph |
+| P-g | As proposed. The new claim's id is taken at filing: `DDD-address-16` |
+| Emil's two statements | Still stated, not ruled. P-d and P-f rest on them as statements |
