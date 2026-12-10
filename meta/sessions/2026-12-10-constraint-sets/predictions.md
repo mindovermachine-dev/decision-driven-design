@@ -13,3 +13,14 @@ The operations are probes of the issue's falsifiers against what the repository 
 | O-3 | Look for a declared response time anywhere in the What, the examples or the act data, to run ruling 7's 300 ms against 100 ms | None is declared. Today P4's second limb (a constraint adds a dimension the act did not declare) is the only one the repository can exercise; the "tighten" limb has no declared value to tighten || Held. No duration, millisecond value or `sdlc:RuntimeBound` instance is in the What, its examples, or either act map. `acme-shop-5.ttl` holds one quality demand, the residency constraint (F-3) |
 | O-4 | Check, against #90's proposals on PR #112, whether tolerance is proposed as part of the act address | It is: #90's Q-2 recommends the address answer five questions, tolerance among them. If the address carried the effective value, applying a set would move acts, against ruling 5. This is the weakest point || Held. #90's proposals (PR #112, Q-2) put tolerance among the five questions the address answers, and its table reads tolerance as "where is the acceptable deviation stated?": a location, not a value (F-4) |
 | O-5 | Check every branch of both repositories for `DDD-dec-132` and for the next free `DDD-address-*` id | `DDD-dec-132` is held by no file. `DDD-address-12` and `-13` are named by #90's proposals, so the next free claim id is `DDD-address-14` || Held. No file on any branch or tag of either repository holds `DDD-dec-132`. `DDD-address-12` and `-13` are named only on #90's branch; upstream names neither. Next free: `DDD-address-14` |
+
+## Filing (after G1)
+
+Written 2026-12-10 after the G1 ruling was recorded in `rulings.md`, before any file under `core/`
+changes.
+
+| # | Prediction | Outcome |
+|---|---|---|
+| O-6 | `DDD-dec-132`, `DDD-address-14` and `DDD-address-15` are still free on every branch and tag of both repositories at filing | |
+| O-7 | All three validate first time. The claims validator's warning count rises by at most one, a rule-1 limb candidate on `DDD-address-14`, whose statement joins the intersection and the tighten-only rule | |
+| O-8 | `python3 scripts/ci.py` passes after filing, with nothing changed outside `core/` and this folder | |
