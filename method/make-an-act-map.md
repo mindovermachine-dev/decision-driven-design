@@ -233,6 +233,58 @@ Group A is above. Group B, from the lifecycle documents:
 - **The stop.** Two findings stand: o1 is one site where the ruling makes two, and oG's readings
   are not described. Whether to stop is the principal's judgement.
 
+## Applying a constraint set
+
+**Register: `[PROPOSED]`.** Where this sits among the moves is open: during move 4 or after it. It
+rests on `DDD-dec-132` and on two projected claims, `DDD-address-14` and `-15`. Nothing here has
+been run on a real map yet.
+
+A constraint is a demand stated on a dimension: response time at most 100 ms, or data stored only
+in the EU. Each constraint carries a predicate that says which acts it applies to. A constraint
+set groups constraints that share a source, an owner and a scope. Received sets come from
+outside the scope and are owned by the What. Elected sets are decided inside the scope and are
+owned by the How.
+
+**Acts keep their own tolerance.** You never write a set onto an act. The predicate finds the
+acts. Adding or removing a set moves no act on the map.
+
+| Field | Content |
+|---|---|
+| Decision discharged | Whether to adopt the set over this map's scope. The commitment is adoption, not realisation |
+| Ground in | The map, with its declared scope and axes. The set: its name, source and members. Each act's own tolerance, where the act declares one |
+| Act | Evaluate each member's predicate over the act addresses. Combine the values for each act and dimension, taking the tighter value |
+| Artefact out | The readout below. It is computed. The sets and declarations behind it are recorded |
+| Value made visible | Before you adopt the set, you see which acts it binds and by how much, where it conflicts, and which choices become decisions. A member that matches no act shows up as unanchored |
+| Cost and relocation | Predicates must be written over declared axes. Where no axis fits, the cost moves to declaring one. Conflicts move to the owners of the two constraints, as pulls |
+| Exit check | Every member matches at least one act or is reported as unanchored. Every conflict is a pull with an owner |
+| Principal | The set's owner adopts it. Only an act's principal may loosen that act's own tolerance |
+
+**The readout.** Draw it beside the map, never as a dimension of its layout. A set is a lens.
+
+| Act | Dimension | Declared | Effective | Class | Choices that become decisions |
+|---|---|---|---|---|---|
+| one row per act and dimension the set touches | | the act's own value, or none | the tighter value | *added*, *tightened* or *conflict* | where the class is *tightened* |
+
+- **Added:** the act declared no value on this dimension.
+- **Tightened:** the set's value is tighter than the act's own.
+- **Conflict:** the values leave nothing acceptable. That is a pull (`DDD-address-15`). One of
+  the owners settles it by a decision. Another set never settles it by loosening.
+
+"Tighter" depends on the dimension:
+
+- A number: lower or higher, as the dimension says.
+- A set of allowed values: fewer.
+- A set of required values: more.
+
+*In Acme Shop.* Acme Shop's residency demand reads "personal data is stored only in the EU". It
+cannot be anchored yet, because no map declares an axis for what data an act writes. Ruling 2's
+rule, "inject every dependency", matches o4, o5 and o7, because the three acts sit at one
+position. Each of these is a finding for the map, not for the set.
+
+**What would break it.** A set that its owner applies correctly and that still loosens an act.
+An act that cannot be read without a set written onto it. A conflict settled inside the scope by
+nobody who owns a constraint.
+
 ## The canon it rests on
 
 Read at the pinned tag `v5.15.2`. The claim files govern. Where this card and a claim disagree,
@@ -242,6 +294,8 @@ the card is wrong.
 |---|---|---|
 | `DDD-ground-06`, `DDD-ground-01`, `DDD-ground-02`, `DDD-ground-05`, `DDD-frame-13`, `DDD-frame-08` | projected | upstream, pinned in [`graph/upstream.yaml`](../graph/upstream.yaml) |
 | `DDD-address-01` to `-11` | projected | [`core/claims/`](../core/claims/) |
+| `DDD-address-14`, `-15` (constraint sets) | projected | [`core/claims/`](../core/claims/) |
+| `DDD-dec-132` | ruled | [`core/decisions/`](../core/decisions/) |
 | `DDD-flow-01` to `-04` | projected, PDLC only | [`core/claims/`](../core/claims/) |
 
 ## What would break it
