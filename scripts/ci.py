@@ -143,6 +143,10 @@ def gate_what():
     return run(["applications/sdlc/what/check.py"])
 
 
+def gate_what_edition_2():
+    return run(["applications/sdlc/what/edition-2/check.py"])
+
+
 def gate_how():
     return run(["applications/sdlc/how-examples/check.py"])
 
@@ -413,6 +417,7 @@ GATES = [
     ("decisions", "core/decisions/: no escaped decisions", gate_decisions),
     ("core-order", "core order, embeds, and upstream pins at the pinned ref", gate_core_order),
     ("what", "the What: shapes, identity form, hash vectors", gate_what),
+    ("what-e2", "sdlc edition 2 [PROPOSED]: rule 1, plants, the scramble test", gate_what_edition_2),
     ("how", "the How examples: records, anchors, verdicts", gate_how),
     ("plugin", "the method plugin: names, the pin, no method text in the skill", gate_plugin),
     ("releases", "release descriptors valid; the release-head guard for each not yet cut",
