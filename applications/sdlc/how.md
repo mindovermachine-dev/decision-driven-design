@@ -4,7 +4,7 @@
 reader: architects and developers who decide how a product's What is realised in code and deployments, and tool builders who implement the gate's side of it
 act: write a How decision of the right kind and anchor, ship decisions as a package, import them into a product, and say when a product's How is specified
 pin: v5.15.2
-basis: [DDD-dec-54, DDD-dec-55, DDD-dec-56, DDD-dec-57, DDD-dec-58, DDD-dec-59, DDD-dec-60, DDD-dec-61, DDD-dec-62, DDD-dec-119, DDD-dec-41, DDD-dec-42, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-63]
+basis: [DDD-dec-54, DDD-dec-55, DDD-dec-56, DDD-dec-57, DDD-dec-58, DDD-dec-59, DDD-dec-60, DDD-dec-61, DDD-dec-62, DDD-dec-119, DDD-dec-41, DDD-dec-42, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-63, DDD-dec-137]
 status: current
 supersedes: 84aa466:applications/sdlc/how.md
 -->
@@ -644,6 +644,126 @@ targets; the recorded-reading condition on supersession, and narrow-never-alter;
 contracts, and `deployment-declared` facts gating `land`) were ratified by the merge, and are
 decided.
 
+## 14. The audit log and the event source
+
+Added by `DDD-dec-137` (issue #94), ruled at its G1 on 2026-12-10 and ratified when the branch
+that carries it lands. It is a pattern for the products we build: a principle and two bindings
+that rest on it. It changes nothing in §1 to §13. Where a line below is Claude's and not ruled, it
+says so.
+
+### 14.1 Two logs, never joined
+
+An event-sourced product keeps two logs. They have different subjects, and they are never joined.
+
+| | **The audit log** | **The event source** |
+|---|---|---|
+| Its subject | The acts done on the application by users and by external systems | Changes to the data |
+| What the act acts on | The application | One aggregate |
+| An entry exists for | Every such act, including one that only returns data | Every change. An act that changes nothing leaves no event |
+| It answers | What a user did and saw | Who changed what, and when |
+| Names the actor | Yes, as content (§14.2) | Yes: every event names its subject |
+
+- **Whose acts.** A trigger whose source is `user` or `external` (what.md §3.2.0) brings input
+  across the product's edge, and its acts are audited. An `automated` trigger reads a View and
+  issues a command with no business logic. Its act is calculated from the event source and the
+  clock, so it needs no entry. *(Claude's reading: R-3 says "users"; external systems are added
+  because their input also crosses inward.)*
+- **Never joined.** A question about what a user did and saw is answered from the audit log,
+  never from the event source. An event carries no id of the act that caused it.
+
+**The principle record.** "Two logs, never joined" is a principle in the sense of §4.3: a decision
+with no violation description, which the two bindings below are `basedOn`.
+
+### 14.2 What an audit entry holds
+
+The line between content and pointer is `DDD-address-23` (projected): what crossed the product's
+edge inward is kept as content, because nothing inside can calculate it again. What the product
+produced is kept as a pointer to its inputs and its logic.
+
+| Field | Kept as | Why |
+|---|---|---|
+| The subject: its kind and identity | Content | It crossed inward, with authentication |
+| The subject's claims at the act | Content | It crossed inward. Scope rules read it (what.md §3.7) |
+| The time | Content | The clock crossed inward |
+| The UI step and the interaction | Pointer to What elements | Named in the What-version in force |
+| The input given: payload fields entered, the navigation target | Content | It crossed inward |
+| The aggregates shown, for each View the step surfaces | Pointer: aggregate ids | We produced what was shown |
+| The position read *(Claude's addition)* | Pointer: the event source's position at the read, where the store has one | A time alone can fall between two events. Without a position, the time stands, as ruled |
+| The What-version and deployment in force | Pointer, or found by the time from a retained deployment record | They give the View's logic and scope rules at the time |
+
+**The grain.** There is one entry per interaction of a UI step that reaches the product (what.md
+§3.2.1), plus one per navigation that shows a step. The What's interactions fix the grain. A
+request with no What interaction behind it, such as a prefetch or a health probe, is not a user
+act.
+
+**Calculated, never stored.**
+- What was shown: the View's fold over the aggregates' events up to the position, filtered by the
+  scope rule over the claims.
+- Whether the command was accepted or rejected: the Decider is pure (what.md §3.3), so its verdict
+  is recomputed (`DDD-dec-52`).
+- The events the act caused (§14.3).
+
+**What must be kept for the pointers to hold.** The event source, the deployment record and the
+What-version log are kept as long as the audit log. Where a pointer's target is lost, what was
+shown is recorded as unknown. It is never recomputed against a later state.
+
+### 14.3 The act and the event
+
+The event is inferred from the act in two halves.
+
+1. **From the design.** The interaction names its command (`sdlc:command`). The command names its
+   target aggregate and the events it may emit (`sdlc:emits`). So which aggregate and which events
+   an act can change is read off the What, not recorded for each occurrence.
+2. **For each occurrence.** The event source, at that aggregate, at that time, with that actor,
+   gives the event, or none. None means a rejection or a failure, which the Decider's recomputation
+   tells apart.
+
+Where the inference is ambiguous, the answer is "one of these events", never a guessed join. The
+same actor can cause two changes to one aggregate within the clock's resolution, as with two quick
+refunds or a retry after unknown (`DDD-address-20`).
+
+### 14.4 The two bindings
+
+Both are bindings (§4.2). They anchor at the product node, because they quantify over every
+interaction and every event of the product. The checker's warning on a wide anchor is expected
+here.
+
+| Binding | Holds that | Coverage |
+|---|---|---|
+| Audit every act | Every interaction of a UI step that reaches the product, and every navigation that shows a step, is realised with an audit write holding the fields of §14.2 | Over the What's interactions, as for any binding (§8) |
+| Name the actor | Every event record names the subject whose command emitted it | Over the What's events |
+
+They are stated here and are not yet signed records in [`how-examples/`](how-examples/). That
+needs fact projectors that do not exist (§12), and is a successor item of the session.
+
+### 14.5 Replay
+
+A replay reads the audit log in order. The event source cannot drive it, because it holds outcomes,
+not inputs or what was shown.
+
+- Against the unchanged product, a replay reproduces every act.
+- Against a changed product, at each act, compute what the changed product would have shown, and
+  compare it with what the original showed. Both are recomputed (§14.2). **The replay is faithful
+  up to the first act where the two differ.** From there on, the user's recorded input is a choice
+  made over other ground, and the replay is a projection, not a record.
+
+### 14.6 The worked example
+
+The acme shop is invented. These lines are exposition, not evidence. The UI step is "Order
+detail", offered to Customer, whose intent is "The customer checks an order and asks for part of it
+back". Its interactions are "show the order" (View "Order summary"), "enter the amount" and "ask
+for the refund" (command "Refund order").
+
+| # | The customer, c-1 | Audit log | Event source |
+|---|---|---|---|
+| 1 | Opens "Order detail" for order o-7 at t1 | Customer c-1, claims `customer_id = c-1`, t1, "Order detail", "show the order", input o-7, shown: Order o-7 through "Order summary", What-version and deployment in force | Nothing. The act only returned data |
+| 2 | Enters 40 and asks for the refund at t2 | As above, t2, "ask for the refund", input amount 40 and order o-7 | "Order refunded" on Order o-7 at t2, subject Customer c-1 |
+| 3 | Asks for 150 at t3, more than remains | As above, t3, input amount 150 | Nothing. The Decider rejects, and the rejection is recomputed, never stored |
+
+"What did c-1 see before refunding?" reads entry 1. It recomputes "Order summary" for o-7 from
+o-7's events up to t1, under the scope rule "customers see their own orders", with `customer_id =
+c-1`. "Who refunded o-7?" reads the event source. Neither question joins the two logs.
+
 ---
 
 ## Appendix A — Decisions: every departure from the proposal
@@ -721,6 +841,12 @@ as a kind with reporter facts; principle is not a kind; coverage generalised acr
   added by a decision but is a member of the baseline, not a decision of its own. Confirming the
   reading as stated would sit in tension with that refinement for debt.
 
+- **The audit entry's position read** (§14.2) *(Claude's addition, accepted at G1 of #94 as a
+  recommendation)*. R-2 ruled the time. The position is added where the store has one.
+- **Erasure against an append-only log** (§14.2). The audit log holds personal data as content (the
+  subject, its claims, the input). Erasure on request meets "only ever add" (`DDD-address-19`).
+  Not resolved.
+
 ## Where this comes from
 
 | Section | Rests on |
@@ -749,6 +875,7 @@ as a kind with reporter facts; principle is not a kind; coverage generalised acr
 | §11 | `DDD-dec-51` (the What's single level); formerly `[PROPOSED]`, ratified by `DDD-dec-119` through how.md's banner, its reach ruled in Round 3 of the redo session (2026-11-11) |
 | §12 | `how-examples/`; anchors and `REST@2` as in the current records (`IMP-layer@2`, `IMP-pure@2`, `IMP-rest@2`, `IMP-resid@2`; `REST@2` supersedes `REST@1`, `DDD-dec-64` P-1) |
 | §13 | `DDD-dec-119` |
+| §14 | `DDD-dec-137` (Emil, 2026-11-22, R-1 to R-6 as issue #94 states them, and G1 of #94, 2026-12-10, "Accept all recommendations"; `meta/sessions/2026-12-10-audit-log-and-event-source/rulings.md`); the content/pointer line: `DDD-address-23` (projected), a case of `DDD-address-19`; what was shown as computed: `DDD-dec-52`; an external answer: `DDD-address-20`; the What's interactions, Views, scope rules and Decider: what.md §3.2 to §3.4, §3.7 |
 | Appendix A | the decisions named per row; settlement: Round 1 of 2026-10-28, and `DDD-dec-119` |
 | Appendix B | `DDD-dec-42`, `DDD-dec-44`, `DDD-dec-45`; the move charter of 2026-10-28 |
 

@@ -30,7 +30,7 @@ Written after Emil's G1 ruling and before any file under `core/` or `application
 
 | # | Prediction | Result |
 |---|---|---|
-| P-3.1 | `DDD-dec-137` and `DDD-address-23` are still free on every branch of both repositories at filing | |
-| P-3.2 | `how.md`'s changes are additions only: 0 lines deleted, apart from the `basis:` line of its header, which gains `DDD-dec-137` | |
-| P-3.3 | `python3 scripts/ci.py` passes with the claim and the decision filed, and `validate-claims.py`'s warning count does not grow, since the claim carries a falsifier | |
-| P-3.4 | Nothing under `applications/sdlc/what/` or `applications/sdlc/how-examples/` changes, so the What-edition hashes the How examples pin are untouched | |
+| P-3.1 | `DDD-dec-137` and `DDD-address-23` are still free on every branch of both repositories at filing || Held. At filing, the only mention of either on another branch is #95's bootstrap, saying `DDD-dec-137` is not its |
+| P-3.2 | `how.md`'s changes are additions only: 0 lines deleted, apart from the `basis:` line of its header, which gains `DDD-dec-137` || Held. `git diff --numstat` on `how.md`: 128 added, 1 deleted, the deleted line being the header's `basis:` |
+| P-3.3 | `python3 scripts/ci.py` passes with the claim and the decision filed, and `validate-claims.py`'s warning count does not grow, since the claim carries a falsifier || Held after one change. The first wording of `DDD-address-23` joined two limbs and raised the warning count from 7 to 8; the statement was rewritten as one proposition, with its second limb moved to the region, before commit. Then 47 claims, 7 warnings; `ci.py` all gates passed. The miss on the first draft is kept here |
+| P-3.4 | Nothing under `applications/sdlc/what/` or `applications/sdlc/how-examples/` changes, so the What-edition hashes the How examples pin are untouched || Held. No file under `applications/sdlc/what/` or `how-examples/` changed |

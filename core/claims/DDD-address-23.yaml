@@ -1,0 +1,57 @@
+format: 1
+id: DDD-address-23
+kind: conceptual
+statement: |
+  A record of a system's acts is replayable when it keeps as content what crossed the system's edge inward, since nothing inside can calculate it again, and keeps what the system produced only as a pointer to the inputs and the logic it was produced from.
+status: projected
+region: |
+  Every record a system keeps of its own acts, in software first: the audit log and the event
+  source of an event-sourced product (DDD-dec-137). A case of DDD-address-19: what crossed the
+  edge inward is exactly the part that cannot be restored, and everything else can be replaced
+  without reading, because the record states what is to stand.
+
+  | Crosses inward: kept as content | Produced: kept as a pointer |
+  |---|---|
+  | What a user gives (payload fields entered, a navigation target) | What was shown to the user |
+  | What an external system answers (DDD-address-20, with unknown as a value) | An event's effect on a View |
+  | The clock | A verdict (DDD-dec-52: computed, never stored) |
+  | The subject and its claims, from authentication | Which events an act caused (read off the design) |
+
+  - A record that keeps only what was produced cannot be told apart from a calculation, and cannot
+    be replayed.
+  - A pointer is a record of a reading only while what it points to is retained: the inputs, the
+    logic as deployed then, and the rules in force then. Where a pointer's target is lost, what it
+    stood for is recorded as unknown, never recomputed against a later state (DDD-ground-02,
+    upstream: unknown is never a pass).
+  - Content that crossed inward includes personal data. Erasure on request meets "only ever add"
+    (DDD-address-19's weakest point); this claim does not resolve it.
+evidence: []
+falsifier: |
+  A record that holds every inward crossing as content and every product as a pointer to retained inputs and logic, whose recomputed product differs from what was produced at the time: for an audit entry, a recomputed "shown" that differs from what the user's screen showed. Then something crossed the edge that the line does not name, or the logic is not a function of its inputs.
+test: |
+  Replay over real logs: for audit entries of a product that keeps them this way, recompute what was shown and compare it with an independent capture of the screen at the time (a screenshot or a rendered response kept for the test). Starting with the first independent application case.
+breaks: |
+  how.md §14 (the audit log and the event source, DDD-dec-137): what an audit entry holds as content and as pointers, and the replay that reads it; and any record that keeps a product as content on the ground that it cannot be recalculated.
+owner: none
+changed: 2026-12-10, the audit log and the event source session (G2; DDD-dec-137)
+notes: |
+  New on 2026-12-10. Proposed by Claude at G1 of issue #94 (P-a, Q-7) and accepted by Emil
+  ("Accept all recommendations", 2026-12-10 at 18:20 UTC; meta/sessions/2026-12-10-audit-log-and-
+  event-source/rulings.md). It rests on Emil's rulings of 2026-11-22 as the issue states them,
+  R-1 ("to be replayed, an audit log does not need to state the ground read. It needs only the
+  input given") and R-2 (record the aggregates shown and the time; the data shown is calculated).
+
+  Arithmetic and modelling kept apart. That a View is a fold over its events, so that what was
+  shown is a function of the events, the logic and the claims, is true by construction and is not
+  evidence. The modelling claim is that keeping only inward crossings as content lets every
+  question about what a user saw be answered without storing what they saw.
+
+  An earlier statement from the store's side is Q31 of the ground-axes holding note, headed
+  "(Emil)": "raw means at the trust boundary, as received". It is a holding note, not a filed claim.
+
+  Nothing in this claim is particular to software. Proposing it upstream with DDD-address-19 is a
+  successor item (meta/sessions/2026-12-10-audit-log-and-event-source/successor-items.md).
+
+  UNVERIFIED — Emil review: the statement's wording, and the reading of "input given" as every
+  inward crossing (the clock, the claims, an external answer) and not only what a user types, are
+  Claude's, accepted at G1 as a recommendation, not given in Emil's words.

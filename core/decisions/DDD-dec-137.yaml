@@ -1,0 +1,105 @@
+format: 1
+id: DDD-dec-137
+kind: decision
+statement: |
+  The audit log and the event source: an event-sourced product keeps two logs that are never joined, the audit log of the acts users and external systems do on the application and the event source of changes to the data; an audit entry keeps as content what crossed inward and as pointers what the product produced, at the grain of the What's interactions; the event names its actor; replay against a changed system is faithful up to the first act whose recomputed "shown" differs. Filed in the How (how.md §14) as a principle and two bindings, and DDD-address-23 is filed, projected.
+principal: Emil
+made: |
+  2026-11-22, in the planning project, rulings R-1 to R-6 (as issue #94 states them, verbatim in meta/sessions/2026-12-10-audit-log-and-event-source/prompt.md and rulings.md); and G1 of issue #94 on 2026-12-10 at 18:20 UTC, "Accept all recommendations", chosen on a decision card (verbatim in the same rulings.md); filed by the audit log and the event source session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-22 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** To be replayed, an audit log does not need to state the ground read. It needs only
+    the input given.
+  - **R-2.** An audit log records, each time a user interacts with the system, what data was
+    shown to them and what interaction they made. Who changed what, and when, comes from the event
+    source. For what was shown, with event sourcing it is enough to record the aggregates shown
+    and the time, and the data shown is then calculated.
+  - **R-3.** Event sourcing does not hold which pages a user visited or what acts they did on a
+    page. That is held in a separate log, the audit log: the log of the acts users have done on
+    the system. The event source is the log of changes made to the data in the system.
+  - **R-4.** The audit log holds all acts, especially those that only return data.
+  - **R-5.** The event and the act are never joined. The event acts on an aggregate, the act on
+    the application. The event can be inferred from the act, so the act does not need to hold it.
+    A question about what a user did and saw is always answered from the audit log, never from the
+    event source.
+  - **R-6.** Event sourcing must name the actor that changes the data.
+
+  ## Ruled at G1 of #94, 2026-12-10: every recommendation accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-6 stands as the record.
+  - **Q-2.** The audit log holds the acts of user and external triggers (what.md §3.2.0). An
+    automated trigger's act is calculated from the event source and the clock, and needs no entry.
+  - **Q-3.** An entry holds as content what crossed inward: the subject and its claims, the
+    clock, the input given. It holds as pointers what the product produced: the aggregates shown,
+    the What-version and the deployment in force. The deployment record and the What-version log
+    are kept as long as the audit log. Where a pointer's target is lost, what was shown is unknown,
+    never recomputed against a later state. On this reading R-1 and DDD-dec-52 agree: the reading
+    is recorded by its inputs.
+  - **Q-4.** One entry per interaction of a UI step that reaches the system, plus one per
+    navigation that shows a step. A request with no What interaction behind it is not a user act.
+  - **Q-5, option A.** Filed in the How: a principle record and two bindings resting on it, in a
+    new section of how.md. The signed records are a successor item.
+  - **Q-6.** The example is the acme customer who views an order and then asks for a refund, on
+    the UI step "Order detail". The acme What has no cancel, and none is added.
+  - **Q-7, P-a.** The line between inward crossings (content) and products (pointers) is filed as
+    DDD-address-23, projected, a case of DDD-address-19.
+  - **P-b.** The entry's fields as proposed, with the event source's position at the read as
+    Claude's addition where the store has one; without it, the time stands as ruled.
+  - **P-c.** The event is inferred in two halves: which aggregate and events an act can change is
+    read off the What (interaction, command, emitted events); which event it did change is read
+    per occurrence from the event source by aggregate, time and actor. An ambiguous inference
+    answers "one of these events", never a guessed join. The event carries no act id.
+  - **P-d.** Replay reads the audit log in order. It is faithful up to the first act where what
+    the changed system would have shown differs from what the original showed, both recomputed.
+  - **P-e.** This decision, the claim, and how.md §14.
+
+  ## What is filed
+
+  - how.md §14, "The audit log and the event source", with the worked example, a row in its
+    "Where this comes from" table, two items in its "Not settled yet", and DDD-dec-137 in its
+    header's basis. Nothing earlier in how.md is reworded.
+  - DDD-address-23, projected.
+  - meta/sessions/2026-12-10-audit-log-and-event-source/successor-items.md.
+
+  ## What is not changed
+
+  - The What: no What kind, property or example element is added. R-6 is a How binding, not a
+    What rule (Q-5 option A, not C). The What-edition hashes that how-examples/ pins are untouched.
+  - how-examples/: no record is added. The two bindings are stated, not signed.
+  - The method's cards, the SDLC map, upstream canon, Varve's design (the issue's out of scope).
+
+  ## Relation to earlier decisions
+
+  - **Reads DDD-dec-52** for what was shown: a computed thing, recorded by its inputs.
+  - **Builds on DDD-dec-135:** DDD-address-19's principle, of which DDD-address-23 is a case, and
+    DDD-address-20 for an external system's answer.
+  - **Adds to the How** under DDD-dec-55 (the kinds) and DDD-dec-56 (the package). Supersedes
+    nothing.
+basedOn:
+  - DDD-dec-52
+  - DDD-dec-55
+  - DDD-dec-56
+  - DDD-dec-135
+  - DDD-address-02
+  - DDD-address-19
+  - DDD-address-20
+  - DDD-address-23
+  - DDD-ground-02
+  - DDD-ground-06
+notes: |
+  Ids. DDD-dec-137 and DDD-address-23 were allocated by the project's coordinator, and checked
+  by file and by mention on every branch of both repositories before filing on 2026-12-10. One
+  mention of DDD-dec-137 was found, in #95's bootstrap on claude/project-thread-xq1v02, saying it
+  is not that session's.
+
+  Register. Filed in the How, which is a product's realisation, not the method; nothing here is a
+  move of the method. The trial behind the rulings used the framework's own data, and the acme
+  shop is invented, so DDD-address-23 is projected and nothing here is reported.
+
+  Emil's statement, that the audit log is another case of the pattern and could be used to replay
+  a user's acts, stays stated, not ruled. P-d rests on it as a statement.
+
+  Open, UNVERIFIED — Emil review: the readings of each G1 item in rulings.md; the claim's
+  wording; the position read (P-b), which is Claude's addition to R-2; external triggers in the
+  audit log (Q-2), which go past R-3's "users".
