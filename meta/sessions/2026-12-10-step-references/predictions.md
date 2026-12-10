@@ -44,4 +44,4 @@ Written after the G1 ruling was recorded, before `core/` or `GOVERNANCE.md` chan
 | P-4.1 | `DDD-dec-126` is still free by file on every branch at filing | **Missed in effect.** Free by file at 15:35 UTC, and filed. Minutes later #60's branch filed it too, and the coordinator allocated `-126` to #60 and `-127` to #98. Renamed before landing |
 | P-4.2 | The claim notes leave `validate-claims.py`'s warning count unchanged (7) | Held: 7 before, 7 after |
 | P-4.3 | No claim beyond the five #98 names has notes naming a method step | **Missed.** `DDD-flow-02` and `-03` carry the same promotion line ("a second process mapped with the method step"). Notes appended to both |
-| P-4.4 | The whole `validate` workflow passes at the G2 head | See the pull request's description |
+| P-4.4 | The whole `validate` workflow passes at the G2 head | Held: `scripts/ci.py` all gates passed; canon tests 66 succeeded; changelog ok; issue-refs "Refs checked on 11, Basis on 3"; compare "every case agrees". The PDLC checker, run by hand, passes |
