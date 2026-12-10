@@ -23,3 +23,14 @@ The probe reads the What's edition-1 vocabulary (`applications/sdlc/what/ontolog
 | P-2.3 | "Order summary" is scoped by scope rules over the subject's claims. Calculating what was shown then needs the subject's claims at the time. The event source does not hold them, so the audit entry must, as an inward crossing || Held. "customers see their own orders" reads the Customer's `customer_id` (F-6) |
 | P-2.4 | The What already names everything an audit entry points to: the UI step, its interactions, the View each display interaction surfaces, the command each action interaction offers, and the subject kind. No new What kind is needed for the entry's shape || Held, for the shape of the entry. What the What does not name is the deployment in force and the position read (P-b) |
 | P-2.5 | `DDD-dec-137`, `DDD-address-23` and `-24` are still free on every branch of both repositories when the proposals are written || Held. Re-checked before the push: no mention of any of the three on any branch of either repository |
+
+## Operation 3 — filing and the How (G2)
+
+Written after Emil's G1 ruling and before any file under `core/` or `applications/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-137` and `DDD-address-23` are still free on every branch of both repositories at filing | |
+| P-3.2 | `how.md`'s changes are additions only: 0 lines deleted, apart from the `basis:` line of its header, which gains `DDD-dec-137` | |
+| P-3.3 | `python3 scripts/ci.py` passes with the claim and the decision filed, and `validate-claims.py`'s warning count does not grow, since the claim carries a falsifier | |
+| P-3.4 | Nothing under `applications/sdlc/what/` or `applications/sdlc/how-examples/` changes, so the What-edition hashes the How examples pin are untouched | |

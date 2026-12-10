@@ -52,3 +52,25 @@ The issue's list, with its wording, is in `prompt.md`. Nothing in `proposals.md`
 | F-6 | `probe.py`, access. "Order summary" folds Order placed and Order refunded, and is scoped by two rules: "customers see their own orders", which reads the Customer's claim `customer_id`, and "staff see every order", which reads none. So calculating what a customer was shown needs their `customer_id` claim at the time. The event source does not hold it: the claim arrives with authentication | `probe.py` |
 | F-7 | Q31 of `meta/holding-note-ground-axes-rev18.md` (Emil, a holding note) already says "the act log is an event stream" and "raw means at the trust boundary, as received". That is R-1's "input given", seen from the store | `main` at `bf563f6` |
 | F-8 | `how.md` §4.3 already has a home for a rule with no evaluator: "A principle is not a kind. It is a decision with no violation description that others are `basedOn`." And §6 says a package is a product whose content is decision records. So "the How, as a pattern" has a concrete form: a principle and bindings resting on it, shippable as a package | `how.md` on `main` |
+
+## G1, 2026-12-10
+
+Given by Emil at 18:20 UTC, on a decision card in the planning project's thread for #94. The card asked "Rule #94's G1: accept the recommendations in proposals.md?". He chose, verbatim:
+
+> Accept all recommendations
+
+| Item | Ruled, as recommended in `proposals.md` |
+|---|---|
+| Q-1 | The issue's wording of R-1 to R-6 stands as the record |
+| Q-2 | The audit log holds the acts of user and external triggers. An automated trigger's act is calculated and needs no entry |
+| Q-3 | The entry holds as content everything that crossed inward (the subject and its claims, the clock, the input given), and as pointers what we produced (the aggregates shown, the What-version and deployment in force). The deployment record and the What-version log are kept as long as the audit log. A lost pointer target makes what was shown unknown, never recomputed against a later state |
+| Q-4 | One entry per interaction of a UI step that reaches the system, plus one per navigation that shows a step |
+| Q-5 | Option A: filed in the How, as a principle and two bindings, in a new section of `how.md`; the signed records are a successor item |
+| Q-6 | The example is view the order, then ask for a refund, on "Order detail". No cancel is added to the acme What |
+| Q-7 | The inward/outward line is filed as `DDD-address-23`, projected, with a successor item for upstream |
+| P-a | As proposed, filed as `DDD-address-23` |
+| P-b | As proposed, with the position read as Claude's addition |
+| P-c, P-d | As proposed |
+| P-e | Option A, with `DDD-dec-137` and `DDD-address-23` checked again at filing |
+
+Every item was accepted as a recommendation. None was given in Emil's own words beyond the line above. The readings of each item are Claude's: `UNVERIFIED — Emil review` where they go past the proposal's text.
