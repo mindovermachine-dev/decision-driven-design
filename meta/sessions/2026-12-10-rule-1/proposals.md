@@ -38,8 +38,13 @@ cannot be read. Q-1 below asks where they live. Until it is ruled, P2 cannot set
 **No id is taken at G1.** The next free decision id was `DDD-dec-126` at 14:40 UTC: no file holds
 it on any of 77 branches and 8 tags downstream, or 28 branches and 18 tags upstream. Three
 parallel sessions opened today name it as free in their bootstraps (`claude/project-thread-22377w`,
-`-74e2ds`, `-q1079t`), and none reserves it. The session takes the next free id when it files,
-after G1, and records the check in the decision's notes.
+`-74e2ds`, `-q1079t`), and none reserves it. The session takes its id when it files, after G1,
+and records the check in the decision's notes.
+
+**Allocation, 2026-12-10, 15:35 UTC.** To stop the race, the planning project's coordinator
+allocated `DDD-dec-126` to `-130` to the sessions of #60, #98, #90, #97 and #99, and `DDD-dec-131`
+to this one. That is a proposal for G1, not Emil's ruling: the ids are Emil's to rule. The
+recommendation is `DDD-dec-131`, checked again on every branch of both repositories at filing.
 
 **No claim id.** P5 recommends no claim. If Emil rules a claim, its area and id are taken at the
 same time.
