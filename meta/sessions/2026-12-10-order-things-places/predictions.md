@@ -32,7 +32,7 @@ Written after Emil's G1 ruling and before any file under `core/` or `method/` ch
 
 | # | Prediction | Result |
 |---|---|---|
-| P-3.1 | `DDD-dec-135`, `DDD-address-19` and `-20` are still free on every branch of both repositories at filing | |
-| P-3.2 | The card's changes are additions only: 0 lines deleted under `method/`, and no line filed by `DDD-dec-124`, `-128` or `-134` reworded | |
-| P-3.3 | `python3 scripts/ci.py` passes with the two claims and the decision filed, and `validate-claims.py`'s warning count does not grow, since both claims carry a falsifier | |
-| P-3.4 | Nothing under `applications/` changes. The worked example finds, on the acme data, the four findings F-8 to F-11 and nothing that contradicts a G1 ruling | |
+| P-3.1 | `DDD-dec-135`, `DDD-address-19` and `-20` are still free on every branch of both repositories at filing || Held. Re-checked at filing: no file or mention of any of the three on any branch of either repository, except this branch |
+| P-3.2 | The card's changes are additions only: 0 lines deleted under `method/`, and no line filed by `DDD-dec-124`, `-128` or `-134` reworded || Held. `git diff --numstat` on `method/`: 223 added, 0 deleted. New text sits in one superseding section and five new sections |
+| P-3.3 | `python3 scripts/ci.py` passes with the two claims and the decision filed, and `validate-claims.py`'s warning count does not grow, since both claims carry a falsifier || Held. `validate-claims.py`: 46 claims, 7 warnings, as before filing (44 claims, 7 warnings). `ci.py`: all gates passed |
+| P-3.4 | Nothing under `applications/` changes. The worked example finds, on the acme data, the four findings F-8 to F-11 and nothing that contradicts a G1 ruling || Held. No file under `applications/` changed. The worked example finds F-8 to F-11 again, plus the infrastructure row the entry finds before any act |

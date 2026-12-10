@@ -41,6 +41,25 @@ adds is `[PROPOSED]`, like the rest of the card. R-1 to R-4 below are Emil's rul
   **retired**, superseded by `DDD-address-16`. Where the table says `DDD-address-01` to `-11` are
   projected, read `-08` as retired.
 
+## Amended `[PROPOSED]`: things, places and records
+
+**This section supersedes, where they differ, the lines it names below** (`DDD-dec-135`, ruled
+2026-12-10). Those lines stay as written, and so do the sections above it. Every part of what it
+adds is `[PROPOSED]`, like the rest of the card. R-1 to R-4 below are Emil's rulings of 2026-11-21,
+-22 and -24, quoted in `DDD-dec-135`.
+
+- **Move 1 has a second way in.** When no act can be placed, start with what you act on, and the
+  ground axes follow (R-4). It is an entry into move 1, not a fifth move: the four moves keep their
+  number and order. See [When you cannot place an act](#when-you-cannot-place-an-act).
+- **A place is not a thing, and it is not in the address.** A place is where a thing is kept. It is
+  part of the arrangement. See [Places](#places).
+- **The readings check's "Fetchable"** means the thing has a place the occupant can reach.
+  "Supplied" means the place delivers it at the act. See [Places](#places).
+- **B-8 gains a value.** For an act on something outside the map's scope, the occurrence records
+  what came back: succeeded, failed or unknown. See [Acts on outside
+  systems](#acts-on-outside-systems).
+- **The canon table** at the foot also holds `DDD-address-19` and `-20`, both projected.
+
 **Register: `[PROPOSED]`, every part of it.** The method is one thing: making an act map. It has
 four moves, and each is `[PROPOSED]`: written down, not ruled as tested. The moves and their order
 are Emil's ruling of 2026-11-19; that steps 2 to 10 are recorded on the acts and decisions is his
@@ -736,6 +755,210 @@ for users" (oR), which reads production.
 So the process is not sound as drawn. The findings say where its descriptions are incomplete,
 not that the work is wrong. The record holds no batch. They are for the mapping of the SDLC
 (#95). Whether to stop is the principal's judgement.
+
+## When you cannot place an act
+
+`[PROPOSED]` (`DDD-dec-135`). Rests on R-4, Emil's ruling of 2026-11-24, and on his stated order
+(not ruled): "identify the change locuses and the determination pull for those and place the
+acts". "Change locus" there means the thing we act on, not the SDLC data's axis (see [What we act
+on](#what-we-act-on-the-acts-scope-and-the-three-in-order)).
+
+Emil's words: "if we cant find our where to place our acts start with what we act on then we can
+define the ground axes. they compliment each other".
+
+Use this inside move 1, after the scope and before the axes, when no act can be placed.
+
+1. **List the things you act on inside the map's scope.** Each is something an act inside the
+   scope would change: what an act's scope would bound (A-5).
+2. **Name the pull on each thing**: the determinable whose gap moves it (`DDD-address-09`). A thing
+   whose pull you cannot name is a finding.
+3. **Take a thing apart while its parts have different pulls.** Stop when every part you could
+   split off is moved by the same pull. **This is a judgement**, like the stop in move 4. Write
+   down why you stopped.
+4. **Ask [the six questions](#the-six-questions-where-ground-axes-come-from) of each thing**: what
+   an act on it reads to decide, where its tolerance is stated, how sure it must be. The answers
+   give move 1 its ground axes.
+5. **Then place the acts** (move 2): for each thing, the act that changes it. A thing with a pull
+   and no act is the edge pass's "expected, with nothing specified", found before any act. Write
+   its pull statement with "none" as its entry act.
+
+Both ways in end in the same map. From an act you can see, the four moves find the things the act
+reads and changes. From the things, this entry finds the acts.
+
+**An act that only judges** still acts on a thing: the record of the declaration it judged
+against and the ground reading it judged over (`DDD-dec-52`). The verdict is computed from those,
+never stored.
+
+**Weakest point.** The stop in step 3 is circular. It needs the pull, and the pull is found by
+looking at the thing. No mechanical check breaks the circle.
+
+**Falsifier.** Two practitioners at the same scope, one starting from the things and one from the
+acts, reach maps with different ground axes, neither wrong. Then the two ways do not end in the
+same map, and a rule is needed for which map stands.
+
+## Places
+
+`[PROPOSED]` (`DDD-dec-135`). Rests on R-1, upstream `term:arrangement` (settled), `DDD-address-13`
+(projected), Emil's statement on "everything as code" (not ruled), and upstream
+`term:conservation` (settled).
+
+**A place is not a thing** (R-1). Emil's words: "The issue is multiple things". A place holds
+things. One place can hold several things, each with its own pull.
+
+**A place is where a thing is kept.** It is part of the arrangement, not of the address
+(`DDD-address-13`). What an act reads is the thing, wherever it is kept. Moving a thing to another
+place varies the arrangement at a fixed address.
+
+**What a place fixes, for everything in it:**
+
+| A place fixes | Arrangement member (`term:arrangement`) | Not to be confused with |
+|---|---|---|
+| Who can reach it to change it | Ground channels | Who may change it: the authority (B-1) |
+| Who can read it | Ground channels | Whether it is supplied at the act (the readings check) |
+| What is checked when it changes | Checks, reviewers | The act's acceptance predicate (B-4) |
+| What changes together | Record | What one act changes (A-5) |
+
+**Where to keep a thing.** Placement is a decision. Record it as one (B-2), with these rules:
+
+| # | Rule | What it buys |
+|---|---|---|
+| 1 | Things changed together live together | One act changes them in one place, so it cannot half-finish |
+| 2 | Things changed often live where change is cheap, checked and recoverable | The cost of each change, and of a bad one, stays low |
+| 3 | Things read together live together | One reading, one place to reach |
+
+- **The rules can pull apart.** A thing changed often may change together with a thing that is
+  hard to change. Then the placement has a cost either way. Record which you chose, and why.
+- **One act spread over several places can half-finish.** Where two things must live in two
+  places, the act needs a record of how far it got. That is the outbox ([What cannot be
+  restored](#what-cannot-be-restored)).
+- **One place for everything** puts every holder through one path. That is a cut, and it needs a
+  reason.
+- **A limiting case.** "Classes that change for the same reason belong together" is rule 1, with
+  the things fixed as code and the place fixed as the class.
+- **Demand relocates** (`term:conservation`). A placement moves where the check is paid. It does
+  not remove it.
+
+**Weakest point.** None of the three rules is ruled. Emil stated the first ("everything as code is
+an example of us wanting to have the things we change often to live together"); the others are
+Claude's.
+
+**Falsifier.** Two acts at one address, the same in all five members, reading the same thing kept
+in two places, whose outcomes differ past tolerance because of where it was kept, and not because
+one copy was stale. Then where a thing is kept is ground, and a place belongs in the address.
+
+## What cannot be restored
+
+`[PROPOSED]` (`DDD-dec-135`). Rests on R-2 and `DDD-address-19` (projected), which rests on
+`DDD-address-12`.
+
+Emil ruled, on 2026-11-22, that infrastructure as code and event sourcing are one principle: keep
+what cannot be restored small, and only ever add to it. "We also do it for sending messages out
+of the system. The outbox pattern is the same."
+
+| Case | What becomes replaceable or repeatable | The record that cannot be restored |
+|---|---|---|
+| Infrastructure as code | Running infrastructure | The declaration |
+| Event sourcing | Stored state | The event log |
+| Outbox | The sending of a message | The outbox record |
+
+**Why it works.** An act may replace without reading when the tolerance is stated elsewhere
+(`DDD-address-12`). The record is the "elsewhere". Keep the record small and append-only, and
+every other act on the thing can replace instead of read.
+
+**Arithmetic and modelling, apart.** That stored state is a fold over its events is true by
+construction. It is not evidence. The claim is that acts kept this way cost less and escape no
+more.
+
+**The danger relocates.** It moves to the record's shape: an event kept for ever must still be
+read years later. Two dangers stay apart: a thing everything reads (a danger of place) and a thing
+no declaration can restore (a danger of record). A SQL schema change is both.
+
+**When you describe an act** whose act's scope holds such a thing, write in A-3 whether it reads
+the thing or the record, and in A-5 which one it changes.
+
+**Weakest point.** "Cannot be restored" depends on what is kept, and "small" has no measure yet.
+"Only ever add" meets a duty to delete, such as erasing personal data on request.
+
+## Acts on outside systems
+
+`[PROPOSED]` (`DDD-dec-135`). Rests on R-3, `DDD-address-20` (projected), `DDD-ground-02`
+(pinned, projected), `DDD-address-12`, and upstream `term:closure` (settled) and
+`term:presumed-discharge` (**draft** at the pin).
+
+Emil's words, 2026-11-22: "Unknown is a value and it's an important distinction to make."
+
+When an act acts on something outside the map's scope (calls an external system, sends a
+message, deploys to a platform someone else runs):
+
+1. **Record what came back**: succeeded, failed or **unknown**. Never write unknown down as either
+   of the others. A record that cannot tell "done" from "never reached" hides the difference.
+2. **Unknown is about the record, not the world.** Something did happen out there. We cannot read
+   it yet.
+3. **Before you repeat the act, read the outside thing as it stands**, unless acting twice is
+   within tolerance. A call that is safe to repeat is one way to state that tolerance. The retry is
+   an act like any other ([What we act on](#what-we-act-on-the-acts-scope-and-the-three-in-order)).
+4. **An unknown outcome leaves the act open** until a later act reads the outside thing. Its
+   acceptance cannot be checked while the ground is not observable (`term:closure`).
+
+In the act description: B-8, the occurrences, holds what came back for each occurrence. In the
+readings check, a later act's reading of that record is "supplied" only where it is recorded.
+
+**Weakest point.** That an outcome recorded this way loses or doubles fewer effects has not been
+measured anywhere.
+
+## Worked example: realise a change, from what it acts on
+
+The acme shop is invented, as in the examples above. Its data is read and none of it is changed.
+This is exposition, written by Claude inside the framework, not evidence: `UNVERIFIED — Emil
+review`. It is the same composite act as the example above, "realise a change" (the SDLC), in the
+How owner's map. The data comes from
+[`applications/sdlc/acts/`](../applications/sdlc/acts/) and
+[`applications/pdlc/graph/`](../applications/pdlc/graph/), read by
+[`probe.py`](../meta/sessions/2026-12-10-order-things-places/probe.py).
+
+### Move 1, entered from what it acts on
+
+| Thing we act on | Its pull | The act that changes it |
+|---|---|---|
+| The plan on the issue | The framed issue's change, specified, against no plan | o1b |
+| The code and the How decisions on the session branch | The plan, specified, against the branch, actual | o5 |
+| What runs in production | Main's SHA, specified, against the deployed SHA, actual | o13 |
+| The infrastructure the code runs on | Not on the data | **None. A finding** |
+
+The last row is the entry's value. Emil ruled on 2026-11-21 that the SDLC needs infrastructure
+as code. No act in the data applies it, so starting from the acts could not find it.
+
+### Places
+
+The data's first axis, "the surface the act reads its ground from", is a list of places: option
+pool, issue thread, session branch, candidate, trunk, production, the product in use. The issue
+thread is read by seven act sites, held by three holders (the locus owner, the How owner and the
+When owner). Each changes a different thing: the framing, the plan, the allocation label, the
+dispatch, a direction, an own-ground issue, a scope cut.
+
+| The issue thread fixes | For every thing in it |
+|---|---|
+| Who can reach it | Anyone who can comment |
+| Who can read it | Anyone who can see the repository |
+| What is checked when it changes | Nothing runs when a comment lands |
+| What changes together | Each comment changes alone |
+
+Who *may* change each thing is not the place's. "Approve" (o10) is a comment on the same thread,
+but only a holder of Approve for the locus makes it count (B-1).
+
+**Finding.** The data puts a place in the address. Under this card, a place is part of the
+arrangement. Either the axis stands in for the thing, which no axis names, or it is an
+arrangement member in the address. That is for the mapping of the SDLC (#95).
+
+### Acts on outside systems
+
+Dispatch (o3) starts a session in another system and records "done". Deploy (o13) records
+"passed". The data's outcome values are passed, failed, refused and done. None is unknown. A
+dispatch whose call timed out would be recorded "done", or not at all, and the How owner could not
+tell whether to dispatch again.
+
+**Finding.** The outcome vocabulary cannot hold unknown, and it is named "verdict" for what canon
+calls an outcome. For #95.
 
 ## The canon it rests on
 
