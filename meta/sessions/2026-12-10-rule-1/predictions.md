@@ -20,10 +20,10 @@ these is replaced by `"x"`, and `what/check.py`'s validation regime runs on the 
 
 | # | Prediction | Result |
 |---|---|---|
-| P-1.1 | On every example, the set of violations and warnings (by severity, source shape and focus node) is the same before and after the scramble || |
-| P-1.2 | At least one shape reads one of the eight properties for presence only (`sh:minCount`), which R-7 allows. None reads its content: no `sh:pattern`, `sh:in`, `sh:hasValue` or SPARQL filter on its value || |
-| P-1.3 | Every `sdlc:value` in the three examples is an `xsd:integer` || |
-| P-1.4 | The graph hash changes under the scramble. This is arithmetic, not evidence for or against rule 1: the hash covers every literal by construction || |
+| P-1.1 | On every example, the set of violations and warnings (by severity, source shape and focus node) is the same before and after the scramble | Held. Same results on all three examples: five warnings on each pinned graph, none on the third (F-5) |
+| P-1.2 | At least one shape reads one of the eight properties for presence only (`sh:minCount`), which R-7 allows. None reads its content: no `sh:pattern`, `sh:in`, `sh:hasValue` or SPARQL filter on its value | Held. Eleven property shapes name a for-people property, every one with `sh:minCount` only. No SPARQL constraint names one (F-5) |
+| P-1.3 | Every `sdlc:value` in the three examples is an `xsd:integer` | **Missed.** Integers and plain strings (`"c-1"`, `"DKK"`). A value's type is its bound field's type (F-7) |
+| P-1.4 | The graph hash changes under the scramble. This is arithmetic, not evidence for or against rule 1: the hash covers every literal by construction | Not run. It is arithmetic: the hash covers every literal by construction (§2.3), so running it would test the hash law, not rule 1 |
 
 ## Operation 2 — the G1 proposals
 
@@ -33,6 +33,6 @@ rule at G1.
 
 | # | Prediction | Result |
 |---|---|---|
-| P-2.1 | `DDD-dec-126` is free on every branch of both repositories when the proposals are written: no file and no mention || |
-| P-2.2 | At least one proposal meets an existing rule already in force that says part of what a ruling says, so that the ruling applies it rather than adds it || |
-| P-2.3 | `python3 scripts/ci.py` passes after the proposals are committed || |
+| P-2.1 | `DDD-dec-126` is free on every branch of both repositories when the proposals are written: no file and no mention | **Half held.** No file holds `DDD-dec-126` on any branch or tag of either repository. Three parallel sessions of today mention it as free, in their bootstraps; none reserves it (`proposals.md`, Ids). The prediction's "no mention" limb missed |
+| P-2.2 | At least one proposal meets an existing rule already in force that says part of what a ruling says, so that the ruling applies it rather than adds it | Held, and not blind: §7.2 had been read before this was written. R-6 applies §7.2's rule for requirements added after a pinned example (F-9) |
+| P-2.3 | `python3 scripts/ci.py` passes after the proposals are committed | Held. `all gates passed`, run on the tree committed with the proposals |
