@@ -21,6 +21,6 @@ changes.
 
 | # | Prediction | Outcome |
 |---|---|---|
-| O-6 | `DDD-dec-132`, `DDD-address-14` and `DDD-address-15` are still free on every branch and tag of both repositories at filing | |
-| O-7 | All three validate first time. The claims validator's warning count rises by at most one, a rule-1 limb candidate on `DDD-address-14`, whose statement joins the intersection and the tighten-only rule | |
-| O-8 | `python3 scripts/ci.py` passes after filing, with nothing changed outside `core/` and this folder | |
+| O-6 | `DDD-dec-132`, `DDD-address-14` and `DDD-address-15` are still free on every branch and tag of both repositories at filing || Held. Free on every branch and tag of both repositories. #91's session (`claude/project-thread-1urlal`) had seen `-14` and `-15` named here and took `-16` |
+| O-7 | All three validate first time. The claims validator's warning count rises by at most one, a rule-1 limb candidate on `DDD-address-14`, whose statement joins the intersection and the tighten-only rule || Held in part. All three claims and the decision's form validated first time, and the warning count stayed at 7 (41 claims to 43). The decision failed the basis gate once: `DDD-dec-128` is on #90's branch, not this one. It was taken out of `basedOn` and named in the notes |
+| O-8 | `python3 scripts/ci.py` passes after filing, with nothing changed outside `core/` and this folder || Held. `python3 scripts/ci.py`: all gates passed |

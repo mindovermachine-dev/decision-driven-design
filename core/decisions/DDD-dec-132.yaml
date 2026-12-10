@@ -1,0 +1,92 @@
+format: 1
+id: DDD-dec-132
+kind: decision
+statement: |
+  A constraint is a decision in constraint form: an applicability predicate over act addresses says where it applies, and a dimension, a comparator and a value say what it demands, where a dimension is a declared element carrying its quantity kind, its unit, which direction is tighter and whether it is measured or inspected. A constraint is received, crossing the scope's edge and owned by the What, or elected, decided inside the scope, owned by the How and tracing to a received constraint or a recorded decision. A constraint set carries its name, source, members, owner and scope, and attaches by predicate only. Acts hold their own tolerance; sets apply over acts without editing them, and the effective tolerance is DDD-address-14's, with conflicts as DDD-address-15's pulls. A map's entries are where a reading lands on the scope's edge, and all of them must be mapped. Before a set is adopted, the gap between declared and effective tolerance is shown per act.
+principal: Emil
+made: |
+  2026-12-05 (rulings 1 to 7) and 2026-12-06 (R-2 to R-5), in the planning project's conversation, posted to issue #102 on Emil's instruction (verbatim in meta/sessions/2026-12-10-constraint-sets/prompt.md and rulings.md); and at G1 of #102 on 2026-12-10 at 18:20 UTC, in the planning project ("Accept all recommendations"), accepting every recommendation of the session's proposals.md at 574d2f8 (recorded in rulings.md); filed by the constraint sets session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-12-05 and 2026-12-06 (issue #102)
+
+  1. Two sources, not two types: received (the What's tolerance and ground) and elected (a How
+     decision in constraint form).
+  2. "Internal" is a constraint on a different map: an injected-dependency rule anchors to the act
+     of writing code, in the SDLC map.
+  3. Elected constraints trace to a received constraint or a recorded decision.
+  4. All entries to a system must be mapped; constraints from different maps land on the same
+     components.
+  5. Acts hold their own tolerance; sets are separate and applied over acts.
+  6. Performance is part of the act's tolerance.
+  7. A constraint constricts: 300 ms with a set of 100 ms gives 100 ms.
+  - R-2. A constraint is a dimension, a comparator and a value; a dimension is a declared element
+    with quantity kind, unit, tighter direction, and measured or inspected.
+  - R-3. A constraint set carries its name, its source and its members.
+  - R-4. A boolean dimension is the named weak point.
+  - R-5. "Who has seen what data, at what time" is not a constraint: acts and a log (#94).
+
+  ## Ruled at G1 of #102, 2026-12-10 (rulings.md)
+
+  - **Q-1.** A matching constraint is not part of the act, its address or its description; the
+    address carries the act's own declaration (#90's R-10, DDD-dec-128, read narrowly).
+  - **Q-2.** Where an act declares no value on a dimension, a constraint adds it.
+  - **Q-3.** RuntimeBound and ArchitecturalConstraint stay in edition 2, with a warning that a
+    demand's kind agrees with its dimension; removal is a later supersession of what.md §3.6.
+  - **Q-4.** The two proving dimensions (response time, data-store jurisdiction) are framework
+    vocabulary in edition 2; adopter registration of dimensions stays open beside the AIO question.
+  - **Q-5.** Quantity kind and unit are QUDT IRIs; a set-valued dimension has neither.
+  - **P1, P2, P6** as in the statement. Owner of a set: the source's principal. Scope: the map's
+    declared scope (DDD-address-06).
+  - **P3, P4.** Filed as DDD-address-14. **P5.** Filed as DDD-address-15.
+  - **P7.** The readout per act and dimension (declared, effective; added, tightened or
+    conflict; and where a tolerance tightens, the choices that become decisions) goes into
+    method/make-an-act-map.md beside the durations readout, with the step card of proposals.md,
+    at G2.
+
+  ## What is filed
+
+  - This decision, DDD-address-14 and DDD-address-15.
+  - Nothing in the What's vocabulary: the dimension, constraint and constraint set of
+    proposals.md are written by #104's edition 2 change (its P2 row 1).
+  - Nothing in method/ yet: P7's text is G2's.
+
+  ## Relation to earlier decisions
+
+  - **Applies DDD-dec-131** (rule 1; R-10's one dimension kind and three meanings of tighter).
+  - **Reads DDD-dec-128** (#90's R-10, tolerance among the address's five questions) narrowly, by
+    Q-1; it changes nothing there.
+  - **Applies DDD-dec-113** (E-2) through Q-3: edition 2's additions enter as warnings.
+  - **Supersedes** nothing.
+basedOn:
+  - DDD-dec-131
+  - DDD-dec-113
+  - DDD-dec-52
+  - DDD-dec-122
+notes: |
+  Id. DDD-dec-132 was reserved for this issue by the planning project's coordinator on
+  2026-12-10 (126 to 131 taken; 133 and 134 to #91 and #92) and accepted by Emil at G1. Checked at
+  filing on every branch and tag of both repositories: no file holds it but this session's.
+  DDD-address-14 and -15 checked the same way: named only by this session, and by #91's session
+  (claude/project-thread-1urlal), which saw them here and moved to -16.
+
+  Findings at G1 (meta/sessions/2026-12-10-constraint-sets/findings.md): no product-in-use act map
+  or data axis exists, so acme-shop-5.ttl's residency constraint has no predicate yet (F-1); o4,
+  o5 and o7 of the SDLC map coincide, so ruling 2's elected constraint matches all three (F-2,
+  the same gap as #90's two senses of "change locus"); no act or element declares a response
+  time (F-3).
+
+  DDD-dec-128 (#90) is read by Q-1 but is not in basedOn: it is filed on PR #112 and is not on
+  this branch, so the basis gate cannot resolve it. It joins basedOn when both have landed.
+
+  For #104's edition 2: its edition 2 already names sdlc:dimension, with range
+  sdlc:ContextDimension, on a context of use. The constraint's link to its dimension needs either
+  another property name or R-10's later supersession of context of use first. Not ruled here.
+
+  Review triggers (the issue's falsifiers, carried):
+  - An elected constraint that traces to neither a received constraint nor a recorded decision,
+    and is still defensible (ruling 3).
+  - A constraint that cannot be written as a predicate over declared ground axes without adding
+    to an act's description (ruling 5, or a missing axis; F-1 is the missing-axis case).
+  - A set that can only be met by loosening another dimension of the same act (ruling 7).
+  - A component carrying a constraint that no mapped entry and no recorded decision accounts for.
+  - R-4's: a received constraint that only fits as a boolean dimension.

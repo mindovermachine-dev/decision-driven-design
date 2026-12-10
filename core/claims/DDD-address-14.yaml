@@ -1,0 +1,46 @@
+format: 1
+id: DDD-address-14
+kind: conceptual
+statement: |
+  The effective tolerance at an act-site is the intersection, per dimension, of the act's own declared tolerance and every constraint whose applicability predicate matches the act's address, where a constraint can only tighten a declared value or add a dimension the act did not declare, and the effective tolerance is computed at the act-site, never stored on the act.
+status: projected
+region: |
+  Wherever a constraint set is applied over an act map (DDD-dec-132). A constraint is a dimension,
+  a comparator and a value, anchored by an applicability predicate (DDD-ground-01). Intersection
+  is one rule per kind of dimension, by DDD-dec-131's three meanings of tighter: for a numeric
+  dimension the tighter bound (lower, or higher); for a set of allowed values the intersection of
+  the sets; for a set of required values their union. Where the act declares no value on a
+  dimension, the constraint's value is the effective one (added, not tightened).
+
+  The act's address and description carry its own declaration, never the effective value (G1,
+  Q-1), so applying or removing a set moves no act and changes no coincidence (DDD-address-04).
+  Loosening an act's tolerance is a supersession of the act's declaration by the act's
+  principal, never the effect of a set. An empty intersection is DDD-address-15's case.
+
+  Like a verdict (DDD-dec-52), the effective value is computed and not stored: the record keeps
+  the declaration and the sets it was computed over, so a dependency on it does not disappear.
+evidence: []
+falsifier: |
+  A constraint that a set's owner and the act's principal both hold to be correctly applied, and whose correct application loosens a declared value on some dimension of the act; or an act whose effective tolerance cannot be read correctly without a set's value being written on the act or into its address.
+test: |
+  Apply a set over an act map whose acts declare values on the set's dimensions, and compute the readout of P7 (meta/sessions/2026-12-10-constraint-sets/proposals.md) twice: once with the sets applied in one order, once in the reverse. The readouts agree, and no act's description or address differs before and after. The first case needs a product-in-use map with declared tolerances; none exists at filing (F-1, F-3).
+breaks: |
+  Ruling 5 of #102 (sets apply over acts without editing them) and ruling 7 (a constraint constricts); P7's readout of declared against effective tolerance; the dimension vocabulary handed to #104's edition 2.
+owner: none
+changed: 2026-12-10, constraint sets session (G1; DDD-dec-132)
+notes: |
+  New on 2026-12-10. Ruled by Emil at G1 of #102 ("Accept all recommendations", 18:20 UTC):
+  P3 and P4, with Q-1 and Q-2 (meta/sessions/2026-12-10-constraint-sets/rulings.md). Rests on
+  #102's rulings 5, 6 and 7 and R-2, and on DDD-dec-131's R-10.
+
+  Canon support, Claude's reading confirmed at G1: DDD-address-11 reads the expected state as
+  "the tolerance held by each holder who bears the outcome". A received constraint is the
+  tolerance of a holder beyond the scope's edge, and the intersection is acting within every
+  holder's tolerance at once (F-5). Upstream term:tolerance (settled) indexes the decision set,
+  so tightening can turn free choices into decisions (F-6); P7's readout shows them.
+
+  Weakest point: the "tighten" limb is unexercised. At filing no act or element in the
+  repository declares a response time, so every set applied today would only add dimensions
+  (F-3). The 300 ms against 100 ms case of ruling 7 is illustrative.
+
+  Projected, not reported: derived and unexercised.
