@@ -118,7 +118,22 @@ def plant_enum_class(g):        # Q-2: an enumerated value with a property beyon
 def plant_key_extra(g):         # Q-3: a scope rule's key carries a fourth property
     k = sorted(g.objects(None, S.key), key=str)[0]; g.add((k, S.value, Literal("x")))
 
-PLANTS = [(plant_undeclared, "Rule 1 (§7.3): a Entity carries only"),
+QD = URIRef(W + "01M610JNAMGQQ2DJENWGA6MWCK")
+def plant_demand_untyped(g):    # P2 row 1: a quality demand with no dimension
+    g.remove((QD, S.onDimension, None))
+def plant_comparator(g):        # P2 row 1: a comparator against the dimension's direction
+    g.remove((QD, S.comparator, None)); g.add((QD, S.comparator, S.comparatorAtMost))
+def plant_kind(g):              # #102 Q-3: a runtime bound on an inspected dimension
+    g.remove((QD, RDF.type, S.ArchitecturalConstraint)); g.add((QD, RDF.type, S.RuntimeBound))
+    g.add((QD, S.bound, Literal("x"))); g.add((QD, S.measuredBy, Literal("x")))
+def plant_jurisdiction(g):      # P2 row 1: a jurisdiction value that is not a code
+    g.remove((QD, S.demandValue, None)); g.add((QD, S.demandValue, Literal("Europe")))
+
+PLANTS = [(plant_demand_untyped, "Rule 1 (§7.3), P2 row 1: a quality demand names one dimension"),
+          (plant_comparator, "Rule 1 (§7.3), P2 row 1: the comparator agrees"),
+          (plant_kind, "Rule 1 (§7.3), #102 Q-3: a demand's kind agrees"),
+          (plant_jurisdiction, "Rule 1 (§7.3), P2 row 1: a data-store jurisdiction value"),
+(plant_undeclared, "Rule 1 (§7.3): a Entity carries only"),
           (plant_binding_extra, "Rule 1 (§7.3), Q-3: a scenario's when is a closed node"),
           (plant_value_type, "Rule 1 (§7.3), Q-4: a bound value's datatype"),
           (plant_enum_string, "Rule 1 (§7.3), P2: a system kind is a declared value"),

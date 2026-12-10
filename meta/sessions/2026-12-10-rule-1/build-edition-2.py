@@ -101,8 +101,10 @@ for c in enums:
     w(f"sdlc:Rule1Closed{n}Shape a sh:NodeShape ;")
     w(f"  sh:targetClass {q(c)} ; sh:severity sh:Warning ;")
     w(f"  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;")
+    extra = sorted({p for p, d in onto.subject_objects(RDFS.domain) if d == c}, key=q)
     w(f"  sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;")
-    w(f"  sh:message \"Rule 1 (§7.3): an enumerated value carries only a label and a comment.\" .\n")
+    for p in extra: w(f"  sh:property [ sh:path {q(p)} ] ;")
+    w(f"  sh:message \"Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares.\" .\n")
 base = open(os.path.join(WHAT, "shapes.ttl"), encoding="utf-8").read()
 def edit(old, new):
     global base
@@ -134,7 +136,7 @@ for c in elements:
         if f: flags.append((q(c), q(p)))
         cells.append(f"{f}`{q(p)}` ({', '.join(sorted(src))})")
     t.append(f"| `{q(c)}` | {'; '.join(cells)} |")
-t += ["", "Enumeration classes (Q-2), closed over `rdfs:label` and `rdfs:comment`: " + ", ".join(f"`{q(c)}`" for c in enums) + ".", ""]
+t += ["", "Enumeration classes (Q-2), closed over `rdfs:label`, `rdfs:comment` and any property whose domain is the class (only `sdlc:Dimension` has one): " + ", ".join(f"`{q(c)}`" for c in enums) + ".", ""]
 t += ["## Admitted from the examples alone", ""] + ([f"- {c}: {p}" for c, p in flags] or ["None."])
 open(os.path.join(os.path.dirname(__file__), "admitted.md"), "w").write("\n".join(t) + "\n")
 print(f"{len(elements)} element kinds, {len(enums)} enumeration classes, {len(flags)} admitted from examples alone")
