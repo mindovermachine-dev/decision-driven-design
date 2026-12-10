@@ -1,0 +1,90 @@
+format: 1
+id: DDD-dec-136
+kind: decision
+statement: |
+  An organisation is fitted to its processes when every cut its scopes make through a process's tree is one the tree needs. This is filed as DDD-org-05, projected and empirical, the fifth claim of applications/organizations/: the definition of "fitted" kept apart from three predictions about flow time and escapes, which alone carry the falsifier. The reasons a cut has to be there are a starting list of five (someone else's expectation; a choice between trees; independence from every holder of the tree's decisions; a thing several trees pull; permission over ground another unit owns), with four candidates untested. A design procedure for using the claim goes in the directory's README as [PROPOSED], not as a claim.
+principal: Emil
+made: |
+  2026-11-21, in the planning project, rulings R-1 to R-3 of the trial (as issue #96 states them, verbatim in meta/sessions/2026-12-10-organisation-shape/prompt.md and rulings.md); and G1 of issue #96 on 2026-12-10 at 17:05 UTC, "Accept all recommendations", chosen on a decision card (verbatim in the same rulings.md); filed by the organisation shape session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-21 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** To start with: an organisation is optimised for its processes when every cut a scope
+    makes through a tree is one that has to be there.
+  - **R-2.** The reasons a cut has to be there are a starting list, not a closed one.
+  - **R-3.** This is filed in applications/organizations/.
+
+  ## Ruled at G1 of #96, 2026-12-10: every recommendation accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-3 stands as the record.
+  - **Q-2.** A cut is a reading inside one tree whose reading act site and source act site sit in
+    different scopes, read over act sites. A handoff out and back is two cuts.
+  - **Q-3.** R-1 is both a definition and a prediction, kept apart. "Fitted" is the definition
+    and is arithmetic. The predictions about what removing a cut does carry the falsifier.
+    kind: empirical.
+  - **Q-4.** Independence justifies a cut only where assurance demands independence from everyone
+    who holds the tree's decisions. Independence from the occupant is met inside the scope
+    (applications/sdlc/sdlc.md §5) and justifies no cut. The issue's row for the third reason is
+    narrowed accordingly (K-2).
+  - **Q-5.** A cut between two scopes one person holds is a cut, and changes no hands. The
+    predictions are about cuts between different holders. This does not rule #92's S-7.
+  - **Q-6.** A role resolved per case, such as the acme locus owner, is not a scope. Cuts are read
+    per case (per locus in the acme lifecycle).
+  - **P-a.** DDD-org-05, as proposed, with its falsifier word for word.
+  - **P-b.** The starting reasons in DDD-org-05's region: A to D with C narrowed (Q-4), and E,
+    permission over ground another unit owns (DDD-dec-116), added. Regulation, confidentiality,
+    scarce expertise and load stay candidates.
+  - **P-c.** The design procedure is a use of the claim, not a claim: five steps in the directory's
+    README, [PROPOSED], each with the value it makes visible.
+  - **P-d.** The limiting cases (Conway's law with the scopes fixed; the value stream with the
+    trees fixed and no cut justified; Lean with the map's scope fixed) in DDD-org-05's credits and
+    one README paragraph, [PROPOSED].
+  - **P-e.** This decision, the claim, and the README.
+
+  ## What is filed
+
+  - core/claims/DDD-org-05.yaml, projected.
+  - applications/organizations/README.md: a fifth section in the form of the other four (the
+    statement and falsifier word for word), "Using it" with the procedure and the limiting cases
+    as [PROPOSED], the title and opening moved from four claims to five, the front matter's basis
+    and supersedes, and rows in "Where this comes from".
+  - This session's row in meta/sessions/README.md.
+
+  ## What is not changed
+
+  - DDD-org-01 to -04, and every other claim. The method card. No act or lifecycle data under
+    applications/.
+  - Canon in the principle repository, and the pin.
+
+  ## Relation to earlier decisions
+
+  - **Builds on DDD-dec-134** and DDD-address-16 (trees, cuts as handoffs), on a branch not landed
+    at filing. If either changes before it lands, this decision is checked again.
+  - **Builds on DDD-dec-114:** the three owners as scopes, and one person holding two.
+  - **Builds on DDD-dec-116:** the data owner's permission, now reason E.
+  - **Adds to DDD-dec-05 and DDD-dec-40:** a fifth claim in the directory, in the form DDD-dec-40
+    gave the other four. Organisation design stays a directory.
+  - **Supersedes** no decision.
+basedOn:
+  - DDD-dec-05
+  - DDD-dec-40
+  - DDD-dec-114
+  - DDD-dec-116
+  - DDD-dec-134
+  - DDD-address-03
+  - DDD-address-12
+  - DDD-address-16
+notes: |
+  Id. Allocated by the project's coordinator (ids up to DDD-dec-135 taken by other threads), and
+  checked by file and by mention on every branch of both repositories before filing on
+  2026-12-10. #93's session (branch claude/project-thread-1urlal) mentions it only as named on
+  this branch. DDD-org-05 is named on no other branch.
+
+  Register. DDD-org-05 is projected: a prediction, not a finding. The procedure and the limiting
+  cases are [PROPOSED]. The trial behind the reasons used the framework's own data.
+
+  Emil's statement in the issue ("It now also allows us an answer to what an organisation should
+  look like to be optimised for the processes they have") stays stated, not ruled.
+
+  Open, UNVERIFIED — Emil review: the reasons given to each acme cut in proposals.md P-b, which
+  are Claude's judgement; whether reason E is D with ground in place of a component.

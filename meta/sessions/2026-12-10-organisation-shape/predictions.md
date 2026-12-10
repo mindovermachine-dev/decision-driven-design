@@ -31,7 +31,7 @@ Written after the G1 ruling, before any file outside this session directory chan
 
 | # | Prediction | Result |
 |---|---|---|
-| P-3.1 | `DDD-org-05` and `DDD-dec-136` are still free on every branch of both repositories except this one at filing. `DDD-dec-136` is named on #93's branch only as "named on another thread's branch" | |
-| P-3.2 | `validate-claims.py` accepts `DDD-org-05` and `DDD-dec-136` with no new warning: the claim carries a falsifier and no `test` | |
-| P-3.3 | `ci.py` passes with the README changed, since no gate reads `applications/organizations/README.md`'s front matter beyond the doc format | |
-| P-3.4 | The README change is additive except its title, opening sentence, front-matter `basis` and `supersedes`, and "How settled this is" | |
+| P-3.1 | `DDD-org-05` and `DDD-dec-136` are still free on every branch of both repositories except this one at filing. `DDD-dec-136` is named on #93's branch only as "named on another thread's branch" | Held. Re-checked over every branch of both repositories at filing |
+| P-3.2 | `validate-claims.py` accepts `DDD-org-05` and `DDD-dec-136` with no new warning: the claim carries a falsifier and no `test` | Held. 45 claims, 7 warnings, as before the filing (44 claims, 7 warnings); none for `DDD-org-05` |
+| P-3.3 | `ci.py` passes with the README changed, since no gate reads `applications/organizations/README.md`'s front matter beyond the doc format | Held. All gates passed |
+| P-3.4 | The README change is additive except its title, opening sentence, front-matter `basis` and `supersedes`, and "How settled this is" | Held, with one more: the paragraph after the fifth section, saying which part is arithmetic (`meta/way-of-working.md` §6), which is new prose beyond "no new prose" in the README's own preamble. It is the claim region's line, shortened |
