@@ -53,6 +53,23 @@ The issue does not say which of R-1 to R-10 corrected a reading of Claude's duri
 | F-3 | Upstream has no "acceptance relation" term. It has `term:acceptance-predicate` (settled): "the criterion that settles whether an outcome is acceptable at the declared tolerance". `DDD-frame-01` uses "acceptance relation" in its tuple | `v5.15.2` |
 | F-4 | `DDD-dec-121` Round 34 (2026-11-24) already lets the plugin read a not-live card's superseding section. So C-2 no longer blocks the plugin from finding where 1b went. It still blocks a human who reads the live card alone | `core/decisions/DDD-dec-121.yaml` at `bf563f6` |
 
-## G1
+## G1, received 2026-12-10 at 15:35 UTC
 
-Not yet given.
+Emil's message in the project chat, verbatim, relayed to this thread by the project's coordinator with the note "Emil's G1 ruling is attached: he accepts all your recommendations. Proceed using DDD-dec-128":
+
+> Accept all recommendations and yes file rhe issues
+
+Read as follows. Each reading is Claude's, `UNVERIFIED — Emil review`.
+
+| Item | Read as |
+|---|---|
+| Q-1 to Q-5 | The recommended answer of each, as `proposals.md` gives it |
+| P-a to P-e, P-h | Accepted as proposed |
+| P-f | The recommended option: the pull statement's form is carried on the live card |
+| P-g | The recommended option: the live card names steps 1 and 1b |
+| P-d's open point | Not a recommendation, so not ruled: whether `lc:authorityRead` answers a question of the six. Carried as a successor item |
+| "yes file the issues" | Read as the triage's request to work the issues in the repository, which this thread is doing. Not read as overturning Q-5: no upstream issue is opened for `term:task` |
+
+## Ids, as allocated
+
+The project's coordinator allocated decision ids across the parallel threads at 15:35 UTC: `DDD-dec-126` to #60, `DDD-dec-127` to #98, `DDD-dec-128` to #90. A peer's allocation, not a ruling.
