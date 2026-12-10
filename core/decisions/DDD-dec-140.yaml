@@ -1,0 +1,53 @@
+format: 1
+id: DDD-dec-140
+kind: decision
+statement: |
+  Ten rulings on product-cli's verbs, from modelling them as acts (#77). (1) Each product's draft log is founded by product product new, which mints its system identifier, assigns P and founds the author's genesis naming P; product init scaffolds .product/ only. This replaces DDD-dec-125's clauses that init founds the genesis and mints system, and nothing else in DDD-dec-125. (2) A verb that names something that does not exist, or would create something that exists, is refused: nothing is written to the What, the diagnostic names the operand, and a command with several operands is refused whole; answering an answered question needs --revise, and deriving a Decider or Projector with nothing to derive from is refused. (3) W1 wins over domain rm: a removal that leaves a violation is refused; rm takes several elements; there is no cascade. (4) Every write takes a reason as --why, asked at a terminal and otherwise refused when missing; only adoption has a default, the ref to the proposal; no reason is generated. (5) An export writes a What-version record in the draft log, with a reason, once per content: a later export with the same graph hash and the same decisions in force re-emits the latest record unchanged; --canonical is removed, and listing formats is product format list. (6) --product may be omitted when a repository holds one product; there is no current-product file; init and format list take no product. (7) domain new takes a label, not an id; an element reference is an IRI, a ULID or a label naming one element; a kind's flags are its class's properties in the edition's shapes; per-verb operand grammar is a reference page in product-cli. (8) Import is product product new --from an export, through W1; undo is a write that withdraws a decision with a reason and never rewinds the log; the author advances a session's phase, never the agent, refused while a blocking question is open. (9) Exit codes are 0 clean, 1 a negative verdict, 2 usage, 3 refused; validate with findings at the asked severity exits 1. (10) Every write verb is one of two acts chosen by who writes, never by a flag: the author's decision at the head, or the agent's proposal beside it.
+principal: Emil
+made: |
+  2026-12-10, 18:39 UTC, in the claude.ai project "Decision Driven Design", by choosing "Accept all recommendations" on the decision card for PR #133; the proposals are meta/sessions/2026-12-10-product-cli-verbs-as-acts/proposals.md at 96f76da, recorded as R-1 to R-10 in rulings.md; Emil's landing of the branch is the ratification act
+resolution: |
+  ## The ruling
+
+  > Accept all recommendations
+
+  R-1 to R-10 are P-1 to P-10 of proposals.md at 96f76da, in order. Each is applied to
+  applications/sdlc/product-cli/product-definition.md as Draft 6.
+
+  ## What it replaces
+
+  Two clauses of DDD-dec-125: R-1's "product init founds the genesis grant for the author", and
+  R-4's "the draft log's system is minted once at init". Both move to product product new.
+  Nothing else in DDD-dec-125 changes, so this decision does not carry supersedes:.
+basedOn:
+  - DDD-dec-125
+  - DDD-dec-117
+  - DDD-dec-63
+  - DDD-dec-113
+notes: |
+  What each basis carries. DDD-dec-125: the first stage of authority, the draft log's system, and
+  the kinds, two clauses of which R-1 replaces. DDD-dec-117: the grants and acceptance that make
+  every direct write and undo a signed act (R-4, R-8). DDD-dec-63: the identity form, minted IRIs
+  and the What-version record (R-5, R-7, R-8). DDD-dec-113: edition 1, whose shapes give each
+  kind's properties and the severities validate reports (R-7, R-9).
+
+  Accepted as recommendations, with the reasoning still UNVERIFIED — Emil review:
+  - R-2: deriving with nothing to derive is refused, rather than deriving an empty signature for
+    W3 and W4 to report.
+  - R-5: that W7's byte-identity covers the What-version record; and whether writing that record
+    is a new position of the draft log or a record beside the position it versions, which is left
+    to the implementation.
+  - R-8: an imported product keeps the export's P in a new draft log, which is a second founding
+    of one P (Draft 5's open point "One product, two foundings"); whether advancing a phase should
+    be a dpp/1 record of its own.
+  - R-9: the code numbers are Claude's choice.
+
+  Not decided here: whether a refused write is one of the authority profile's refused attempts,
+  recorded in a header (Draft 5's "Not settled yet"). R-2 says only that the What is unchanged.
+
+  #81 may change a session's phase order (W9). R-8's rule on who advances does not depend on the
+  order.
+
+  Review trigger. Dogfooding at the order of work's step 5 shows placeholder reasons on direct
+  writes (R-4), or authors losing work to whole refusal (R-2); or a batch agent session with no
+  author present needs to advance a phase (R-8).
