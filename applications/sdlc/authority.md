@@ -514,6 +514,10 @@ its own log, in a first stage:
 - an adoption, and an author's direct write, carries an acceptance under that genesis (§4.1);
 - an agent's proposal carries `attributedTo` and is never an act of authority (§5.1).
 
+*Amended 2026-12-10* (`DDD-dec-140` R-1). The first point is superseded: a repository holds a
+draft log per product, and each product's genesis is founded by `product product new`, not by
+`product init`, held by the author and naming that product's P (§2.2). The other two points stand.
+
 Roles, scopes over decision kinds and grants to others come with the rework named in "Not settled
 yet". Force there is local to the draft log, as it is in any log (§4.7, A13): nothing accepted in
 a draft log is in force in Writ's log of the same product, or the reverse. Whether two logs may

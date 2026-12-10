@@ -31,6 +31,10 @@ In scope: #77's questions; `applications/sdlc/product-cli/product-definition.md`
 the sentences of chapters 4, 5 and "Not settled yet" the answers change; `DDD-dec-140`; this
 session record, and its row in `meta/sessions/README.md`.
 
+*Added at G2.* `applications/sdlc/authority.md` §6.3's amendment of 2026-12-08 names `product
+init` as founding the genesis. R-1 moves that, so §6.3 gains an amendment note that supersedes
+that one point. Nothing else in `authority.md` changes.
+
 Out of scope:
 - #81, scope, demand and acts in the What. It may change the phase order (W9), which P-7 touches;
   the overlap is recorded, not resolved.
