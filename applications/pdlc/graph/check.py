@@ -16,7 +16,7 @@ What it checks:
   3. example   the illustrative pool and delivery (example-pool.ttl) conform;
   4. plants    each planted defect is caught by the shape that names its rule, and the unplanted
                data has no such result;
-  6. flow      [PROPOSED] the flow of demand (demand-flow.ttl, method step 1b, DDD-dec-118): the
+  6. flow      [PROPOSED] the flow of demand (demand-flow.ttl, moves 3 and 4 of the method, DDD-dec-118): the
                PDLC's declared kinds, its sources of pull and three traced items conform with the
                map; plants for a mixed queue, a pool breach and a trace off the map are caught;
                each orderer's queue, and each item sighted outside its entry act's owner with the
@@ -119,7 +119,7 @@ PLANTS = [
     ("a cycle within one issue", "map",
      "m:o1 lc:dependency [ a lc:Dependency ; lc:on m:o13 ; lc:because \"x\" ] .",
      "does not depend on itself"),
-    # The flow of demand, method step 1b [PROPOSED] (DDD-dec-118).
+    # The flow of demand, moves 3 and 4 of the method [PROPOSED] (DDD-dec-118, DDD-dec-124).
     ("a bug ordered by the When owner", "flow",
      "f:bug-on-market a lc:SourceOfPull ; lc:label \"x\" ; lc:demandKind lc:OwedDemand ; lc:sightedOn lc:HowOwner ; "
      "lc:entersAt m:oC ; lc:orderedBy lc:WhenOwner ; lc:throughPool false .",
@@ -254,7 +254,7 @@ def check_forecast():
 
 
 def flow_readings(g):
-    """What the flow map makes visible (method step 1b): who may order what, and which items are
+    """What the flow map makes visible (moves 3 and 4 of the method): who may order what, and which items are
     sighted in one owner's ground and enter at another's act, with the seam they cross. Printed,
     never a failure. An item sighted outside its entry act's owner that crosses no declared seam is
     refused by lc:SourceOfPullShape (DDD-flow-03, Round 26 of the demand-flow rulings.md)."""

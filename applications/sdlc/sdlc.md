@@ -4,7 +4,7 @@
 reader: the How owner of a product, and whoever sets up its repository's workflows, dispatcher and gates
 act: run a product's changes from a released issue to production, dark, with every act recorded, and know which act each check, approval and cost belongs to
 pin: v5.15.2
-basis: [DDD-dec-115, DDD-dec-114, DDD-dec-113, DDD-dec-108, DDD-dec-109, DDD-dec-110, DDD-dec-20, DDD-dec-52, DDD-dec-70, DDD-frame-01, DDD-frame-02, DDD-ground-06, DDD-address-01@projected, DDD-address-03@projected, DDD-address-05@projected]
+basis: [DDD-dec-115, DDD-dec-114, DDD-dec-124, DDD-dec-113, DDD-dec-108, DDD-dec-109, DDD-dec-110, DDD-dec-20, DDD-dec-52, DDD-dec-70, DDD-frame-01, DDD-frame-02, DDD-ground-06, DDD-address-01@projected, DDD-address-03@projected, DDD-address-05@projected]
 status: current
 supersedes: 84aa466:applications/sdlc/sdlc.md
 -->
@@ -85,7 +85,8 @@ it returns a cadence and its DORA keys.
 ## 2. The axes
 
 The axes are accepted for now. They are used in this specification and revisited after the first
-recorded issues (§19, O-3). They are declared before any position is read on them (method step 1):
+recorded issues (§19, O-3). They are declared before any position is read on them (the method's
+first move, scope the act map, declares them):
 
 | Axis | Values | Why it is an axis |
 |---|---|---|
@@ -808,7 +809,7 @@ and the decision governs it.
 | Opening: scope | This repository's own trunk: `DDD-dec-108` to `-110` |
 | Upstream basis | `DDD-frame-01`, `DDD-frame-02`, `DDD-ground-06` (pinned at `v5.15.2`) |
 | §1 Its place | Round 9, reading approved by Round 14 (composite act in the PDLC); Round 5: "the owner of the how also owns the process of getting changes to production"; Round 19 (product assurance the What owner's); Round 16 (telemetry added by the How owner) |
-| §2 The axes | Round 2: "Accept for now"; Rounds 3 and 4 (the declared locus); `DDD-dec-114` P-8 (the locus); `DDD-ground-06` (the occupant outside the address) |
+| §2 The axes | Round 2: "Accept for now"; Rounds 3 and 4 (the declared locus); `DDD-dec-114` P-8 (the locus); `DDD-ground-06` (the occupant outside the address); `DDD-dec-124` (move 1 declares the axes; method step 1 until then) |
 | §3 The act map | `DDD-dec-113` E-1 (the SHACL regime); Round 2 (o8 and o14 retired); Round 28 R12 (the three causal-index readings); `DDD-address-01` (time index), `DDD-address-05` (comparable at full address), `DDD-address-03` (escape at pulling occurrences) |
 | §4 Step cards | Round 28 (the cards' readings); `DDD-dec-52` (o4: ground recoverable); Round 2 (o9 runs once; o10 carries production acceptance: "o10 carries production acceptance") |
 | §5 The seam | Round 3, reading approved by Round 14; Round 13, reading approved by Round 14 (o10 and the occupant's grants); Round 19 ("the Assurance that the how must own"; the independence levels moved from the What owner to the How); Round 28 R3 (self and independent); Round 20 (tune down until the outcomes move: "And if they don't thats fine - then it was properly not giving any value"); `DDD-address-05`; `DDD-dec-109` (this repository's trunk rule); Varve ADR 0088 |

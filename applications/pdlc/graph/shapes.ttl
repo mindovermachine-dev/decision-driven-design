@@ -248,7 +248,7 @@ lc:ForecastShape a sh:NodeShape ;
 
 
 #########################  THE FLOW OF DEMAND  [PROPOSED]  #########################
-#  Method step 1b (DDD-dec-118). Not ruled: the step card is [PROPOSED]. The shapes check the
+#  The flow of demand (DDD-dec-118, read under DDD-dec-124: moves 3 and 4). Not ruled: the method is [PROPOSED]. The shapes check the
 #  PDLC's worked example in demand-flow.ttl against the act map.
 
 lc:DemandKindDeclarationShape a sh:NodeShape ;
@@ -335,7 +335,7 @@ lc:TraceShape a sh:NodeShape ;
   sh:property [ sh:path lc:step ; sh:minCount 2 ; sh:class lc:TraceStep ;
                 sh:message "A trace has at least two steps." ] ;
   sh:sparql [
-    sh:message "A trace passes one of its kind's entry acts and its discharge act (method step 1b, part 5)." ;
+    sh:message "A trace passes one of its kind's entry acts and its discharge act (moves 3 and 4 of the method)." ;
     sh:prefixes lc:shapesPrefixes ;
     sh:select """
       SELECT $this WHERE {
