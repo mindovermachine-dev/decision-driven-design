@@ -8,10 +8,10 @@ Written from the issue body, the live card at `1c0d31a`, and canon at `v5.15.2`.
 
 | # | Prediction | Result |
 |---|---|---|
-| P-1.1 | As in #90, the issue holds Emil's rulings as Claude's drafting, not his verbatim words, except where it quotes him. The record carries them as the issue states them, and asks Emil to confirm the wording at G1 | |
-| P-1.2 | Ruling 3 uses "expected" in a sense that differs from `DDD-address-11`'s. There, expected is the tolerance held by each holder who bears the outcome. Ruling 3 reads it as what a check before production shows, on input we chose. The two must be reconciled before anything is filed, or the four states gain a fifth, which is `DDD-address-11`'s own falsifier | |
-| P-1.3 | Ruling 3 ("we can only ever observe the system in production") meets the first reading of `DDD-address-12` and the live card (#90): at "write code" (o5), the code as it stands is read before production. Ruling 3 holds of the running system, not of an artifact. The record must say which thing each state is about | |
-| P-1.4 | The SDLC data already holds the environments of ruling 2 as positions on a declared axis: surface read (issue thread, session branch, candidate, trunk, production; `applications/sdlc/sdlc.md` §2) | |
+| P-1.1 | As in #90, the issue holds Emil's rulings as Claude's drafting, not his verbatim words, except where it quotes him. The record carries them as the issue states them, and asks Emil to confirm the wording at G1 | Held. Put to Emil as Q-1 |
+| P-1.2 | Ruling 3 uses "expected" in a sense that differs from `DDD-address-11`'s. There, expected is the tolerance held by each holder who bears the outcome. Ruling 3 reads it as what a check before production shows, on input we chose. The two must be reconciled before anything is filed, or the four states gain a fifth, which is `DDD-address-11`'s own falsifier | Held (F-1). Put as Q-2. Not foreseen: Emil's unruled statement "dev and test environments are where we can observe and see expected" reads against R-3 on its face |
+| P-1.3 | Ruling 3 ("we can only ever observe the system in production") meets the first reading of `DDD-address-12` and the live card (#90): at "write code" (o5), the code as it stands is read before production. Ruling 3 holds of the running system, not of an artifact. The record must say which thing each state is about | Held (F-2). Put as Q-3 |
+| P-1.4 | The SDLC data already holds the environments of ruling 2 as positions on a declared axis: surface read (issue thread, session branch, candidate, trunk, production; `applications/sdlc/sdlc.md` §2) | Held (F-3). Not foreseen: the landing already enforces "accept the very thing that will land" (F-4), and the pull statement's Observed field already carries R-2's "to whom" (F-5) |
 
 ## Operation 2 — the proposals (deliverable 2)
 
