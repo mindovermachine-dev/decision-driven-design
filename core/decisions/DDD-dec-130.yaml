@@ -1,0 +1,83 @@
+format: 1
+id: DDD-dec-130
+kind: decision
+statement: |
+  T2b's pre-registration, when written, carries the four moves. T-1 and T-3 to T-6 stand as registered on 2026-11-18, each read under DDD-dec-124. T-2 is superseded by the trace. T-7 and T-8 are written out. T-9 to T-11 are registered as an evaluation pass, so that every prediction of the fixed pre-registration of 2026-09-27 can be evaluated on the map. T2b's case stays the first independent application case DDD-dec-38 names. The pre-registration is sealed after #90 to #93 land, at the live card's commit then, and the field report records P-10's six points per move. The pre-registration of 2026-09-27 is not edited.
+principal: Emil
+made: |
+  2026-12-10 at 15:35 UTC, G1 of issue #99, in one message ("Accept all recommendations and yes file rhe issues"), accepting the recommendations of meta/sessions/2026-12-10-t2b-four-moves/proposals.md (verbatim in that session's rulings.md); filed by the same session; Emil's landing of the branch is the ratification act
+resolution: |
+  ## The finding the ruling answers
+
+  On a map made by the four moves as method/make-an-act-map.md stands, one of the seven
+  predictions the fixed pre-registration makes for T2b's case can be evaluated on group A alone,
+  and only at site grain, where it cannot fail. With group B filled, four can be evaluated and a
+  fifth depends on the scope. The two layer predictions need composite acts, which no move
+  places. This is the failure #88's P-7 named as likeliest (proposals.md, Parts B and C).
+
+  ## Ruled, by accepting the recommendations
+
+  - **Q-1.** T2b's case is the first independent application case DDD-dec-38 names.
+  - **Q-2.** T-9 and T-10 are registered now as evaluation items. Whether the card takes them in
+    is #92's to decide.
+  - **Q-3 and P-15 (option A).** The pre-registration is sealed after #90 to #93 are ruled and
+    landed, naming the card's commit then. If they change what a prediction needs from the map,
+    the evaluability table is redone before sealing.
+  - **P-11.** T-1 and T-3 to T-6 stand as text, each read under DDD-dec-124.
+  - **P-12.** T-2 is superseded by the trace and kept on record. T-7's record is committed when
+    the trace closes, before any group B field is filled for evaluation. T-8 records the number
+    of pulls the edge pass finds that the trace did not.
+  - **P-13.** T-9 (composites and seams, after recording what the moves left), T-10 (the records
+    beside the map: B-2, B-5, B-7, B-8, and verdicts per DDD-dec-52) and T-11 (readings fixed
+    before the map).
+  - **P-14.** The field report's rows per move, against P-10's six points.
+
+  ## What is filed
+
+  - meta/sessions/2026-12-10-t2b-four-moves/t-items.md: the items, for prereg-t2b.md.
+  - The session's rulings.md, and its row in meta/sessions/README.md.
+
+  ## What is not changed
+
+  - Anything in meta/sessions/2026-09-27-act-address/. The fixed pre-registration's SHA-256 is
+    ef34e3bc14ab793800edd8c096e82adf0652ef8bc284d54d52efd20f8bf5f5eb before and after.
+  - The live card, every claim, and every other decision.
+  - prereg-t2b.md is not written or sealed. Sealing is the principal's act.
+  - Canon in the principle repository, and the pin.
+
+  ## Relation to earlier decisions
+
+  - **Adds to DDD-dec-122** (Q-10, the T-items T-1 to T-6) and **to DDD-dec-124** (P-7). Neither
+    is superseded.
+  - **Reads DDD-dec-124's P-7** "on a map made by the four moves" as the four moves plus the
+    evaluation pass of T-9 to T-11, until #92 rules whether the card absorbs them.
+basedOn:
+  - DDD-dec-124
+  - DDD-dec-122
+  - DDD-dec-38
+  - DDD-dec-52
+  - DDD-address-01
+  - DDD-address-02
+  - DDD-address-03
+  - DDD-address-05
+  - DDD-address-06
+  - DDD-address-09
+  - DDD-ground-01
+  - DDD-ground-06
+notes: |
+  Id. DDD-dec-130 was allocated by the project's coordinator to stop a race among parallel
+  threads (126 to 129 go to #60, #98, #90 and #97). Checked before filing on every branch of
+  both repositories on 2026-12-10: the highest file found was DDD-dec-127. No DDD-dec-130 file
+  exists anywhere.
+
+  Flag F-1 (rulings.md), for Emil at G2. Q-1's recommendation was conditional ("unless you rule
+  otherwise"), and the T2b design prompt of 2026-10-26 records Emil's direction to run T2b on a
+  Varve slice, never filed. "Accept all recommendations" is read as choosing DDD-dec-38's case.
+  If that is not what was meant, Q-1 is ruled again before sealing, and this decision is
+  superseded in that part.
+
+  UNVERIFIED — Emil review: the evaluability readings in proposals.md Part B are Claude's.
+  T-11 (b) and (c) leave a measure and a working reading to be stated before sealing; neither is
+  given here.
+
+  Review trigger. The sealing of prereg-t2b.md, or any ruling on #92 about composite acts.
