@@ -1,0 +1,53 @@
+format: 1
+id: DDD-address-20
+kind: normative
+statement: |
+  An act on a thing outside the map's scope records what came back, as succeeded, failed or unknown, where a later act reads it, and a later act that may repeat it reads the outside thing as it stands before acting again, unless acting twice is within tolerance.
+status: projected
+region: |
+  Every act whose act's scope reaches a thing whose decisions lie outside the map's scope: a call
+  to an external system, a message sent out, a deployment to a platform another holder runs.
+
+  - Unknown is a value (2026-11-22 R-3: "Unknown is a value and it's an important distinction to
+    make"). It is recorded, never defaulted to succeeded or failed. "Unknown is never a pass" is
+    already DDD-ground-02 (upstream) and is not filed again.
+  - Unknown is a value of the record, not of the outcome. The world rendered an outcome (upstream
+    term:outcome). What is unknown is our reading of it.
+  - A record that cannot tell "done" from "never reached" is upstream's presumed discharge
+    (term:presumed-discharge, draft at the pin).
+  - The retry is an act. By DDD-address-12 it reads the thing as it stands, unless the tolerance is
+    stated elsewhere. An outside call that is safe to repeat is one way the tolerance is stated
+    elsewhere. Without it, the retry reads first.
+  - Open until read. An act whose outcome came back unknown is not closed for the arrangement
+    (upstream term:closure: the relevant ground is not observable) until a later act reads the
+    outside thing. This is the "open act" of the planning project's ruling of 2026-10-05, in
+    canon's words.
+  - The outbox record (DDD-address-19) is this record for a message: what is to be sent, before
+    the send, and what came back, after.
+evidence: []
+falsifier: |
+  Across mapped cases, outward acts whose outcome is not recorded, or is recorded with no value for unknown, that lose or double their effect no more often than outward acts recorded this way.
+test: |
+  Counterexample hunt over the occurrence records of mapped cases: for every act on something outside the map's scope, whether what came back is recorded with unknown as a value, and whether each repeat of it read the outside thing first or was within tolerance when repeated; and the rate of lost and doubled effects on each side. Starting with the first independent application case.
+breaks: |
+  The live card's section "Acts on outside systems" and B-8's row as amended (method/make-an-act-map.md, DDD-dec-135); the acme occurrence vocabulary lc:Verdict, which has no value for unknown (finding for issue #95); and any filed record of an outward act that cannot hold unknown.
+owner: none
+changed: 2026-12-10, the method's order, things and places session (G2; DDD-dec-135)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-22 in the planning project, R-3 as issue #93 states
+  it (meta/sessions/2026-12-10-order-things-places/rulings.md), and filed at G1 on 2026-12-10
+  ("Accept all recommendations"), proposal P-e with Q-6.
+
+  Emil's statement, not ruled: "when we call an external system to do something, we keep no
+  record of whether it succeeded, so we do not know whether to retry the act at a later stage".
+
+  Correction K-4, Claude's: the issue's "an act on an external system must be safe to repeat"
+  (Claude's, unruled) was narrower than DDD-address-12. Safe to repeat is one way to retry, not the
+  only one.
+
+  On the acme data: dispatch (o3) records "done" and deploy (o13) records "passed"; neither could
+  record unknown (probe.py of the session, F-10).
+
+  UNVERIFIED — Emil review: the statement's wording; that "open" in the 2026-10-05 sense is
+  term:closure's "not closed for the arrangement" (F-2); and the reading of unknown as a value of
+  the record.

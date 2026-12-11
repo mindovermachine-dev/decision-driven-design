@@ -1,0 +1,61 @@
+format: 1
+id: DDD-address-19
+kind: conceptual
+statement: |
+  Where a thing can be replaced without reading it because a retained record states what is to stand, that record is the only part that cannot be restored, and keeping it small and only ever adding to it lets every other act on the thing replace instead of read.
+status: projected
+region: |
+  Every thing an act acts on whose state can be rebuilt from a retained record: the record states
+  what is to stand, so the tolerance of a replacing act is stated elsewhere (DDD-address-12). Three
+  cases, ruled one principle by Emil on 2026-11-22 (R-2 of meta/sessions/2026-12-10-order-things-
+  places/rulings.md):
+
+  | Case | What becomes replaceable or repeatable | The record that cannot be restored |
+  |---|---|---|
+  | Infrastructure as code | Running infrastructure | The declaration |
+  | Event sourcing | Stored state | The event log |
+  | Outbox | The sending of a message | The outbox record |
+
+  - The danger relocates; it does not vanish (upstream term:conservation). It moves to the
+    record's shape: an event kept for ever must still be read years later (Q31 of
+    meta/holding-note-ground-axes-rev18.md, raw against mapped events).
+  - Two dangers are kept apart. A thing that everything reads is a danger of place: where it is
+    kept, which is part of the arrangement (DDD-dec-135, Q-4). A thing that no declaration can
+    restore is a danger of record. A SQL schema change is both.
+  - "Small" has no measure yet. It is read as: holding nothing that can be rebuilt from the rest.
+  - Not this claim: that a record no act is pulled by changes nothing (DDD-delivery-01, upstream),
+    and the audit log (issue #94).
+evidence: []
+falsifier: |
+  A case where acts on a thing kept by this principle escape more often, or cost more per change, than acts that change the same thing in place, such as event-schema upcasting that fails more often than the schema migrations it replaced; or a thing whose record is small and append-only and that still cannot be replaced without reading.
+test: |
+  Counterexample hunt over mapped cases: for every thing whose state is rebuilt from a retained record, whether replacing acts read the thing first, and how their escapes and cost per change compare with in-place acts on comparable things. Starting with the first independent application case.
+breaks: |
+  The live card's section "What cannot be restored" (method/make-an-act-map.md, DDD-dec-135), and any act on a filed map that replaces a thing whose record is neither small nor append-only on the ground that its tolerance is stated elsewhere.
+owner: none
+changed: 2026-12-10, the method's order, things and places session (G2; DDD-dec-135)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-22 in the planning project ("2. Yes - its the
+  same", to a question naming "keep the irreplaceable small and only ever add to it"), as issue
+  #93 states it (meta/sessions/2026-12-10-order-things-places/rulings.md, R-2), and filed at G1 on
+  2026-12-10 ("Accept all recommendations"), proposal P-d with Q-5 option A.
+
+  Arithmetic and modelling kept apart. That stored state is a fold over its event log, and that
+  running infrastructure is what its declaration states once applied, are identities, true by
+  construction. They are not evidence for this claim. The modelling claim is that keeping the
+  record small and append-only lets acts replace instead of read, at lower cost and with no more
+  escapes.
+
+  An earlier statement of the same principle is Q31 of the ground-axes holding note, headed
+  "(Emil)": "anything that cannot be rebuilt from retained acts is a projection whose authority was
+  destroyed". It is a holding note, not a filed claim.
+
+  Weakest points, carried from the proposal. "Cannot be restored" is relative to what is kept, so
+  the claim leans on "small", which has no measure. "Only ever add" meets a duty to delete, such as
+  erasing personal data on request; an append-only record cannot obey that as written.
+
+  Nothing in this claim is particular to software. Proposing it upstream is a successor item
+  (meta/sessions/2026-12-10-order-things-places/successor-items.md).
+
+  UNVERIFIED — Emil review: the statement's wording, and the reading of "small", are Claude's,
+  accepted at G1 as a recommendation, not given in Emil's words.

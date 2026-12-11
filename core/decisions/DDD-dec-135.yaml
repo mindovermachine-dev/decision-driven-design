@@ -1,0 +1,111 @@
+format: 1
+id: DDD-dec-135
+kind: decision
+statement: |
+  The method's order, things and places: the live card method/make-an-act-map.md gains, by supersession and as [PROPOSED] method, a second way into move 1 that starts from the things we act on when no act can be placed, a place as part of the arrangement and not the address with three placement rules, the principle that what cannot be restored is kept small and only added to, and the recorded outcome of an act on an outside system with unknown as a value. DDD-address-19 and DDD-address-20 are filed, projected. The four moves keep their number and order.
+principal: Emil
+made: |
+  2026-11-21, 2026-11-22 and 2026-11-24, in the planning project, rulings R-1 to R-4 of the SDLC trial (as issue #93 states them, verbatim in meta/sessions/2026-12-10-order-things-places/prompt.md and rulings.md); and G1 of issue #93 on 2026-12-10 at 17:05 UTC, "Accept all recommendations", chosen on a decision card (verbatim in the same rulings.md); filed by the method's order, things and places session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-21 to -24 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** A place is not a thing. One place can hold several things we act on, each with its
+    own pull. "The issue is multiple things."
+  - **R-2.** Infrastructure as code and event sourcing are one principle: keep what cannot be
+    restored small, and only ever add to it. "We also do it for sending messages out of the
+    system. The outbox pattern is the same."
+  - **R-3.** An act on an external system records what came back as succeeded, failed or unknown.
+    "Unknown is a value and it's an important distinction to make."
+  - **R-4.** The order of 2026-11-21 and the four moves are both true. "the ruling on the 21st is a
+    precursor to the other - if we cant find our where to place our acts start with what we act
+    on then we can define the ground axes. they compliment each other".
+
+  ## Ruled at G1 of #93, 2026-12-10: every recommendation accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-4 stands as the record. R-2's "what cannot be
+    restored" stands for "the irreplaceable".
+  - **Q-2.** The order of R-4 is an entry into move 1, used when no act can be placed. It is not a
+    fifth move. Under DDD-dec-129 (on PR #109, not landed at filing) no move is added or
+    reordered, so the count for 1.0 does not change.
+  - **Q-3.** A thing we act on is what an act's scope bounds (A-5, DDD-dec-128). "The change
+    locuses" in Emil's stated order are the things we act on, not the SDLC data's lc:changeLocus.
+  - **Q-4.** A place is part of the arrangement (upstream term:arrangement), not of the address
+    (DDD-address-13). What a place fixes is who can reach and read it, what is checked when it
+    changes and what changes together; who may change a thing is the authority at the act's layer.
+    The SDLC data's lc:surfaceRead is a finding for issue #95.
+  - **Q-5, option A.** The principle is filed as DDD-address-19, projected, with a successor item
+    to propose it upstream.
+  - **Q-6.** The recorded outcome of an outward act is filed as DDD-address-20, projected.
+  - **Q-7.** The sustained example is the acme shop's "realise a change".
+  - **P-a.** The entry, on the card: list the things we act on; name each one's pull; take a thing
+    apart while its parts have different pulls, the stop a judgement; ask the six questions of
+    each; then place the acts. An act that only judges acts on the record of its declaration and
+    ground reading (DDD-dec-52). "Each pull is the gap between a thing and the one before it" is
+    not carried forward.
+  - **P-b, P-c.** Place and thing, and three placement rules (changed together, changed often,
+    read together), on the card. Placement is a decision, recorded as one.
+  - **P-d.** DDD-address-19, with its three cases and its weakest points.
+  - **P-e.** DDD-address-20. B-8 records what came back for an act on something outside the map's
+    scope. The retry reads the outside thing first unless acting twice is within tolerance
+    (correction K-4 of Claude's own earlier wording).
+  - **P-f.** This decision, the two claims, the card, and the worked example.
+
+  ## What is filed
+
+  - A superseding section on method/make-an-act-map.md, after DDD-dec-134's, and new sections
+    before the canon table: when you cannot place an act, places, what cannot be restored, acts on
+    outside systems, and the worked example "realise a change, from what it acts on". Nothing in
+    the card's existing text is reworded.
+  - DDD-address-19 and DDD-address-20, projected.
+  - meta/sessions/2026-12-10-order-things-places/successor-items.md.
+  - This session's row in meta/sessions/README.md.
+
+  ## What is not changed
+
+  - No other claim. No act or lifecycle data under applications/. The worked example's findings
+    (no axis names the thing; the surface axis is a list of places; no value for unknown; no act
+    applies infrastructure) are recorded for #95.
+  - Canon in the principle repository, and the pin.
+  - The method plugin. It reads at the tag v0.8.0. Under DDD-dec-121, the method release that
+    carries this re-pins it in the same change; that release is not cut here.
+  - T2b's pre-registration. Nothing here changes what a fixed T2b prediction needs from the map,
+    as far as the session could see (DDD-dec-130, on PR #110, seals after #90 to #93 land).
+
+  ## Relation to earlier decisions
+
+  - **Amends DDD-dec-124 in part,** by addition: move 1 gains a second way in. The four moves,
+    their order and their register stand.
+  - **Builds on DDD-dec-128:** A-5, the six questions and the readings check. And on DDD-dec-134,
+    whose worked example this one continues.
+  - **Reads DDD-dec-52** for an act that only judges.
+  - **Supersedes** no decision by the supersedes field.
+basedOn:
+  - DDD-dec-124
+  - DDD-dec-128
+  - DDD-dec-134
+  - DDD-dec-52
+  - DDD-dec-121
+  - DDD-address-09
+  - DDD-address-12
+  - DDD-address-13
+  - DDD-address-19
+  - DDD-address-20
+  - DDD-ground-02
+notes: |
+  Ids. DDD-dec-135 was allocated by the project's coordinator, and DDD-address-19 and -20 during
+  the session (DDD-address-12 to -18 taken by other threads). All three were checked by file and by
+  mention on every branch of both repositories before filing on 2026-12-10.
+
+  Register. Every part of the method filed here is [PROPOSED]. The trial behind it used the
+  framework's own data; a move leaves [PROPOSED] only on a field report from a case outside the
+  framework's own data (G2 ruling on P-10 of the #88 session, filed in DDD-dec-129).
+
+  Emil's statements in the issue, on the order, on "everything as code" and on retries, stay
+  stated, not ruled. P-a, P-c and P-e rest on them as statements.
+
+  DDD-dec-129 and DDD-dec-130 are not on main at filing, so they are not in basedOn; they are named
+  in the resolution.
+
+  Open, UNVERIFIED — Emil review: the readings of each G1 item in rulings.md; the two claims'
+  wording; whether the SDLC's surface axis stands in for the thing or is an arrangement member in
+  the address (#95).
