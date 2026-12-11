@@ -42,3 +42,11 @@ notes: |
   - The mapping is built from four words. pjarnhus's own definitions may differ.
   - "Implementation" is a software word. The four states have not been tested as states of a
     determinable outside software.
+
+  Appended 2026-12-11 (DDD-dec-133; G1 of meta/sessions/2026-12-10-states-at-each-act/). The
+  four-way split, specified, actual, observed and expected, is called "specification fidelity".
+  The name is pjarnhus's, and he agreed to its use (2026-11-21 R-1). Software's reading of
+  observed is DDD-address-18, filed beside this claim and not as a change to it: before
+  production a running system is not observed, and a check there reads specified against
+  expected over a copy. "Expected" keeps this claim's meaning. The statement, falsifier and
+  credits are not reworded.

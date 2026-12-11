@@ -1,0 +1,42 @@
+format: 1
+id: DDD-address-17
+kind: conceptual
+statement: |
+  An environment is a position on a declared ground axis whose positions differ in which of the four states of DDD-address-11 they make readable about an act's thing, and to whom.
+status: projected
+region: |
+  Every act map whose acts read the same thing in more than one place (DDD-address-06, -13). Not
+  only software (2026-11-21 R-2): a draughtsman's spare sheet before the master drawing, a trial
+  joint on offcut wood before the chair's rail, test and staging before a classic release. Two
+  places that make the same states readable to the same holders are one environment, whatever
+  they are called. By DDD-address-13's questions, such an axis answers ground (what is read) and
+  acceptance relation (a check in one place is feedback, the same check in another is evidence).
+  In the SDLC data the axis is surface read (applications/sdlc/sdlc.md §2), read and not
+  changed here.
+
+  A tendency, not part of the definition: an environment appears where a retry on the real thing
+  is expensive, and thins out where a retry is cheap. That is DDD-org-04's reversal cost, already
+  projected, and is not claimed again here. Confidentiality and regulation also make
+  environments; they are why the definition keeps "and to whom".
+evidence: []
+falsifier: |
+  Two places that make the same states readable to the same holders, about the same thing, which the holders must still tell apart to decide.
+test: |
+  For each mapped case, list the places the map's acts read the same thing in, with the states each makes readable and to whom, and look for two that the definition merges and governance separates. Starting with the SDLC map's surface read and the draughtsman's spare sheet.
+breaks: |
+  Move 1 of method/make-an-act-map.md, which gains the instruction to declare where as an axis when acts read the same thing in more than one place (DDD-dec-133); the Where column of each reading.
+credits: |
+  The four state names and the name "specification fidelity" for the split are pjarnhus's (DDD-address-11).
+owner: none
+changed: 2026-12-11, the four states at each act session (G1; DDD-dec-133)
+notes: |
+  New on 2026-12-11. Ruled by Emil on 2026-11-21 in the planning project: R-2 as issue #91
+  states it (meta/sessions/2026-12-10-states-at-each-act/rulings.md), and filed at G1 on
+  2026-12-11 ("agreed on all proposed - mark them as accepted"), proposal P-b.
+
+  Weakest point, kept: the definition reduces an environment to a position on a declared axis,
+  so it adds a name and an instruction, not a new kind of thing on the map.
+
+  Upstream registers no term for environment at v5.15.2. R-2 says the definition holds outside
+  software, so it may be actor-general; that is a successor item for the principle repository
+  (G1 Q-5), not a change to upstream.

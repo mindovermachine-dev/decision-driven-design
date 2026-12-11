@@ -1,0 +1,96 @@
+format: 1
+id: DDD-dec-133
+kind: decision
+statement: |
+  Specification fidelity is applied at each act: the live card method/make-an-act-map.md gains, by supersession and as [PROPOSED] method, the name "specification fidelity" for the four-way split, credited to pjarnhus; a State, an About and a Where for each reading of an act; an environment as a position on a declared ground axis, declared in move 1; software's reading of observed, under which a running system is observed only in production; and the rule that where the thing an act accepts is not the thing a later act uses, the transfer between them is its own act. Two claims are filed, DDD-address-17 and DDD-address-18, both projected, and a note is appended to DDD-address-11.
+principal: Emil
+made: |
+  2026-11-21, in the planning project, rulings R-1 to R-3 of the trial of the four states at each act (as issue #91 states them, verbatim in meta/sessions/2026-12-10-states-at-each-act/prompt.md and rulings.md); and G1 of issue #91 on 2026-12-11 at 08:04 UTC, "agreed on all proposed - mark them as accepted" (verbatim in the same rulings.md); filed by the four-states-at-each-act session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-11-21 (as the issue states them; G1 Q-1: the wording stands)
+
+  - **R-1.** "Specification fidelity" is pjarnhus's name, and it means the four-way split:
+    specified, actual, observed, expected. He has agreed to the name being used. Write the handle
+    without an @.
+  - **R-2.** An environment is defined by which of the states it makes readable, and to whom. It
+    holds outside software: a spare sheet before the master drawing.
+  - **R-3.** In software we can only ever observe the system in production. Everything before
+    that is only ever expected, because we control the input.
+
+  ## Ruled at G1 of #91, 2026-12-11: every proposal accepted
+
+  - **Q-1.** The issue's wording of R-1 to R-3 stands as the record.
+  - **Q-2.** "Expected" keeps DDD-address-11's meaning, the tolerance each holder holds. A check
+    before production is that expected, written as an assertion and run over a copy. No fifth
+    state.
+  - **Q-3.** R-3 is about the running system, not an artifact. An artifact is observed wherever
+    it is read. Each state is read about a named thing.
+  - **Q-4.** Software's reading of observed is a claim of its own, DDD-address-18, with a note
+    appended to DDD-address-11. production-as-ground.md is cited, not edited.
+  - **Q-5.** Upstream's missing term for environment is a successor item. No upstream issue is
+    opened.
+  - **P-a.** The name and credit; State, About and Where on each reading; the readings check asks
+    whether any reading observes the thing the act's decision is about.
+  - **P-b.** An environment as a position on a declared ground axis. Filed as DDD-address-17,
+    with retry cost as a tendency citing DDD-org-04, not claimed again.
+  - **P-c.** Observed in software: the line is whose ground a verdict closes over, the world's
+    or a copy, with controlled input as its commonest case. This widens R-3's reason, and the
+    widening is accepted with P-c. Filed as DDD-address-18.
+  - **P-d.** Where the accepted thing is not the thing used, the transfer is its own act. A line
+    on the card, no claim.
+  - **P-e.** This decision, the two claims and the note.
+
+  ## What is filed
+
+  - A superseding section on method/make-an-act-map.md, below DDD-dec-128's, and new sections
+    after "The readings check": the four states at each act, and environments. A worked
+    subsection carries "write code" (o5) in the acme shop with the new columns, and the
+    draughtsman's spare sheet as the contrast case. The canon table gains DDD-address-17 and
+    -18. Nothing in the card's existing text is reworded.
+  - DDD-address-17 and DDD-address-18, projected.
+  - A note appended to DDD-address-11. Its statement, falsifier and credits are not reworded.
+  - This session's row in meta/sessions/README.md.
+
+  ## What is not changed
+
+  - No act or lifecycle data under applications/, and no change to the SDLC map, its user
+    acceptance, release toggle or environments. What the worked example finds there is recorded
+    for #95.
+  - applications/sdlc/production-as-ground.md.
+  - Canon in the principle repository, and the pin.
+  - The method plugin. It reads at the tag v0.8.0. Under DDD-dec-121, the method release that
+    carries this re-pins it in the same change; that release is not cut here.
+
+  ## Relation to earlier decisions
+
+  - **Amends DDD-dec-128 in part,** by addition: A-3 gains three columns, and the readings check
+    one question each for the observed thing and for acceptance.
+  - **Amends DDD-dec-124 in part,** by addition: move 1 gains the environment axis.
+  - **Reads DDD-dec-122's DDD-address-11** in software through DDD-address-18, without changing
+    it.
+  - **Supersedes** no decision by the supersedes field.
+basedOn:
+  - DDD-dec-128
+  - DDD-dec-124
+  - DDD-dec-122
+  - DDD-dec-121
+  - DDD-address-01
+  - DDD-address-11
+  - DDD-address-12
+  - DDD-address-13
+  - DDD-address-17
+  - DDD-address-18
+  - DDD-org-04
+notes: |
+  Id. Allocated by the project's coordinator (DDD-dec-133 to #91, DDD-address-17 and -18 after
+  #102's -14 and -15 and #92's -16), and checked by file on every branch of both repositories
+  before filing. The session first named DDD-address-14 and -15, then -16 and -17; both
+  renumberings are recorded as K-3 in the session's rulings.md.
+
+  Register. Every part of the method filed here is [PROPOSED]. The trial behind it used the
+  framework's own data; under the G2 ruling on P-10 of the #88 session, a move leaves [PROPOSED]
+  only on a field report from a case outside the framework's own data. "Accepted" at G1 is not
+  "reported".
+
+  Open, UNVERIFIED — Emil review: whether the acme shop's deploy (o13) runs what o10 accepted
+  and o12 landed (a transfer the data does not show); for #95.
