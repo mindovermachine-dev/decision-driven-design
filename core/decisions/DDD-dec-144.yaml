@@ -1,0 +1,84 @@
+format: 1
+id: DDD-dec-144
+kind: decision
+statement: |
+  DDD-dec-125 R-3 is amended on two points, and its ruling, the examples' YAML unchanged as application/yaml, stands. (1) The YAML subset is the one the examples are written in: block mappings and block sequences, flow mappings and flow sequences of scalars, plain scalars that are an integer, true, false, a name or a dotted path of names, double-quoted strings, and comments; anything else is refused. (2) A command's emission may be alternatives: after its rejections, the alternatives are tried in order, each with a condition but the last, which has none, and the first whose condition holds is emitted, so decide stays total; every event in every alternative is one the command declares it emits.
+principal: Emil
+made: |
+  2026-12-11, 08:15 UTC, in a claude.ai project thread (verbatim in meta/sessions/2026-12-11-logic-media-type/prompt.md): Emil chose, on a decision card, to have this definition change drafted as Claude recommended in its plan on product-cli#179; Emil's approval of this branch's head is the ratification act
+resolution: |
+  ## Point 1. The subset is the one the examples use.
+
+  R-3 listed "block mappings, flow mappings and flow sequences of scalars, double-quoted strings,
+  comments", and product-definition.md ch. 4 adds "Anything else is refused." At v0.6.0,
+  what/examples/logic/decider-order.yaml has a block sequence of block mappings (`reject:` then
+  `- invariant: …`), and both example files use plain scalars: `decider: order`,
+  `keyed_by: customer_id`, `refunded_total: 0`, and the path `event.customer_id` as an evolve
+  value. A parser written to the list refuses both files, whose digests acme-shop-5.ttl hashes.
+  R-3's ruling is that those bytes are the format's first version, so the list is corrected to
+  them:
+
+  - block mappings and block sequences;
+  - flow mappings, and flow sequences of scalars;
+  - plain scalars that are an integer, `true`, `false`, a name, or a dotted path of names;
+  - double-quoted strings;
+  - comments.
+
+  Anything else is refused. The list stays closed, and the parser stays small: no anchor, alias,
+  tag, block scalar, single-quoted scalar, multi-line plain scalar or second document.
+
+  ## Point 2. Alternative emissions (product-cli#58).
+
+  A command's event model may declare that it emits `ev-a` or `ev-b`, and the format had one
+  `emit` per command: the examples key `decide` by command wire name, and a mapping key is
+  unique, so #58's proposed form, several rules naming one command, cannot be written in it. The
+  emission may now be alternatives under the one command:
+
+  ```yaml
+  emit:
+    - when: "command.consumed_wh >= 300 and command.total_minor > 0"
+      events: [pricing-completed, payment-captured]
+    - events: [pricing-completed, payment-cancelled]
+  ```
+
+  - `emit` is either a flow sequence of event wire names, as in the examples, or a block
+    sequence of alternatives.
+  - The rejections run first, in order, and the first whose condition holds rejects. Then the
+    alternatives are tried in order, and the first whose condition holds is emitted.
+  - Every alternative but the last has a condition, and the last has none, so decide is total:
+    `Accepted[events] | Rejected[invariant]` (what.md §3.3).
+  - Output-alphabet containment is unchanged: every event in every alternative is one of the
+    command's `sdlc:emits`.
+
+  An alternative is an emission, never a rejection: modelling the second branch as a rejection
+  misstates the domain, which is #58's complaint.
+basedOn:
+  - DDD-dec-125
+  - DDD-dec-63
+  - DDD-dec-113
+notes: |
+  What each basis carries. DDD-dec-125: R-3, which this amends, and its review trigger, which
+  point 1 meets ("the parser written for R-3 meets a logic file it must read and cannot").
+  DDD-dec-63: the logic held by digest. DDD-dec-113: edition 1, whose pinned example carries the
+  two digests.
+
+  Why a new decision and not an edit. DDD-dec-125 has landed (main 4439825), so the amendment is
+  filed here, as DDD-dec-139 filed the answers to its three review points.
+
+  Neither point changes a byte of either example file, a digest, a vector or the edition, so the
+  pin does not move. what.md is not touched: §3.3 types decide, and alternatives keep that type.
+
+  Not ruled here, and left to product-cli's specification page (#179), which is that tool's
+  format: an emitted event's payload, the value of an unset state field, how `state.` paths name
+  aggregate fields, which carry no wire name, and the expression's string literals and
+  precedence. Not ruled here either: a finding for a declared emission no scenario produces,
+  #58's optional half. Under product-definition.md ch. 5 that is an edition shape, so it would be
+  an edition proposal.
+
+  Found while drafting, and not ruled: the example Projector's fold assigns `orders`, `paid` and
+  `refunded`, and its View declares one field, `customer_id`. W2 refuses logic that disagrees
+  with the derived signature. Whether a fold may produce fields its View does not declare, or
+  the example needs a successor graph, is open. UNVERIFIED — Emil review.
+
+  Review trigger. A logic file must be read that the corrected subset refuses; or a command's
+  alternatives need a branch that is neither an emission nor a rejection.

@@ -297,12 +297,13 @@ W2, W3 and W4 read only these edges. The logic file must agree with them, and th
 - the command's subject and its claims;
 - for a Projector, the view state and the event.
 
-It covers decide rules (rejections by invariant wire name, with their conditions, and emissions) and evolve and fold assignments. Every value is a wire scalar; set-valued claims are the one list position (`what.md` §3.3). A named-algorithm primitive is the only escape for what rules cannot express (§3.5). Logic the simulator cannot evaluate is not a Decider; it is prose.
+It covers decide rules (rejections by invariant wire name, with their conditions, and emissions, which may be alternatives selected by conditions) and evolve and fold assignments. Every value is a wire scalar; set-valued claims are the one list position (`what.md` §3.3). A named-algorithm primitive is the only escape for what rules cannot express (§3.5). Logic the simulator cannot evaluate is not a Decider; it is prose.
 
 **It is the examples' YAML, unchanged.** decision-driven-design's example logic (`what/examples/logic/*.yaml`) is the format's first version, byte for byte, and its media type string stays `application/yaml`. The pinned example graph carries those files' digests and that string inside what is hashed, so a successor format would move the edition's published vectors.
 
-- **A strict subset of YAML:** block mappings, flow mappings and flow sequences of scalars, double-quoted strings, and comments. Anything else is refused.
+- **A strict subset of YAML:** block mappings and block sequences; flow mappings, and flow sequences of scalars; plain scalars that are an integer, `true`, `false`, a name or a dotted path of names; double-quoted strings; and comments. These are what the examples are written in. Anything else is refused.
 - **Read by a parser written here.** The subset is small and closed, so no package is taken for it.
+- **Alternative emissions.** A command's `emit` is one list of events, or alternatives: after its rejections, they are tried in order, each with a condition but the last, and the first whose condition holds is emitted. So a decide is total, and an alternative is an emission, never a rejection. Every event in every alternative is one the command declares it emits.
 - **The expression grammar:** paths under `state`, `command`, `subject` and `event`; integer, string and boolean literals; `+` and `-`; the comparisons `==`, `!=`, `<`, `<=`, `>` and `>=`; `and`, `or` and `not`; and membership, for the set-valued claim. It grows only when the wire scalar alphabet does.
 
 ## 5. The guarantees
@@ -580,7 +581,7 @@ works in the eight rulings of `DDD-dec-125` (R-1 to R-8), and with R-1 the first
 | 4. The What-version record | D1.17 (2026-11-03), superseding D1.14 (2026-10-30); `DDD-dec-63` §6 |
 | 4. Decision records and the profile | D1.12 (2026-10-30); what is signed, `DDD-dec-125` R-1 |
 | 4. Exports | D1.2 (2026-10-27), amended by D1.16 |
-| 4. Decider and Projector logic | D1.16 (2026-11-03), superseding D1.7 (2026-10-30); `DDD-dec-63` §6; the media type, `DDD-dec-125` R-3 |
+| 4. Decider and Projector logic | D1.16 (2026-11-03), superseding D1.7 (2026-10-30); `DDD-dec-63` §6; the media type, `DDD-dec-125` R-3, amended by `DDD-dec-144` (the subset, alternative emissions) |
 | 5. Severities of the guarantees | D1.19 (2026-11-03); `DDD-dec-113` |
 | 5. W3, automated and external triggers act as a subject kind | D1.4 (2026-10-30), amended by D1.18 (2026-11-03) |
 | 5. W5, a trigger's subject matches its source | D1.4 (2026-10-30), amended by D1.18 |
@@ -598,7 +599,7 @@ works in the eight rulings of `DDD-dec-125` (R-1 to R-8), and with R-1 the first
 | 7. Order of work, step 5 | D1.13 (2026-10-30) |
 | 8. Declared targets | `DDD-dec-57` |
 | 8. `schema/` not carried | D1.9 (2026-10-30) |
-| 7. The workbench's layout, the logic reader, signing | `DDD-dec-125` R-6, R-3 and R-1 |
+| 7. The workbench's layout, the logic reader, signing | `DDD-dec-125` R-6, R-3 (amended by `DDD-dec-144`) and R-1 |
 | 8. Authority in the draft, none outside it | `DDD-dec-117` (2026-11-08), superseding D1.11 (2026-10-30); `DDD-dec-125` R-1 |
 | 8. Decision-driven, like Writ | D1.22 (2026-11-03), amending Draft 3's clause "governed by an embedded `writ` from its first commit"; the interim rule is Writ ADR 0008 |
 | 8. Subjects are What | adopted from the Product Framework's v1.11.0 by ruling, 2026-10-28 |
