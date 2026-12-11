@@ -65,4 +65,4 @@ Read as follows. Each reading is Claude's, `UNVERIFIED — Emil review`.
 
 ## Ids, as allocated
 
-The project's coordinator allocated `DDD-dec-133` to this issue, and on 2026-12-10 at 16:15 UTC `DDD-address-17` and `-18` (#102 holds `-14` and `-15`, #92 `-16`). A peer's allocation, not a ruling. Checked again on 2026-12-11 before filing: no file holds `DDD-dec-133`, `DDD-address-17` or `-18` on any branch of either repository, and the only mention elsewhere is #96's bootstrap naming `-17` as #91's.
+The project's coordinator allocated `DDD-dec-133` to this issue, and on 2026-12-10 at 16:15 UTC `DDD-address-17` and `-18` (#102 holds `-14` and `-15`, #92 `-16`). A peer's allocation, not a ruling. Checked again on 2026-12-11 before filing: no file holds `DDD-dec-133`, `DDD-address-17` or `-18` on any branch of either repository, and the only mention elsewhere is #93's bootstrap naming `-17` as #91's.
