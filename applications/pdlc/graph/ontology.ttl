@@ -8,7 +8,7 @@
 #################################################################
 #  lc: — the lifecycle vocabulary of the PDLC and the SDLC. ruled by Round 28 (R30).
 #
-#  The act map's form (method step 1; DDD-ground-06, DDD-address-01) for the product lifecycle:
+#  The act map's form (the act map of method/make-an-act-map.md; DDD-ground-06, DDD-address-01) for the product lifecycle:
 #  composite acts, act sites with addresses on declared axes, causal dependencies, an occupant
 #  lens kept out of the address, the option pool, the ready-for-users verdict and toggles, and
 #  the occurrence record (DDD-dec-114, DDD-dec-115).
@@ -31,7 +31,7 @@ lc:CompositeAct a owl:Class ;
 
 lc:Act a owl:Class ;
   rdfs:comment "An act site of the map: one address, possibly many occurrences told apart by the time index (DDD-address-01). Named oN as in the act map." ;
-  dct:source "method/01-map-and-index-acts.md; DDD-address-01" .
+  dct:source "method/make-an-act-map.md (field A-4, the address); DDD-address-01" .
 
 lc:within a owl:ObjectProperty ;
   rdfs:comment "The composite act an act or composite act sits within, one step of its layer path." ;
@@ -285,13 +285,14 @@ lc:sampleDays a owl:DatatypeProperty ; rdfs:comment "How many recorded days of t
 lc:seed a owl:DatatypeProperty ; rdfs:comment "The simulation's random seed, so a forecast can be recomputed exactly from the record." ; dct:source "Round 29; DDD-dec-52" .
 
 #########################  THE FLOW OF DEMAND  [PROPOSED]  #########################
-#  Method step 1b, map the flow of demand (DDD-dec-118), with the PDLC as its worked example.
-#  Not ruled: these terms carry the step card's [PROPOSED] register, not Round 28's. The kinds of
+#  The flow of demand (DDD-dec-118, read under DDD-dec-124: moves 3 and 4 of method/make-an-act-map.md,
+#  and the kind axis of move 1), with the PDLC as its worked example.
+#  Not ruled: these terms carry the method's [PROPOSED] register, not Round 28's. The kinds of
 #  demand are the PDLC's declared set (Round 24, demand-flow rulings.md), declared as data in
 #  demand-flow.ttl, not fixed by the vocabulary.
 
 lc:SourceOfPull a owl:Class ;
-  rdfs:comment "A source of pull: something that makes demand arrive, classified into one of the kinds the process declares, with where it enters, who orders it and where it is discharged (method step 1b, part 6)." ;
+  rdfs:comment "A source of pull: something that makes demand arrive, classified into one of the kinds the process declares, with where it enters, who orders it and where it is discharged (the pull statement's Kind field, read on the kind axis declared in move 1 of the method)." ;
   dct:source "DDD-dec-118; pdlc.md §9" .
 lc:sightedOn a owl:ObjectProperty ;
   rdfs:comment "An owner in whose ground demand from this source is first sighted: where it first appears as a fact (pdlc.md §9, 'Detected by'). Sighting assigns no kind. A user or a gate sights on the ground of the owner whose record it is." ;
@@ -326,7 +327,7 @@ lc:kindTest a owl:DatatypeProperty ;
   rdfs:comment "A kind's one-line test, relative to the decisions in force: the starting point a practitioner tests their own sources of pull against (Round 25)." ;
   dct:source "DDD-dec-118; DDD-flow-01" .
 lc:Trace a owl:Class ;
-  rdfs:comment "One demand item traced end to end, as a stream of acts in causal order (method step 1b, part 5)." ;
+  rdfs:comment "One demand item traced end to end, as a stream of acts in causal order (moves 3 and 4 of the method)." ;
   dct:source "DDD-dec-118" .
 lc:step a owl:ObjectProperty ; rdfs:comment "A step of a trace." ; dct:source "DDD-dec-118" .
 lc:TraceStep a owl:Class ;

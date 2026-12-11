@@ -4,7 +4,7 @@
 reader: product, business and engineering leads deciding who decides what over a product's life
 act: place each lifecycle decision with one owner, run new demand through an option pool, route owed and own-ground work, and plan against a computed forecast
 pin: v5.15.2
-basis: [DDD-dec-114, DDD-dec-120, DDD-dec-115, DDD-dec-118, DDD-dec-42, DDD-dec-60, DDD-dec-70, DDD-dec-85, DDD-dec-87, DDD-frame-01, DDD-frame-02, DDD-ground-06, term:answerability, term:liability, term:seam-identity, term:capability, DDD-address-01@projected, DDD-org-03@projected]
+basis: [DDD-dec-114, DDD-dec-120, DDD-dec-115, DDD-dec-118, DDD-dec-124, DDD-dec-42, DDD-dec-60, DDD-dec-70, DDD-dec-85, DDD-dec-87, DDD-frame-01, DDD-frame-02, DDD-ground-06, term:answerability, term:liability, term:seam-identity, term:capability, DDD-address-01@projected, DDD-org-03@projected]
 status: current
 supersedes: 84aa466:applications/pdlc/pdlc.md
 -->
@@ -45,8 +45,9 @@ forecast. §14 lists what would show this design wrong.
 
 **The owners are this projection's, not canon's.** Canon names no owner roles. The What, When and
 How owners are a placement of responsibility argued from upstream core/05 §5 and mapped onto
-method step 7 (complete accountability). That step is itself *(proposed, not yet ruled)*, with
-nothing filed beyond one line ([`method/07`](../../method/07-complete-accountability.md)). If the
+accountability, the field the method records on each decision and allocation (field B-6 of the
+[act description](../../method/make-an-act-map.md#the-act-description)). That field is itself
+*(proposed, not yet ruled)*, with nothing filed beyond one line. If the
 placement rule fails, the three owners fall with it. It fails when a boundary decision cannot be
 split into one owner's act and another's ground (§6).
 
@@ -180,6 +181,11 @@ too. The act map is [`graph/acts.ttl`](graph/acts.ttl) with
 | What → How | A classification verdict: owed | oC (What) | o1b (dependency, `lc:forKind lc:OwedDemand`) | **Holds** |
 | What → When | A classification verdict: new | oC (What) | o2a, through the option the What owner proposes at o0 | **Holds, indirectly.** A defect classified new becomes an option. The When owner reads it as an option, never as a defect |
 
+**Read now, on row 9.** The method no longer has numbered steps. Row 9's "method step 10" is
+read as the observed state, field B-9 of the method's
+[act description](../../method/make-an-act-map.md#the-act-description), *(proposed, not yet
+ruled)*. The row itself is ruled and stays as written.
+
 **The order of o1 and o2a.** The When owner pulls an option at o2a, and the What owner then frames
 it at o1. The map follows this order: o0 → o2a → o1 → o1b → o2b, for new demand.
 
@@ -271,9 +277,9 @@ That is why the How owner must understand digital product development.
 | Telemetry of the product in use | How owner's to add | Across the How → What seam, read-only, beside the change in production (§2.1) |
 | User research, support signals, training outcomes, and all other evidence | What owner's own ground | Its own gathering. No seam |
 
-The What owner judges product acceptance (oR) and supersedes the What from this evidence (method
-step 10, which is itself *(proposed, not yet ruled)*). Without the telemetry row, nothing brought
-the product in use back to it.
+The What owner judges product acceptance (oR) and supersedes the What from this evidence (the observed
+state, field B-9 of the method's act description, which is itself *(proposed, not yet ruled)*).
+Without the telemetry row, nothing brought the product in use back to it.
 
 **Observation needs.** People must add their observability needs to the specification, so that it
 is clear where in the product they get their data and what data they need. The form:
@@ -342,9 +348,11 @@ owner judges importance by when a feature will have the best market impact.
 owner, it is the meter (§3) and the ready-for-users verdicts against what users then do (§5). For
 the When owner, it is the option metrics (§10) and the market outcome of its order.
 
-**Mapped to method step 7.** The mapping is decided. The step itself is still *(proposed, not yet
-ruled)* in `method/`. Step 7's one filed line reads: "Attribution, principal, authority, stake,
-remediation per allocation." For each row of the table:
+**Mapped to accountability.** The mapping is decided. It was ruled onto method step 7, whose one
+filed line is now field B-6 of the method's
+[act description](../../method/make-an-act-map.md#the-act-description): "Attribution, principal,
+authority, stake, remediation per allocation." The field itself is still *(proposed, not yet
+ruled)*. For each row of the table:
 - **Attribution.** The act's record, signed under the owner's scope (authority.md §4.1).
 - **Principal.** The scope's holder.
 - **Authority.** The grant.
@@ -568,8 +576,8 @@ declined option now, and the two decline plants still exercise that shape.
 
 ## 11. The PDLC's acts on the act map
 
-The act map is the form of method step 1. It is graph data in [`graph/acts.ttl`](graph/acts.ttl),
-with the SDLC's acts in [`../sdlc/acts/acts.ttl`](../sdlc/acts/acts.ttl): one map, validated
+The act map is what the method makes, in its four moves. It is graph data in
+[`graph/acts.ttl`](graph/acts.ttl), with the SDLC's acts in [`../sdlc/acts/acts.ttl`](../sdlc/acts/acts.ttl): one map, validated
 together.
 - **The PDLC's acts:** o0, o2a, oS (propose a scope or assurance cut), o1, oC, oR, o16, oU.
 - **On the SDLC side:** oG, own-ground framing, is the How owner's entry point.
@@ -679,8 +687,9 @@ leaving with no record) are part of this list.
 
 ## Not settled yet
 
-- **Method step 7** (§0, §6) and **method step 10** (§5) are *(proposed, not yet ruled)* in
-  `method/`. The mapping onto step 7 is decided. If step 7 changes, the mapping must be read again.
+- **Accountability** (§0, §6) and **the observed state** (§5), fields B-6 and B-9 of the method's
+  act description, are *(proposed, not yet ruled)*. The mapping onto accountability is decided. If
+  that field changes, the mapping must be read again.
 - **O-6** *(open)*: record kinds for the When owner's acts and for the classification, in the
   authority profile. Until then those acts have no record kind of their own.
 - **O-8** *(open)*: the observation need and the product-assurance declaration in the What's
@@ -698,20 +707,20 @@ and `DDD-dec-114` disagree, the decision governs.
 | Section | Rests on |
 |---|---|
 | Upstream basis | `DDD-frame-01`, `DDD-frame-02`, `DDD-ground-06`, `term:answerability`, `term:liability`, `term:seam-identity`, `term:capability`, pinned at `v5.15.2` |
-| §0 | Round 16 (the capability pin as backstop); `DDD-dec-115` (the record from edition 1); method step 7 `[PROPOSED]`; O-8 |
+| §0 | Round 16 (the capability pin as backstop); `DDD-dec-115` (the record from edition 1); the act description's field B-6 `[PROPOSED]` (method step 7 until `DDD-dec-124`); O-8 |
 | §1 The stance | Round 6, wording approved by Round 14, refined by Round 19 (the two assurances); Round 20 (DORA keys as answerability); Round 22 (capacity shared); `DDD-dec-115` S-6 (the occurrence record), S-10 (the DORA keys) |
 | §1 The forecast | Round 29 (probabilistic forecasting, replacing R27's sketch; quoted: "we produce a certainty…", "we should use probalistic forecastin for this"); Round 27 (flow time; `DDD-dec-114` P-14); Round 30 (the 15th, 50th and 85th percentiles); Round 6 (the departure; quoted in the record) |
 | §2 | Rounds 5, 6, 7, 8, 10, 11, 16–20, 22; authority.md §2–3 (`DDD-dec-87`, `DDD-dec-85`); Round 10 (the When owner as go-to-market owner); Round 11 (biggest contributor); Round 16 (the How owner's capability); Round 14 (ground: "Their ground is their own to control, but the seams between them supplies some to each") |
-| §2.1 | Round 14's listing; rows 1 to 8 ruled as listed by `DDD-dec-120` (2026-11-11, Round 3 of the redo session), and rows 10 and 11 by the same decision, amended before landing (Round 4), superseding only `DDD-dec-114` P-3's "It is not ruled here"; Round 28, R7 (oS); Round 16 (the telemetry row, ruled); Round 22 (the last two rows, then Claude's additions); F-2 of the first session and Round 28, R8 (o2a before o1) |
+| §2.1 | Round 14's listing; rows 1 to 8 ruled as listed by `DDD-dec-120` (2026-11-11, Round 3 of the redo session), and rows 10 and 11 by the same decision, amended before landing (Round 4), superseding only `DDD-dec-114` P-3's "It is not ruled here"; Round 28, R7 (oS); Round 16 (the telemetry row, ruled); Round 22 (the last two rows, then Claude's additions); F-2 of the first session and Round 28, R8 (o2a before o1); `DDD-dec-124` (the note on row 9's step 10, read as field B-9) |
 | §3 | Round 18 ("its more than the needs it's everything the how needs in order to implement including the assurance"; the meter, "Yes (Recommended)"); Round 17; Rounds 18, 19; Round 28, R24 and R25 (the forms) |
 | §4 | Round 19 (the two assurances, quoted in the record); Round 7 (the user-side share); Round 13 (independence of acceptance); Rounds 16, 17; Round 28, R2 (the two levels), R25; Round 19 correcting Round 18; Round 19, "Outcomes, read across seams (Recommended)"; Round 20 ("And if they don't thats fine - then it was properly not giving any value"; the falsifier withdrawn); Round 28, R20 |
-| §5 | Round 16 ("I agree the telemetry is the hows to add and the rest is the what to gather…"); method step 10 `[PROPOSED]`; Round 17 ("what people needs to add their observability needs to the specification…"); Round 28, R24; how.md H-9 (`DDD-dec-60`, superseded by `DDD-dec-70` with the telemetry facts unchanged); Round 28, R26 (the capability pin, Claude's reading, ruled); `core/04`, `term:capability` |
-| §6 | Round 10 ("Adopt it (Recommended)"); upstream core/05 §5; Round 20 (DORA keys); Round 28, R28 (the step 7 mapping, Claude's, ruled); `DDD-flow-04` files the rule as a claim |
+| §5 | Round 16 ("I agree the telemetry is the hows to add and the rest is the what to gather…"); the act description's field B-9 `[PROPOSED]` (method step 10 until `DDD-dec-124`); Round 17 ("what people needs to add their observability needs to the specification…"); Round 28, R24; how.md H-9 (`DDD-dec-60`, superseded by `DDD-dec-70` with the telemetry facts unchanged); Round 28, R26 (the capability pin, Claude's reading, ruled); `core/04`, `term:capability` |
+| §6 | Round 10 ("Adopt it (Recommended)"); upstream core/05 §5; Round 20 (DORA keys); Round 28, R28 (the step 7 mapping, Claude's, ruled; read onto field B-6 under `DDD-dec-124`); `DDD-flow-04` files the rule as a claim |
 | §7 | Round 4 ("Yes, four values (Recommended)"); Round 3 (declared on the issue; How as one locus); Round 19; Round 14 (ground across a seam); `DDD-dec-42` O-5 (tools never change the What); `DDD-address-01` (the causal time index); Round 22; Round 28, R13 (task) |
 | §8 | Round 12 ("this also solves the classic problem of a product owner, owning the priority which is inherently wrong. That's a when decision"; "Yes, acts kept apart (Recommended)"); Round 22; Round 10; the 2020 Scrum Guide |
 | §9 | Round 22 ("determination pull will come from different sources … Which is why bugs or technical debt is hard to put into the classic backlog"; kinds "Adopt (Recommended)"; classifier "What owner (Recommended)"); Round 7; Round 20's guard; Round 28, R19 (the falsifiers); `DDD-dec-118` and `DDD-flow-01` to `-04` read this section |
 | §10 | Round 11, reading approved by Round 14 ("Yes, outcomes only (Recommended)"; "Yes, recorded (Recommended)"); Round 22; Round 26 (the How-owner option removed) |
-| §11 | Round 28, R30 (the `lc:` vocabulary), R7 (oS), R18 (kind-scoped dependencies) |
+| §11 | Round 28, R30 (the `lc:` vocabulary), R7 (oS), R18 (kind-scoped dependencies); the method's four moves, `DDD-dec-124` |
 | §12 | Round 5 ("Release toggles (Recommended)"); Round 10 ("Yes, as a constraint (Recommended)"); Rounds 16 and 17 (telemetry presence) |
 | §13 | Round 9, reading approved by Round 14; `DDD-dec-115` S-6, S-10; upstream core/06 |
 | §14 | Round 29 (falsifier 3); Round 30 (the calibration test); Round 20 and Round 28, R20 (falsifier 4, Claude's); Round 19 (the split that made the earlier falsifier wrong); Round 22 and Round 28, R19 (falsifiers 11, 12) |

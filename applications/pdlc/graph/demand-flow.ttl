@@ -4,9 +4,10 @@
 @prefix ex:  <https://example.org/acme-shop/pdlc#> .
 
 #################################################################
-#  The flow of demand through the PDLC: the worked example of method step 1b, map the flow of
-#  demand (method/01b-map-the-flow-of-demand.md). [PROPOSED]: the step card is not ruled
-#  (DDD-dec-118 files its place and scope, not its content).
+#  The flow of demand through the PDLC: a worked example of tracing demand across the act map,
+#  moves 3 and 4 of method/make-an-act-map.md (DDD-dec-124), first written for the not-live step 1b
+#  card (method/01b-map-the-flow-of-demand.md). [PROPOSED]: the method is not ruled
+#  (DDD-dec-118 filed step 1b's place and scope, not its content).
 #
 #  Three parts, each read against the act map (acts.ttl with applications/sdlc/acts/acts.ttl):
 #    1. the PDLC's declared kinds of demand: new, owed, own-ground (pdlc.md §9; Round 22 of the

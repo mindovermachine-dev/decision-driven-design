@@ -55,3 +55,12 @@ notes: |
   a second process mapped with the method step, whose declared kinds match the PDLC's or do not.
   Of the four, this claim depends least on the PDLC's kinds; whether it can be promoted without
   them is for Emil.
+
+
+  Appended 2026-12-10 (DDD-dec-124; item 5 of #98, meta/sessions/2026-12-10-step-references/).
+  The method is now one live card, method/make-an-act-map.md, in four moves; the numbered step
+  cards are not live. The region's "the mapping of step 7's line ... onto its rows (Round 28,
+  R28)" is read as the mapping onto field B-6 of the act description, which holds step 7's line
+  (applications/pdlc/pdlc.md §6). The promotion item's "a second process mapped with the method
+  step" is read as a second process mapped with the four moves. No statement, region, falsifier,
+  test or breaks line is reworded.
