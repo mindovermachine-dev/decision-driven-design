@@ -1,0 +1,46 @@
+format: 1
+id: DDD-address-18
+kind: conceptual
+statement: |
+  In software, a running system is observed only by a verdict over its own outcome on the world's ground, which is production.
+status: projected
+region: |
+  Software, read beside DDD-address-11 and not as a change to it. A check before production runs
+  a holder's expected over a copy of the world: it reads specified against expected on the copy,
+  and is not an observation of the system. The line is whose ground the
+  verdict closes over, the world's or a copy (applications/sdlc/production-as-ground.md §1).
+  Controlling the input is the commonest way the ground is a copy, and not the only one
+  (2026-11-21 R-3, its reason widened at G1). A replay of recorded acts before production runs
+  the world's input over a copy of its state and load: it narrows the gap between expected and
+  observed and does not close it. An artifact, such as the code, a schema or a binary, is the
+  complete outcome of earlier acts and is observed wherever it is read; static technical checks
+  assess artifacts (production-as-ground.md §4.1, first tier), so this claim does not reach them.
+  "Expected" keeps DDD-address-11's meaning, the tolerance held by each holder who bears the
+  outcome: a test is that expected, written down as an assertion.
+evidence: []
+falsifier: |
+  A running system's determinable whose ground before production is the world's in every respect the determinable reads, such as a batch job run on production's fixed input and state, whose check there its holders cannot tell apart from an observation in production.
+test: |
+  For each mapped case, sort each check by what its verdict is about (artifact or running system) and whose ground it closes over (the world's or a copy), and look for a pre-production check of a running system that closes over the world's ground. Starting with the SDLC map's o7, o9 and o13.
+breaks: |
+  The Observed field of the pull statement in software, which says "not observed" before production whatever the checks show; the State column of each reading on method/make-an-act-map.md (DDD-dec-133); and #82's check of a finished map by the four states.
+credits: |
+  The four state names and the name "specification fidelity" for the split are pjarnhus's (DDD-address-11).
+owner: none
+changed: 2026-12-11, the four states at each act session (G1; DDD-dec-133)
+notes: |
+  New on 2026-12-11. Ruled by Emil on 2026-11-21 in the planning project: R-3 as issue #91
+  states it ("In software we can only ever observe the system in production. Everything before
+  that is only ever expected, because we control the input."), and filed at G1 on 2026-12-11
+  ("agreed on all proposed - mark them as accepted"), proposal P-c with Q-2, Q-3 and Q-4
+  answered as recommended.
+
+  Weakest point, kept: R-3's reason, "because we control the input", is narrower than the line
+  it draws. A replay is input we did not choose and stays on the expected side; a batch job on
+  fixed input is chosen input in production too. The claim widens the reason to whose ground.
+  Claude's unruled line of the trial, "who chooses the input", is replaced by it (Claude
+  correcting Claude, recorded in the session's proposals).
+
+  Rests on production-as-ground.md §1 and §4 (reported, partially), which rejects "you cannot
+  know whether it works before production". This says the narrower thing: you cannot observe it.
+  Upstream term:outcome (settled at v5.15.2): "the world renders outcomes, never verdicts".

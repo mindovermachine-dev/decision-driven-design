@@ -29,8 +29,8 @@ Written 2026-12-11 after the G1 ruling was recorded, before any file under `core
 
 | # | Prediction | Result |
 |---|---|---|
-| P-3.1 | `DDD-dec-133`, `DDD-address-17` and `-18` validate first time, and the validator's warnings stay at 7, since both claims carry a falsifier and each states one proposition | |
-| P-3.2 | The change under `method/` is additions only: `git diff --numstat` shows 0 deleted lines | |
-| P-3.3 | `DDD-address-11` changes only by appended notes: its statement, falsifier and credits are byte-identical | |
-| P-3.4 | Carried through "write code" (o5), the State column finds no reading of o5 that observes the running system: o5 decides on specified against expected, and on observations of artifacts | |
-| P-3.5 | The draughtsman's spare sheet needs a transfer act (P-d), and o10 to o12 in the acme data does not | |
+| P-3.1 | `DDD-dec-133`, `DDD-address-17` and `-18` validate first time, and the validator's warnings stay at 7, since both claims carry a falsifier and each states one proposition | **Missed, then fixed.** `DDD-address-18`'s first statement joined two limbs, and the validator warned (8). Its second limb moved to the region; 45 claims, 7 warnings, as before (43, 7) |
+| P-3.2 | The change under `method/` is additions only: `git diff --numstat` shows 0 deleted lines | Held. `git diff --numstat method/`: 132 added, 0 deleted |
+| P-3.3 | `DDD-address-11` changes only by appended notes: its statement, falsifier and credits are byte-identical | Held. 8 lines appended at the end of its notes, nothing else |
+| P-3.4 | Carried through "write code" (o5), the State column finds no reading of o5 that observes the running system: o5 decides on specified against expected, and on observations of artifacts | Held. No reading of o5 observes the running system; the only observation of the basket's behaviour is #103's telemetry, reaching o5 through the plan. Not foreseen: a possible transfer between o12 and o13 (finding for #95) |
+| P-3.5 | The draughtsman's spare sheet needs a transfer act (P-d), and o10 to o12 in the acme data does not | Held. The redrawing on the master is the transfer act; o10 to o12 is a fast-forward to the approved SHA |

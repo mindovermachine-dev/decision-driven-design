@@ -22,6 +22,22 @@ rest of the card. R-1 to R-10 below are Emil's rulings of 2026-11-20, quoted in 
 - **"Scope" after move 1 is always qualified**: "the map's scope" for move 1's, "the act's
   scope" for what an act acts on. Where a line below says "the scope", it means the map's scope.
 
+## Amended `[PROPOSED]`: the four states at each act
+
+**This section supersedes, where they differ, the lines it names below** (`DDD-dec-133`, ruled
+2026-12-11). Those lines stay as written, and so does the section above it. Every part of what it
+adds is `[PROPOSED]`, like the rest of the card. R-1 to R-3 below are Emil's rulings of
+2026-11-21, quoted in `DDD-dec-133`.
+
+- **Specification fidelity is applied at each act.** A-3's readings gain three columns, State,
+  About and Where, and the readings check gains two questions. See [The four states at each
+  act](#the-four-states-at-each-act).
+- **Move 1 may declare an environment axis**, where the map's acts read the same thing in more
+  than one place. See [Environments](#environments).
+- **In software, the running system is observed only in production.** Before production, a check
+  reads specified against expected. See the same two sections.
+- **The canon table** at the foot also holds `DDD-address-17` and `-18`, both projected.
+
 **Register: `[PROPOSED]`, every part of it.** The method is one thing: making an act map. It has
 four moves, and each is `[PROPOSED]`: written down, not ruled as tested. The moves and their order
 are Emil's ruling of 2026-11-19; that steps 2 to 10 are recorded on the acts and decisions is his
@@ -368,6 +384,82 @@ Move 2's exit check is then: group A filled, each field passing its check, the o
 the address, and the readings check run with every "missing" written as a finding. Move 3 traces
 every reading. A missing one ends at a finding at once.
 
+## The four states at each act
+
+`[PROPOSED]` (`DDD-dec-133`). Rests on R-1 and R-3, `DDD-address-11` (projected), and
+`DDD-address-18` (projected).
+
+**Specification fidelity** is the four-way split of `DDD-address-11`: specified, actual, observed
+and expected. The name is pjarnhus's, and so are the four state names (R-1). Applying it at each
+act means asking, for each reading, which state it is, about which thing, and from where.
+
+| Column | Holds | Passes when |
+|---|---|---|
+| **State** | Specified, observed or expected. One or more | Never actual. A reading tagged actual is a misreading: it is observed, and the row names who observed it |
+| **About** | The thing the state is of: the code, the running system, a holder's need | It names one thing |
+| **Where, to whom** | The environment it is read in, and who can read it there | The place is a position on a declared axis, or the row says no axis is declared |
+
+**One reading can be of two states.** Inside the act's scope, the thing as it stands is observed,
+and it also holds decisions stated nowhere else (Readings, rule 4), so it is specified too.
+
+**What each state means at an act.**
+
+- **Specified**: a decision in force over the thing.
+- **Expected**: the tolerance a holder holds. A test is a holder's expected, written down as an
+  assertion. "Expected" never means a prediction.
+- **Observed**: a verdict someone made about the thing. An artifact, such as the code, a schema or
+  a drawing, is observed wherever it is read: it is the complete outcome of earlier acts.
+- **Actual**: never read.
+
+**In software, the running system is observed only in production** (R-3; `DDD-address-18`). A
+check before production runs a holder's expected over a copy of the world. It reads specified
+against expected on the copy, and it is not an observation of the system. The line is whose ground
+the verdict closes over, the world's or a copy. Controlling the input is the commonest way the
+ground is a copy, and not the only one. A replay of recorded input before production narrows the
+gap and does not close it.
+
+| Check, as sorted in [`production-as-ground.md`](../applications/sdlc/production-as-ground.md) §4.1 | About | Before production |
+|---|---|---|
+| Static technical | The artifact | Observed |
+| Ground-dependent technical | The running system on real ground | Expected only. A replay or a load test narrows the gap |
+| User response | The running system and its holders | Expected only |
+
+**The readings check gains two questions.**
+
+1. **Does any reading observe the thing the act's decision is about?** Where none does, the act
+   decides on specified against expected alone. That is not a defect. It is the condition of
+   every act before production. Write it down, so the trace knows the act cannot have seen the
+   gap it may cause.
+2. **At an act that answers the acceptance relation: which act uses what this act accepts, and
+   is it the same thing?** Where it is not, the transfer between them is its own act. Place it
+   with its own readings: it can go wrong. A transfer that cannot turn out more than one way has
+   no determinable, so it is not an act (A-2).
+
+## Environments
+
+`[PROPOSED]` (`DDD-dec-133`). Rests on R-2, `DDD-address-17` (projected) and `DDD-org-04`
+(projected).
+
+**An environment is a position on a declared ground axis.** Its positions differ in which of the
+four states they make readable about the act's thing, and to whom (R-2). Two places that make the
+same states readable to the same holders are one environment, whatever they are called.
+
+**Declare it in move 1** when the map's acts read the same thing in more than one place. By the
+six questions it answers ground (what is read) and acceptance relation (a check in one place is
+feedback, and the same check in another is evidence). The SDLC data's surface read is such an axis
+([`sdlc.md`](../applications/sdlc/sdlc.md) §2).
+
+**Where environments appear.** They appear where a retry on the real thing is expensive, and thin
+out where a retry is cheap. That is `DDD-org-04`'s reversal cost, a tendency, not part of the
+definition. Confidentiality and regulation make environments too, which is why the definition
+keeps "and to whom".
+
+| Case | The real thing | Its environment | Retry on the real thing |
+|---|---|---|---|
+| A draughtsman's master drawing | The master sheet | A spare sheet, where a line is tried first | Expensive: an erased line marks the master |
+| A chair | The rail's blank | A trial joint on offcut wood | Impossible: a cut cannot be undone |
+| A classic release | Production | Test and staging | Expensive: hard to roll back |
+
 ## The pull statement
 
 `[PROPOSED]`. Filed by `DDD-dec-122` on step 1's card, and carried here verbatim by `DDD-dec-128`
@@ -511,6 +603,46 @@ the brief example on step 1's card, as written.
 - **The stop.** Four findings stand: two axes missing (tolerance, assurance), and two readings of
   o5 with no source on the map. With the findings of the example above, they are for the mapping
   of the SDLC (#95). Whether to stop is the principal's judgement.
+
+### Specification fidelity at o5
+
+`[PROPOSED]` (`DDD-dec-133`). The readings table above, with the three columns added. Its rows
+are not reworded.
+
+| # | Reading | State | About | Where, to whom |
+|---|---|---|---|---|
+| 1 | The reorder and basket code on `main` | Observed; specified (the decisions it holds) | The code | Trunk, to the occupant |
+| 2 | The plan on the issue | Specified | The change to make | Issue thread, to the occupant |
+| 3 | The stock invariant | Specified | The basket's behaviour | The What, outside the map's scope, to the occupant if the plan cites it |
+| 4 | The How decisions anchored to the What | Specified | The code | Trunk, to the occupant |
+| 5 | The tests and checks | Expected (holders' tolerance, written as assertions) | The basket's behaviour | Session branch, to the occupant. Missing a source |
+| 6 | The implementation-assurance level | Specified | The run | Session branch (the header o4 commits), to the occupant |
+| 7 | The language and its version | Observed (declared once) | The material | No place on the map. Missing a source |
+| 8 | The interfaces the basket offers | Observed; specified | The code | Trunk, to the occupant |
+
+**The two questions.**
+
+1. **No reading observes the running system.** o5 decides on specified against expected, and on
+   observations of the code. That is the condition of an act before production (R-3). The only
+   observation of the basket's behaviour on the map is #103's telemetry, in production, which
+   reaches o5 only through the plan.
+2. **o5 does not answer the acceptance relation**, so the second question is asked further on.
+   o10 approves a SHA on the candidate, and o12 fast-forwards `main` to that SHA. No squash
+   stands between them ([`sdlc.md`](../applications/sdlc/sdlc.md) §6), so what is accepted is
+   what lands, and there is no transfer act. Whether the deploy, o13, runs what was landed,
+   unchanged, the data does not say. **Finding** for #95: a possible transfer between o12 and
+   o13.
+
+**Where.** The data's surface read is the environment axis. A check on the session branch (o7) is
+feedback; the same check on the candidate (o9) is evidence. Both are before production, so both
+read specified against expected about the running system, and observe only the code.
+
+**The contrast: a draughtsman's spare sheet.** A draughtsman tries a line on a spare sheet before
+drawing it on the master. The spare sheet is an environment: it makes observed readable, about the
+trial line, to the draughtsman alone. About the master, the trial line is only expected. Then the
+accepted thing is not the thing used. The line on the spare sheet never lands; it is drawn again
+on the master. That redrawing is the transfer, its own act, and it can go wrong: the hand can slip.
+In the acme shop, the fast-forward means no such act is needed between o10 and o12.
 
 ### The contrast: a carpenter carves a chair's back rail
 
