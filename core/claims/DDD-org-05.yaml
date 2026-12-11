@@ -1,0 +1,68 @@
+format: 1
+id: DDD-org-05
+kind: empirical
+statement: |
+  An organisation is fitted to its processes when every cut its scopes make through a process's tree is one the tree needs: a reading the tree requires that the holders of the scope it would otherwise stay in cannot supply. A cut the tree does not need is a handoff where the same people could have decided. Removing a cut the tree does not need shortens the process's flow time and raises no escapes. Removing a cut the tree needs raises the escapes its reason guards against. A reorganisation moves scopes and changes no tree, so it shortens flow only by removing a cut the tree does not need.
+status: projected
+region: |
+  Organisations whose processes are drawn as trees on an act map, with their scopes declared.
+
+  - An organisation, read here, is its set of scopes. A scope is a set of decisions
+    (DDD-address-12's region; the live card's "Two scopes"). A scope is not its holder: one person
+    may hold two (DDD-dec-114).
+  - A cut is a reading inside one tree whose reading act site and source act site sit in different
+    scopes. It is read over act sites, since a composite act has no holder. A handoff out and back
+    is two cuts, each asked for its reason. Trees are as DDD-dec-134 files them; where a cut falls,
+    the work changes hands (DDD-address-16's region), unless one person holds both scopes. A cut
+    between two scopes one person holds is still a cut, and is still asked for its reason.
+  - A role resolved per case, such as a locus owner, is not a scope. It resolves to the scope it
+    stands for in each case, and cuts are read per case.
+  - "Fitted" is a definition: whether an organisation is fitted is arithmetic, by checking each
+    cut against the reasons. The three predictions (removing a cut the tree does not need; removing
+    a cut it needs; a reorganisation) are the modelling claim, and only they carry the falsifier.
+    The predictions are about cuts between different holders, measured by flow time over the
+    process's tree and by escapes at its acts.
+
+  The reasons a cut has to be there are a starting list, not a closed one (2026-11-21, R-2). Each
+  is a reading the tree needs, and why the holders inside cannot supply it:
+
+  - A. Someone else's expectation: they do not bear the outcome.
+  - B. A choice between trees: they see only their own.
+  - C. A look from someone who holds none of the tree's decisions: assurance demands independence
+    from the holders, not only from the occupant. Independence from the occupant is met inside a
+    scope, by another holder, and justifies no cut.
+  - D. A thing several trees pull: a change to it escapes at every tree it did not consider
+    (DDD-address-03).
+  - E. Permission over ground another unit owns: what may be used from the source is the data
+    owner's decision (DDD-dec-116).
+
+  Candidates, untested, not on the list until a case shows a cut that needs one and that A to E
+  do not cover: regulation, confidentiality, scarce expertise, and load.
+credits: |
+  Conway's law (M. E. Conway, "How Do Committees Invent?", 1968) is the limiting case with the scopes fixed: the trees bend until their cuts fall where the scopes are, and the inverse Conway manoeuvre moves the scopes instead. Organising around the value stream is the limiting case with the trees fixed and no cut justified: one scope per tree, reasons A to E all absent. Lean is the limiting case with the map's scope fixed (DDD-dec-134).
+evidence: []
+falsifier: |
+  A cut that no reason on the list justifies, whose removal, with the trees unchanged, lengthens the process's flow time or raises its escapes; or a cut a listed reason justifies, whose removal, with the trees unchanged, raises no escape of the kind that reason guards against; or a reorganisation that moves no unjustified cut and still shortens the flow time of the processes it touches, with occupants and tools held fixed.
+breaks: |
+  The reading of an organisation's shape from its processes. DDD-org-01 to -04 do not rest on it and survive.
+owner: none
+changed: 2026-12-10, organisation shape session (G1; DDD-dec-136)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-21 in the planning project: R-1 to R-3 as issue #96
+  states them (meta/sessions/2026-12-10-organisation-shape/rulings.md), and filed at G1 on
+  2026-12-10 with every recommendation of that session's proposals.md accepted (DDD-dec-136).
+  Session-authored: the statement, the predictions, the falsifier and the wording of the reasons
+  are Claude's proposals, ruled at G1.
+
+  The four reasons A to D come from one trial, on the framework's own data. On the acme lifecycle
+  (meta/sessions/2026-12-10-organisation-shape/probe.py) every cut takes A or B, by Claude's
+  judgement, and C and D have no instance. That holds by construction, since the list came from
+  this lifecycle, and is not evidence. A missing reason would make the claim's use remove a cut
+  that was needed; that is the claim's weakest point.
+
+  No record measures wait at a cut: the acme record has flow time end to end (DDD-dec-114), not
+  per crossing. Until one does, the predictions can be tested only before and after a change of
+  scopes, which is confounded by whatever else that change moves.
+
+  Open, UNVERIFIED — Emil review: whether a cut between two scopes one person holds changes hands.
+  DDD-address-16's notes carry the same question for the process view (#92, S-7).
