@@ -4,7 +4,7 @@
 reader: the How owner of a product, and whoever sets up its repository's workflows, dispatcher and gates
 act: run a product's changes from a released issue to production, dark, with every act recorded, and know which act each check, approval and cost belongs to
 pin: v5.15.2
-basis: [DDD-dec-138, DDD-dec-115, DDD-dec-114, DDD-dec-113, DDD-dec-108, DDD-dec-109, DDD-dec-110, DDD-dec-20, DDD-dec-52, DDD-dec-70, DDD-frame-01, DDD-frame-02, DDD-ground-06, DDD-address-01@projected, DDD-address-03@projected, DDD-address-05@projected, DDD-address-25@projected, DDD-address-26@projected]
+basis: [DDD-dec-115, DDD-dec-125, DDD-dec-114, DDD-dec-113, DDD-dec-108, DDD-dec-109, DDD-dec-110, DDD-dec-20, DDD-dec-52, DDD-dec-70, DDD-frame-01, DDD-frame-02, DDD-ground-06, DDD-address-01@projected, DDD-address-03@projected, DDD-address-05@projected, DDD-dec-138, DDD-address-25@projected, DDD-address-26@projected]
 status: current
 supersedes: 84aa466:applications/sdlc/sdlc.md
 -->
@@ -1008,7 +1008,7 @@ cited with its document.
 | O-6 | Closed. The implementation-assurance independence levels are *self* and *independent* (§5) | Closed |
 | O-7 | Closed. The issue closes at o13, with delivery recorded against the toggle | Closed |
 | O-8 | *(open)* **An act that accepts the realisation plan.** o1b plans the realisation on the issue, but no act accepts the plan before work starts: o2b reads it, and o10 accepts only the candidate, after the work. product-cli's issue sessions have one (product-cli ADR-0014 D5, mindovermachine-dev/product-cli#171, *Proposed* there): a run posts a plan and stops, and works only after the principal approves that plan comment on the issue. It is cheap judgment placed before the expensive acts (o5, o6 and o10; §14). *(proposed, not yet ruled)* A plan-acceptance act between o1b and o4, by the How owner or a holder of its grant, whose verdict is in o4's ground reading. **In the record** (§13): one occurrence per acceptance or refusal of a plan, at surface issue, the declared locus, and authority base map, as for o2b; `lc:after` names the o1b occurrence it accepts; `lc:readsIssuePosition` is the plan comment's position; the verdict is passed or refused; its wall time and human wait are recorded. o4's `lc:after` names it, and the bootstrap header carries the accepted plan's position. *(open)* Whether a model may occupy it, as `lc:ModelOccurrenceShape` forbids at o10. **In the meters** (§14, §18): its human wait is a new cost line. Its effect is read on the o5 ↔ o6 hotspot, as the How-class o6 per issue ("the realisation plan was incomplete") falling on issues whose plan was accepted. A refused plan is demand caught before o5. Placed after o2b, its wait falls inside flow time (o2b to o13); placed before o2b, it does not. It falls inside DORA's lead time (o4 to o13) in neither place. Its act id is assigned when it is ruled. o8 and o14 are retired and not reused (§3) | Emil |
-| O-9 | *(open)* **Reconciling product-cli's issue sessions with the SDLC.** product-cli specifies issue sessions on its own (product-cli ADR-0014, mindovermachine-dev/product-cli#171): a `claude` label by one hard-coded maintainer, plan approval on the issue, landing by a maintainer fast-forward under its ADR-0007, and a traceability record per session. The SDLC uses an allocation label checked against the identity map (o2b, o3; §9), `approve <head sha>` on the candidate (o10, o11), the gates App's fast-forward (o12), and a record per act occurrence (§13). Also different: there, the dispatched run writes the plan itself, so o1b is occupied after o2b and o3, where §5 plans before allocation. product-cli is the natural first adopter. product-cli either adopts the SDLC (its ADR-0014 superseded, or mapped onto the act map) or records its departures | Emil, then product-cli |
+| O-9 | *(ruled 2026-12-08: product-cli records its departures)* **Reconciling product-cli's issue sessions with the SDLC.** product-cli specifies issue sessions on its own (product-cli ADR-0014, mindovermachine-dev/product-cli#171): a `claude` label by one hard-coded maintainer, plan approval on the issue, landing by a maintainer fast-forward under its ADR-0007, and a traceability record per session. The SDLC uses an allocation label checked against the identity map (o2b, o3; §9), `approve <head sha>` on the candidate (o10, o11), the gates App's fast-forward (o12), and a record per act occurrence (§13). Also different: there, the dispatched run writes the plan itself, so o1b is occupied after o2b and o3, where §5 plans before allocation. product-cli is the natural first adopter. product-cli either adopts the SDLC (its ADR-0014 superseded, or mapped onto the act map) or records its departures. **Ruled:** it records its departures, and amends its ADR-0014 so that one approved plan may cover a chain of steps. Adopting the act map is taken up after step 5 of its order of work, when the tool is used on itself; until then the differences above stand as recorded departures | product-cli |
 | O-10 | *(open)* **Framing at locus ground or assurance.** o1 frames at locus What and o1h at locus How (`DDD-dec-138`). Framing at the other two loci has no act site, and its holder is not named | Emil |
 
 ---
@@ -1024,8 +1024,9 @@ cited with its document.
 - **A plan-acceptance act** (§19, O-8). The act itself is *(proposed, not yet ruled)*. Whether a
   model may occupy it is *(open)*. Ruling it would add an act between o1b and o4, a cost line in
   the meters, and a field in the bootstrap header.
-- **product-cli's issue sessions** (§19, O-9) *(open)*. Deciding it would either supersede or map
-  product-cli's ADR-0014 onto this act map, or record its departures.
+- **Whether product-cli adopts this act map** (§19, O-9). For now it records its departures. The
+  question comes back after step 5 of its order of work. Deciding it then would either supersede
+  its ADR-0014 or map it onto this act map.
 - **Two facts the record does not yet show** (§0, §12, §15). Whether identity filtering stops
   injection, and whether GitHub accepts the App's fast-forward, are untested. So is the
   dispatcher's placing of the issue number in the branch name, which the Action's docs do not
@@ -1066,7 +1067,7 @@ and the decision governs it.
 | §16 Owed and own-ground | Round 22: "Adopt (Recommended)" (option text: "Bugs (owed) and debt (own-ground) enter the SDLC directly, ordered by How, answered for by DORA; When sees only cadence"); the classifier: "What owner (Recommended)"; Round 20's guard |
 | §17 Telemetry | Rounds 16 and 17; the H-9 pattern, `DDD-dec-60`, now `DDD-dec-70` |
 | §18 DORA keys | Round 20: "the DORA metrics are what the How needs in order to prove that it is doing its job"; upstream `core/05` §5 (answerability: "the obligation to produce the chain"); Round 29 (the forecast's spread: "the better the how performs the smaller the different between worst and best will be"); Round 27 and `DDD-dec-114` P-14 (flow time) |
-| §19 Open items | O-3: Round 2; O-4: Round 28 R5 and Round 30; O-5: Round 28 R1; O-6: Round 28 R3; O-7: Round 28 R6; O-8 and O-9: Round 31 (open items only; nothing ruled; `DDD-dec-115` not amended) |
+| §19 Open items | O-3: Round 2; O-4: Round 28 R5 and Round 30; O-5: Round 28 R1; O-6: Round 28 R3; O-7: Round 28 R6; O-8 and O-9: Round 31 (open items only; nothing ruled; `DDD-dec-115` not amended); O-9 ruled on 2026-12-08, `DDD-dec-125` R-7 |
 
 Reformatted in place on 2026-11-10 by `meta/sessions/2026-11-09-applications-for-readers-redo/`
 (`DDD-dec-94`, `DDD-dec-95`). The text it replaces is `84aa466:applications/sdlc/sdlc.md`.
