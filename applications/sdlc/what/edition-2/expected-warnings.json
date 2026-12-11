@@ -1,6 +1,14 @@
 {
  "../examples/acme-shop.ttl": [
   [
+   "Integrations (§4.3), I-1: an entity a command targets is kept in a data store, directly or through its context (not specified).",
+   "01M610JNAMCAGMKBDKSY0GQ0S1"
+  ],
+  [
+   "Integrations (§4.3), I-2: a View is kept in a data store (not specified).",
+   "01M610JNAMFTV81M9FR1TXEN03"
+  ],
+  [
    "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
    "01M610JNAMGQQ2DJENWGA6MWCK"
   ],
@@ -82,6 +90,14 @@
   ]
  ],
  "../examples/acme-shop-4.ttl": [
+  [
+   "Integrations (§4.3), I-1: an entity a command targets is kept in a data store, directly or through its context (not specified).",
+   "01M610JNAMCAGMKBDKSY0GQ0S1"
+  ],
+  [
+   "Integrations (§4.3), I-2: a View is kept in a data store (not specified).",
+   "01M610JNAMFTV81M9FR1TXEN03"
+  ],
   [
    "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
    "01M610JNAMGQQ2DJENWGA6MWCK"
@@ -165,6 +181,14 @@
  ],
  "../examples/acme-shop-5.ttl": [
   [
+   "Integrations (§4.3), I-1: an entity a command targets is kept in a data store, directly or through its context (not specified).",
+   "01M610JNAMCAGMKBDKSY0GQ0S1"
+  ],
+  [
+   "Integrations (§4.3), I-2: a View is kept in a data store (not specified).",
+   "01M610JNAMFTV81M9FR1TXEN03"
+  ],
+  [
    "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
    "01M610JNAMGQQ2DJENWGA6MWCK"
   ],
@@ -226,6 +250,24 @@
   ]
  ],
  "fixtures/acme-shop-5-in-edition-2.ttl": [
+  [
+   "Integrations (§4.3), I-1: an entity a command targets is kept in a data store, directly or through its context (not specified).",
+   "01M610JNAMCAGMKBDKSY0GQ0S1"
+  ],
+  [
+   "Integrations (§4.3), I-2: a View is kept in a data store (not specified).",
+   "01M610JNAMFTV81M9FR1TXEN03"
+  ],
+  [
+   "Rule 1 (§7.3), P2: an invariant names at least one scenario that rejects by it; its statement is for people.",
+   "01M610JNAMBF0DD4V6Y2W1XFC7"
+  ],
+  [
+   "Rule 1 (§7.3), P2: an invariant names at least one scenario that rejects by it; its statement is for people.",
+   "01M610JNAMRDJE9PM59PYRRD3J"
+  ]
+ ],
+ "fixtures/acme-shop-5-in-edition-2.ttl + fixtures/integrations.ttl": [
   [
    "Rule 1 (§7.3), P2: an invariant names at least one scenario that rejects by it; its statement is for people.",
    "01M610JNAMBF0DD4V6Y2W1XFC7"

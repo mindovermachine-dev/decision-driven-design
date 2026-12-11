@@ -1,0 +1,32 @@
+# FIXTURE, not a What-version. The integration elements of issue #135 (DDD-dec-143; what.md §4.3),
+# added to fixtures/acme-shop-5-in-edition-2.ttl. check.py merges the two files as one graph; this
+# file holds only the additions. The ULIDs are a fixture's, minted by hand.
+#
+#   - "order events": a data store within shop-api; the Ordering context's events are kept in it;
+#   - "order summaries": a data store within shop-api; the View "Order summary" is kept in it;
+#   - "payment service": an outside provider's service, with its published contract at an edition;
+#     Refund order calls it (an outward act), and its scenario "refund beyond what was paid"
+#     shows the command (I-5 as edition 2 can state it).
+#
+# Each act's integrations are then derived (P-3): Place order and Refund order write "order
+# events"; Refund order acts on "payment service"; the Projector "Order summary" reads "order
+# events" and writes "order summaries"; the step "Order detail" reads "order summaries".
+@prefix sdlc: <https://decision-driven-design.dk/ns/sdlc#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix w:    <https://acme.example/products/shop/what/> .
+
+w:01M6F7N7EGRAT10NS0000000A1 a sdlc:Integration ; sdlc:within w:01M610JNAMV23W7Y9YQKZPJ4ZA ; rdfs:label "order events" ;
+    sdlc:integrationKind sdlc:integrationKindDataStore ;
+    sdlc:purpose "The retained record of the Ordering context: every event, only ever added to." .
+w:01M6F7N7EGRAT10NS0000000A2 a sdlc:Integration ; sdlc:within w:01M610JNAMV23W7Y9YQKZPJ4ZA ; rdfs:label "order summaries" ;
+    sdlc:integrationKind sdlc:integrationKindDataStore ;
+    sdlc:purpose "Where the order summaries customers read are kept; rebuilt from the order events." .
+w:01M6F7N7EGRAT10NS0000000A3 a sdlc:Integration ; sdlc:within w:01M610JNAMV23W7Y9YQKZPJ4ZA ; rdfs:label "payment service" ;
+    sdlc:integrationKind sdlc:integrationKindService ;
+    sdlc:provider "a payment service provider" ;
+    sdlc:contract "PSP-API@3@https://payments.example/contracts/psp-api" ;
+    sdlc:purpose "Gives a customer's money back when a refund is accepted." .
+
+w:01M610JNAMH5Y3FP9BFRZJ6QSS sdlc:keptIn w:01M6F7N7EGRAT10NS0000000A1 .
+w:01M610JNAMFTV81M9FR1TXEN03 sdlc:keptIn w:01M6F7N7EGRAT10NS0000000A2 .
+w:01M610JNAMC74SDA3DVDE332WB sdlc:calls w:01M6F7N7EGRAT10NS0000000A3 .

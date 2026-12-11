@@ -4,7 +4,7 @@
 reader: architects, developers and product owners specifying a software product, and the people and agents who build or check software against that specification
 act: write a product's What, change it by decision, and hand it to the people and agents who realise it and check against it
 pin: v5.15.2
-basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125, DDD-dec-131]
+basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125, DDD-dec-131, DDD-dec-143]
 status: current
 supersedes: 84aa466:applications/sdlc/what.md
 -->
@@ -90,6 +90,8 @@ Each line is a rule this document applies. The decision behind each is in "Where
   `acme-shop-5.ttl`.
 - Rule 1: nothing is in the What that is not specified with properties (§7.3). It enters
   edition 2 as warnings.
+- The What names the integrations each act uses, data stores included. It declares them, and the
+  How binds them; an integration is never part of an act's address (§4.3).
 
 ---
 
@@ -568,7 +570,9 @@ masquerading as a mechanical projection is the dishonesty the [primitive] exists
 **Demands are located, not listed.** A demand is within the element it scopes:
 - the product, for product-wide demands such as a residency rule binding every system;
 - a system;
-- a flow, a step, a Decider or a Projector.
+- a flow, a step, a Decider or a Projector;
+- an integration (§4.3), for a demand on a store or a service. A demand over every data store is
+  located at the product and reaches each data-store integration by its kind.
 
 The source said the second kind "binds to the **How**". Here, the How's contract anchors to the
 demand, and the What holds only the demand.
@@ -705,6 +709,76 @@ anchored to the interaction or the content key. Coverage of those bindings is ho
 
 The What states the pairs. The How states the bindings and their gaps. Neither holds the other's
 part.
+
+### 4.3 The What declares its integrations
+
+`[PROPOSED]` until the pull request of issue #135 lands. Edition 2 carries the vocabulary.
+
+"We need to have the integrations that a given act in the act map is using or going to use.
+Without it we cant build the solution from the specification. And the data store is considered an
+integration" (Emil, 2026-12-10).
+
+An **integration** (`sdlc:Integration`) is something outside the product's own code that an act
+reads ground through, keeps state in, or acts on. It has one kind:
+
+| Kind | Is | Example |
+|---|---|---|
+| `data-store` | where state is kept at rest | the store the Ordering context's events are kept in |
+| `service` | another system's service, reached through its published contract | a payment provider's refund API |
+
+A further kind is added by decision when a case needs it.
+
+**Declared here, bound in the How.** The What declares an integration as it declares a platform or
+a design system (§4.1). Binding it to a deployed resource, such as a named database in a region,
+is a How binding anchored to the integration. The What may name the technology where the
+specification needs it. It never names the deployed resource.
+
+**Never in the address.** An integration is part of the arrangement: a ground channel, or the
+place where the record is kept. It is never an axis of an act's address. On the map it is a lens:
+filter by an integration to see every act that uses it, and so the fan-out of changing it.
+
+**Declared once, on the thing.** Each act's integrations are read from the What, not written per
+act:
+
+| Declared | On | Means |
+|---|---|---|
+| `sdlc:keptIn` | a bounded context or an entity | the data store its events are kept in. An entity's overrides its context's |
+| `sdlc:keptIn` | a View | the data store the View is kept in |
+| `sdlc:sourcedFrom` | a ground-sourced bounded context | the integrations its ground arrives through |
+| `sdlc:calls` | a command | a service the command acts on: an outward act. The only use written on an act, because nothing else implies it |
+
+From these, each act site's integrations are derived. A command writes to the store of the entity
+it targets, and acts on each service it calls. The Decider reads from the store or source of each
+field it reads. A Projector reads the stores of the events it folds, and writes its View's store.
+A View read at a step or by a trigger is read from its store.
+
+**Its properties.** Within a system, or within the product when several systems' acts use it. A
+**provider**: absent when the system it is within provides it; otherwise a system of the product,
+or a string naming an outside owner. An integration with an outside provider names its
+**contract**: the provider's published wire contract at an edition, as a `dpp/1` reference. A
+**technology**, only where the specification needs it.
+
+**"Going to use" is not stored.** Everything the What declares is what the solution is to use.
+Whether an integration is in use is the How's report: a binding exists, and a reporter finds the
+resource. Like every verdict, it is computed, never stored. A store a reporter finds that no
+binding ties to a declared integration is a candidate escape. A move from one store to another is
+a What change: the new integration succeeds the old.
+
+**What it is not.** Admission and permission for another unit's ground stay with the
+specification-feasibility work. An integration supplies the channel a ground-sourced context
+arrives through; whether the context is admitted for a system, and which fields its owner permits,
+is decided there.
+
+**The checks.** All are warnings.
+
+| # | Check | Says |
+|---|---|---|
+| I-1 | An entity a command targets is kept in a data store, directly or through its context | "not specified" |
+| I-2 | A View is kept in a data store | "not specified" |
+| I-3 | Something is kept in, sourced from, or calls each integration | "idle" |
+| I-4 | An integration with an outside provider carries its contract | the published-contract condition of loose coupling |
+| I-5 | A command that calls a service is shown by a scenario | the outward act is shown. That the scenario shows the unknown outcome waits for an outcome vocabulary |
+| I-6 | No context is sourced from an outside provider's data store | reading another unit's store directly is the hard coupling that feasibility refuses |
 
 ---
 
@@ -1012,7 +1086,7 @@ merged.
 |---|---|
 | §1.1 | `DDD-dec-41`; `DDD-dec-42` (declared ground) |
 | §1.2 | How: `DDD-dec-55`…. Delivery, work units, Two Pillars: `DDD-dec-42`; the gate is Writ: `DDD-dec-54`. Data conformance: `DDD-dec-44`. Force: `DDD-dec-46`, `DDD-dec-47`, set aside for its own pull request (move Round 1, Q-4), now `authority.md` (`DDD-dec-85`, `DDD-dec-86`). Catalogues: `DDD-dec-57`. `pf:` ends: move Round 1, Q-3 |
-| §1.3 | In order: `DDD-dec-41`, `-42`; `-42`, `-55`; `-43`; `-44`, `-57`; `-45`; `-44`, `-46`; `-49`, `-52`; `-51`; `-63`; move Round 1, Q-1, Q-3, Q-5; `DDD-dec-113`; `DDD-dec-131` |
+| §1.3 | In order: `DDD-dec-41`, `-42`; `-42`, `-55`; `-43`; `-44`, `-57`; `-45`; `-44`, `-46`; `-49`, `-52`; `-51`; `-63`; move Round 1, Q-1, Q-3, Q-5; `DDD-dec-113`; `DDD-dec-131`; `DDD-dec-143` |
 | §2.1 | `DDD-dec-42`, `DDD-dec-43`. Anchoring a creating decision: move Round 6, `DDD-dec-63` §8, applying `DDD-dec-55` (How ruling 1) |
 | §2.2 | `DDD-dec-63`. Containment: `DDD-dec-64` P-2. What is an element: `DDD-dec-64` P-3; bindings anchor: `DDD-dec-57` |
 | §2.3 | `DDD-dec-63` §6; the canonical form: `DDD-dec-73` (Round 3), superseding `DDD-dec-63`. Ontology not hashed: `DDD-dec-113` E-1. Second implementation: successor item M-12 (`DDD-dec-73`). Varve's reproduction: `DDD-dec-113` E-3 |
@@ -1026,10 +1100,11 @@ merged.
 | §3.3 | PF v1.11.0 §3.3 (signature: Q-1; subject: Q-5); PF §3.3 (scenarios; pure core, PF §4.2) |
 | §3.4 | PF §3.4, PF v1.11.0 §3.4 (Q-5). The checks in `shapes.ttl`: `DDD-dec-113` E-4 |
 | §3.5 | PF §3.5; title `DDD-dec-64` P-5. Oracle conformance was PF §6.3 |
-| §3.6 | PF §3.6; Kind 1 wiring how.md §4.2, H-9 |
+| §3.6 | PF §3.6; Kind 1 wiring how.md §4.2, H-9. Located at an integration: `DDD-dec-143`, Q-6 |
 | §3.7 | PF v1.11.0 §3.7, adopted by move Round 1, Q-1 and Q-5. Second authority: `DDD-dec-46`, `DDD-dec-47`. The checks in `shapes.ttl`: `DDD-dec-113` E-4 |
 | §4.1 | `DDD-dec-57`; `DDD-dec-64` P-4. `pf:` classes: Q-3 |
 | §4.2 | `DDD-dec-45`; content as How bindings `DDD-dec-57`; coverage `DDD-dec-58` |
+| §4.3 | `DDD-dec-143` (issue #135, G1 Q-1 to Q-8, all accepted); declared as targets are: `DDD-dec-57`; computed, never stored: `DDD-dec-49`, `DDD-dec-52`; contract and coupling: `DDD-dec-116` F-2; ground-sourced context and admission: `DDD-dec-116` F-8 to F-11. Claim: `DDD-address-33` (projected) |
 | §5 | `DDD-dec-44`, `DDD-dec-46`, `DDD-dec-43` |
 | §5.1 | `DDD-dec-64` P-7; force is the profile's (move Round 1, Q-4); the multi-scope rule: move Round 5; Writ's [D2]; genesis unscoped: `DDD-dec-46`; kind immutable: `DDD-dec-63` §3; PF §14.2. Recorded 2026-11-02: `authority.md` §3.1, §4.2, §9. Writ product definition, Draft 2, chapter 2 |
 | §5.2 | `DDD-dec-43`; PF §14, §14.2–§14.5 |

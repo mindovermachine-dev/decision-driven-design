@@ -1,0 +1,41 @@
+format: 1
+id: DDD-address-33
+kind: normative
+statement: |
+  A software solution can be built from its specification without the builder inferring its integrations only when, for every act, the integrations it reads through, keeps state in and acts on can be read from the specification; and a declared integration is part of the act's arrangement, never of its address.
+status: projected
+region: |
+  Every act of a software product's act map whose What is written in the sdlc vocabulary
+  (applications/sdlc/what.md §4.3): the acts its commands, Deciders, Projectors and Views take
+  part in.
+
+  - "Integration" is the What's term: a data store or another system's service (Emil, 2026-12-10:
+    "the data store is considered an integration").
+  - "Can be read" means declared once on the thing (where it is kept, where it is sourced from) or
+    on the command (what it calls), and derived per act. It does not require an authored list per
+    act (DDD-dec-143, Q-3).
+  - The second limb places the declaration in the arrangement (upstream term:arrangement: ground
+    channels, record), so moving an act's data to another store varies the arrangement at a fixed
+    address.
+evidence: []
+falsifier: |
+  On a case outside the framework's own data, builders given a What that raises none of the integration checks I-1 to I-6 still infer an integration an act uses, at a rate not lower than before the integrations were declared. Or two act sites at one address differ past tolerance because of the integration they use, not because one copy was stale or one channel failed.
+test: |
+  On the first case outside the framework's own data that writes integrations into its What: count, per act, the integrations its builders used that the What did not let them read, before and after the declarations; and look for act sites at one address whose outcomes differ by the integration alone.
+breaks: |
+  what.md §4.3 and edition 2's integration vocabulary and checks (DDD-dec-143); the reading that the What may declare arrangement members as it declares targets (DDD-dec-57).
+owner: none
+changed: 2026-12-10, the integrations-per-act session (G2; DDD-dec-143)
+notes: |
+  New on 2026-12-10. Emil's requirement of 2026-12-10 18:40 UTC (issue #135), proposal P-9, filed
+  on his G1 ruling the same day ("Accept all recommendations"), Q-8.
+
+  Two limbs, as ruled. The second rests on DDD-dec-135 Q-4 and DDD-address-13 (a place, and the
+  arrangement, are not the address), both on open pull requests (#128, #112) at filing and not
+  on this branch; so they are named here and not in a basis. If the validator's rule-1 limb
+  warning fires, the split is Emil's to rule (CLAUDE.md: do not clear a warning without a ruling).
+
+  It reads DDD-dec-116 F-3 ("implementers infer the rest") at the grain of integrations.
+
+  UNVERIFIED — Emil review: the statement's wording, and the reading of an integration as a
+  ground channel or the place of the record.

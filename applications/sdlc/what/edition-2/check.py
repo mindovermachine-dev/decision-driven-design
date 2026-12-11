@@ -23,7 +23,8 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SDLC = "https://decision-driven-design.dk/ns/sdlc#"
 GRAPHS = ["../examples/acme-shop.ttl", "../examples/acme-shop-4.ttl", "../examples/acme-shop-5.ttl",
-          "fixtures/acme-shop-5-in-edition-2.ttl"]
+          "fixtures/acme-shop-5-in-edition-2.ttl",
+          "fixtures/acme-shop-5-in-edition-2.ttl + fixtures/integrations.ttl"]   # #135, DDD-dec-143
 EXPECTED = os.path.join(HERE, "expected-warnings.json")
 failures, report = [], []
 
@@ -43,7 +44,11 @@ S = Namespace(SDLC)
 SH = Namespace("http://www.w3.org/ns/shacl#")
 onto = Graph().parse(os.path.join(HERE, "ontology.ttl"))
 shapes = Graph().parse(os.path.join(HERE, "shapes.ttl"))
-graphs = {name: Graph().parse(os.path.join(HERE, name)) for name in GRAPHS}
+def load(name):                 # "a + b" is one graph, merged from two files
+    g = Graph()
+    for part in name.split(" + "): g.parse(os.path.join(HERE, part))
+    return g
+graphs = {name: load(name) for name in GRAPHS}
 
 # ---- 1. closure
 defined = {s for s in onto.subjects() if isinstance(s, URIRef) and str(s).startswith(SDLC)}
@@ -150,6 +155,50 @@ for fn, expect in PLANTS:
     ok(not (v - base_v) and any(m.startswith(expect) for m, _ in new),
        f"plant {fn.__name__[6:]}: caught as a warning ({expect}…), no violation"
        + "".join(f"\n       new violation: {m} ({f})" for m, f in sorted(v - base_v))
+       + ("" if any(m.startswith(expect) for m, _ in new) else "".join(f"\n       new warning: {m} ({f})" for m, f in sorted(new)) or "\n       no new warning"))
+
+# ---- 3b. plants for the integrations (#135, DDD-dec-143; what.md §4.3), on the fixture with them
+FIXI_NAME = "fixtures/acme-shop-5-in-edition-2.ttl + fixtures/integrations.ttl"
+FIXI = graphs[FIXI_NAME]
+basei_v, basei_w = results[FIXI_NAME]
+EVENTS = URIRef(W + "01M6F7N7EGRAT10NS0000000A1")
+PAY = URIRef(W + "01M6F7N7EGRAT10NS0000000A3")
+def plant_i_no_kind(g):         # P-2: an integration with no kind
+    g.remove((EVENTS, S.integrationKind, None))
+def plant_i1(g):                # I-1: the context's store removed
+    g.remove((None, S.keptIn, EVENTS))
+def plant_i2(g):                # I-2: the View's store removed
+    g.remove((URIRef(W + "01M610JNAMFTV81M9FR1TXEN03"), S.keptIn, None))
+def plant_i3(g):                # I-3: an integration nothing uses
+    n = URIRef(W + "01M6F7N7EGRAT10NS0000000A9")
+    g.add((n, RDF.type, S.Integration)); g.add((n, S.within, first(S.System)))
+    g.add((n, RDFS.label, Literal("x"))); g.add((n, S.integrationKind, S.integrationKindDataStore))
+def plant_i4(g):                # I-4: an outside provider with no contract
+    g.remove((PAY, S.contract, None))
+def plant_i5(g):                # I-5: a command calls a service and no scenario shows it
+    refund = URIRef(W + "01M610JNAMC74SDA3DVDE332WB")
+    for sc in list(g.subjects(RDF.type, S.Scenario)):
+        if any(g.value(w, S.command) == refund for w in g.objects(sc, S["when"])):
+            g.remove((sc, None, None))
+def plant_i6(g):                # I-6: a context sourced from an outside provider's data store
+    g.remove((PAY, S.integrationKind, None)); g.add((PAY, S.integrationKind, S.integrationKindDataStore))
+    g.remove((URIRef(W + "01M610JNAMC74SDA3DVDE332WB"), S.calls, PAY))
+    g.add((URIRef(W + "01M610JNAMH5Y3FP9BFRZJ6QSS"), S.sourcedFrom, PAY))
+def plant_i_store_kind(g):      # P-3: a thing kept in a service
+    g.remove((URIRef(W + "01M610JNAMFTV81M9FR1TXEN03"), S.keptIn, None))
+    g.add((URIRef(W + "01M610JNAMFTV81M9FR1TXEN03"), S.keptIn, PAY))
+IPLANTS = [(plant_i_no_kind, "Integrations (§4.3), P-2: an integration has exactly one declared kind"),
+           (plant_i1, "Integrations (§4.3), I-1:"), (plant_i2, "Integrations (§4.3), I-2:"),
+           (plant_i3, "Integrations (§4.3), I-3:"), (plant_i4, "Integrations (§4.3), I-4:"),
+           (plant_i5, "Integrations (§4.3), I-5:"), (plant_i6, "Integrations (§4.3), I-6:"),
+           (plant_i_store_kind, "Integrations (§4.3), P-3: what a thing is kept in is a data store")]
+for fn, expect in IPLANTS:
+    g = Graph(); g += FIXI; fn(g)
+    v, w = validate(g)
+    new = w - basei_w
+    ok(not (v - basei_v) and any(m.startswith(expect) for m, _ in new),
+       f"plant {fn.__name__[6:]}: caught as a warning ({expect}…), no violation"
+       + "".join(f"\n       new violation: {m} ({f})" for m, f in sorted(v - basei_v))
        + ("" if any(m.startswith(expect) for m, _ in new) else "".join(f"\n       new warning: {m} ({f})" for m, f in sorted(new)) or "\n       no new warning"))
 
 # ---- 4. scramble (R-8)
