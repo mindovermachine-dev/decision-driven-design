@@ -1,0 +1,26 @@
+format: 1
+id: DDD-address-15
+kind: conceptual
+statement: |
+  Where the constraints that match an act-site intersect to an empty tolerance on some dimension, the act-site carries a conflict, and the conflict is a pull (DDD-address-09) whose trace stops at the owners of the conflicting constraints.
+status: projected
+region: |
+  Wherever DDD-address-14 applies. An empty intersection means two or more outcomes on one
+  dimension that cannot all hold together, inside the map's declared scope: DDD-address-09's
+  case. The conflict is found before any occupant acts, by computation over declared values. It
+  is settled only by a decision of one of the owners: a supersession of a constraint, or of the
+  act's own tolerance by its principal (DDD-address-14), never by a set loosening another.
+evidence: []
+falsifier: |
+  An empty intersection that is settled by a choice inside the scope, with no trace leaving it and no owner of a conflicting constraint deciding; or a conflict that can only be settled by loosening one dimension of the act to meet another, which makes it a trade-off and not a constriction (the issue's third falsifier).
+test: |
+  On the first product-in-use map with two sets whose constraints meet on one dimension, compute the readout and check that every empty intersection is reported as a pull with its owners named, and that each was settled by one of those owners. None exists at filing (F-1).
+breaks: |
+  The readout's "conflict" class in P7; #102's ruling 7, which assumes constriction composes; the placement of conflicts in the method.
+owner: none
+changed: 2026-12-10, constraint sets session (G1; DDD-dec-132)
+notes: |
+  New on 2026-12-10. Ruled by Emil at G1 of #102 ("Accept all recommendations", 18:20 UTC): P5
+  (meta/sessions/2026-12-10-constraint-sets/rulings.md).
+
+  Projected, not reported: no map in the repository has two sets on one dimension.
