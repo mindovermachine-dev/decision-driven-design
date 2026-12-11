@@ -651,6 +651,56 @@ sdlc:Rule1OpenQuestionShape a sh:NodeShape ;
     sh:message "Rule 1 (§7.3), Q-1: intent is an open question. Record it as an [OPEN] record anchored to this element, not in the graph." ] ;
   sh:property [ sh:path sdlc:emphasis ; sh:maxCount 0 ; sh:severity sh:Warning ;
     sh:message "Rule 1 (§7.3), Q-1: emphasis is an open question. Record it as an [OPEN] record anchored to this element, not in the graph." ] .
+
+#  P2 row 1 (DDD-dec-132): a quality demand is typed by dimension, comparator and value.
+
+sdlc:Rule1QualityDemandTypedShape a sh:NodeShape ;
+  sh:targetClass sdlc:QualityDemand ; sh:severity sh:Warning ;
+  sh:property [ sh:path sdlc:onDimension ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:Dimension ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2 row 1: a quality demand names one dimension; its statement is for people." ] ;
+  sh:property [ sh:path sdlc:comparator ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sdlc:Comparator ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator." ] ;
+  sh:property [ sh:path sdlc:demandValue ; sh:minCount 1 ; sh:nodeKind sh:Literal ; sh:severity sh:Warning ;
+    sh:message "Rule 1 (§7.3), P2 row 1: a quality demand states its value." ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Rule 1 (§7.3), P2 row 1: the comparator agrees with the dimension's tighter direction (lower: at most; higher: at least; fewer: within; more: includes)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        $this sdlc:onDimension ?d ; sdlc:comparator ?c . ?d sdlc:tighter ?t .
+        FILTER (!( (?t = sdlc:tighterLower && ?c = sdlc:comparatorAtMost) || (?t = sdlc:tighterHigher && ?c = sdlc:comparatorAtLeast)
+                || (?t = sdlc:tighterFewer && ?c = sdlc:comparatorWithin) || (?t = sdlc:tighterMore && ?c = sdlc:comparatorIncludes) ))
+      }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Rule 1 (§7.3), P2 row 1: a demand on a quantity has one xsd:decimal value, in the dimension's unit." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+      SELECT $this WHERE {
+        $this sdlc:onDimension ?d . ?d sdlc:quantityKind ?q .
+        { $this sdlc:demandValue ?v . FILTER (datatype(?v) != xsd:decimal) }
+        UNION { $this sdlc:demandValue ?v1 , ?v2 . FILTER (?v1 != ?v2) }
+      }""" ] ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Rule 1 (§7.3), #102 Q-3: a demand's kind agrees with its dimension (runtime bound: measured; architectural constraint: inspected)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this WHERE {
+        $this sdlc:onDimension ?d . ?d sdlc:checkedBy ?m .
+        FILTER ( (EXISTS { $this a sdlc:RuntimeBound } && ?m != sdlc:checkMeasured)
+              || (EXISTS { $this a sdlc:ArchitecturalConstraint } && ?m != sdlc:checkInspected) )
+      }""" ] .
+
+sdlc:Rule1JurisdictionValueShape a sh:NodeShape ;
+  sh:targetSubjectsOf sdlc:onDimension ; sh:severity sh:Warning ;
+  sh:sparql [ a sh:SPARQLConstraint ;
+    sh:message "Rule 1 (§7.3), P2 row 1: a data-store jurisdiction value is an ISO 3166-1 alpha-2 code (EU included)." ;
+    sh:select """
+      PREFIX sdlc: <https://decision-driven-design.dk/ns/sdlc#>
+      SELECT $this ?value WHERE {
+        $this sdlc:onDimension sdlc:dimensionDataStoreJurisdiction ; sdlc:demandValue ?value .
+        FILTER (!regex(str(?value), "^[A-Z]{2}$"))
+      }""" ] .
 #  rdfs:comment and sdlc:within are admitted on every kind. sdlc:WhatElement is abstract and
 #  has the identity shapes, not a closed one: closing it would admit every property.
 
@@ -659,6 +709,9 @@ sdlc:Rule1ClosedArchitecturalConstraintShape a sh:NodeShape ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
+  sh:property [ sh:path sdlc:comparator ] ;
+  sh:property [ sh:path sdlc:demandValue ] ;
+  sh:property [ sh:path sdlc:onDimension ] ;
   sh:property [ sh:path sdlc:refounds ] ;
   sh:property [ sh:path sdlc:statement ] ;
   sh:property [ sh:path sdlc:succeeds ] ;
@@ -898,7 +951,10 @@ sdlc:Rule1ClosedQualityDemandShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
   sh:property [ sh:path sdlc:bound ] ;
+  sh:property [ sh:path sdlc:comparator ] ;
+  sh:property [ sh:path sdlc:demandValue ] ;
   sh:property [ sh:path sdlc:measuredBy ] ;
+  sh:property [ sh:path sdlc:onDimension ] ;
   sh:property [ sh:path sdlc:refounds ] ;
   sh:property [ sh:path sdlc:statement ] ;
   sh:property [ sh:path sdlc:succeeds ] ;
@@ -935,7 +991,10 @@ sdlc:Rule1ClosedRuntimeBoundShape a sh:NodeShape ;
   sh:property [ sh:path rdfs:comment ] ;
   sh:property [ sh:path rdfs:label ] ;
   sh:property [ sh:path sdlc:bound ] ;
+  sh:property [ sh:path sdlc:comparator ] ;
+  sh:property [ sh:path sdlc:demandValue ] ;
   sh:property [ sh:path sdlc:measuredBy ] ;
+  sh:property [ sh:path sdlc:onDimension ] ;
   sh:property [ sh:path sdlc:refounds ] ;
   sh:property [ sh:path sdlc:statement ] ;
   sh:property [ sh:path sdlc:succeeds ] ;
@@ -1082,65 +1141,93 @@ sdlc:Rule1ClosedAIOShape a sh:NodeShape ;
   sh:targetClass sdlc:AIO ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedCardinalityShape a sh:NodeShape ;
   sh:targetClass sdlc:Cardinality ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
+
+sdlc:Rule1ClosedCheckModeShape a sh:NodeShape ;
+  sh:targetClass sdlc:CheckMode ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
+
+sdlc:Rule1ClosedComparatorShape a sh:NodeShape ;
+  sh:targetClass sdlc:Comparator ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedContentRoleShape a sh:NodeShape ;
   sh:targetClass sdlc:ContentRole ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedContextDimensionShape a sh:NodeShape ;
   sh:targetClass sdlc:ContextDimension ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
+
+sdlc:Rule1ClosedDimensionShape a sh:NodeShape ;
+  sh:targetClass sdlc:Dimension ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
+  sh:property [ sh:path sdlc:checkedBy ] ;
+  sh:property [ sh:path sdlc:quantityKind ] ;
+  sh:property [ sh:path sdlc:tighter ] ;
+  sh:property [ sh:path sdlc:unit ] ;
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedInteractionClassShape a sh:NodeShape ;
   sh:targetClass sdlc:InteractionClass ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedNatureShape a sh:NodeShape ;
   sh:targetClass sdlc:Nature ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedScopeOperatorShape a sh:NodeShape ;
   sh:targetClass sdlc:ScopeOperator ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedStateShape a sh:NodeShape ;
   sh:targetClass sdlc:State ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedSystemKindShape a sh:NodeShape ;
   sh:targetClass sdlc:SystemKind ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedTargetKindShape a sh:NodeShape ;
   sh:targetClass sdlc:TargetKind ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
+
+sdlc:Rule1ClosedTightnessShape a sh:NodeShape ;
+  sh:targetClass sdlc:Tightness ; sh:severity sh:Warning ;
+  sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+  sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 
 sdlc:Rule1ClosedTriggerSourceShape a sh:NodeShape ;
   sh:targetClass sdlc:TriggerSource ; sh:severity sh:Warning ;
   sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
   sh:property [ sh:path rdfs:label ] ; sh:property [ sh:path rdfs:comment ] ;
-  sh:message "Rule 1 (§7.3): an enumerated value carries only a label and a comment." .
+  sh:message "Rule 1 (§7.3): an enumerated value carries only a label, a comment and the properties its class declares." .
 

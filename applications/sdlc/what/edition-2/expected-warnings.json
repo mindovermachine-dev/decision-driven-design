@@ -1,6 +1,18 @@
 {
  "../examples/acme-shop.ttl": [
   [
+   "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand names one dimension; its statement is for people.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand states its value.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
    "Rule 1 (§7.3), P2: a content role is a declared value, not a string.",
    "01M610JNAM8Y7FS4CTRQQV5KR5"
   ],
@@ -71,6 +83,18 @@
  ],
  "../examples/acme-shop-4.ttl": [
   [
+   "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand names one dimension; its statement is for people.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand states its value.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
    "Rule 1 (§7.3), P2: a content role is a declared value, not a string.",
    "01M610JNAM8Y7FS4CTRQQV5KR5"
   ],
@@ -140,6 +164,18 @@
   ]
  ],
  "../examples/acme-shop-5.ttl": [
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand names one comparator.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand names one dimension; its statement is for people.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
+  [
+   "Rule 1 (§7.3), P2 row 1: a quality demand states its value.",
+   "01M610JNAMGQQ2DJENWGA6MWCK"
+  ],
   [
    "Rule 1 (§7.3), P2: a content role is a declared value, not a string.",
    "01M610JNAM8Y7FS4CTRQQV5KR5"

@@ -52,3 +52,18 @@ Ten planted defects are each caught as a warning, with no violation: an undeclar
 element, a third property on a binding, a value of the wrong type, a string enumeration, a
 non-BCP 47 locale, an oracle pin that is not a digest, `intent` in the graph, a meaning with no
 content key, a property on an enumerated value, and a fourth property on a scope key.
+
+## P2 row 1, after #102's G1 (operation 5), for G2
+
+Written from #102's `proposals.md` table and `DDD-dec-132` (PR #124, `a343df5`).
+
+| # | Finding, or choice made where no ruling fixed it | For G2 |
+|---|---|---|
+| F-21 | **The names are Claude's.** The link from a demand to its dimension is `sdlc:onDimension`, because edition 2's `sdlc:dimension` belongs to a context of use (`DDD-dec-132`, notes). The value is `sdlc:demandValue`. The comparators are `atMost`, `atLeast`, `within` and `includes`, one for each meaning of tighter. The check modes are `measured` and `inspected`. The proving dimensions are `sdlc:dimensionResponseTime` (QUDT `Time`, in `MilliSEC`, lower is tighter, measured) and `sdlc:dimensionDataStoreJurisdiction` (fewer is tighter, inspected, with ISO 3166-1 alpha-2 values, EU among them). `UNVERIFIED — Emil review` | Rule the names and the jurisdiction value form |
+| F-22 | **The residency demand is typed, and part of it is still text.** With "within" and "EU" it can be compared. But "personal data" (which stores it applies to) is an applicability predicate, and the What has none (#102, F-1). Under point 4 that part is an open question | Confirm it as an open question |
+| F-23 | **Constraint and constraint set are not written.** Both need an applicability predicate over act addresses, and no file in either repository encodes one. They also sit on the act side, which P4 leaves to its own audit. `DDD-dec-132` says #104's edition 2 writes them. This session could not do that without inventing a predicate encoding | Rule where the predicate encoding comes from |
+| F-24 | **`sdlc:bound` and `sdlc:measuredBy` stay required** on a runtime bound by edition 1's shapes, which are not demoted. Once `onDimension` carries the value, they are for people, like `statement`. Making them optional is a later edition's change | Confirm |
+| F-25 | **`sdlc:Dimension` is an enumeration class with properties.** Q-2 closes enumeration classes over label and comment only. Edition 2 also admits the properties whose domain is the class, which only `sdlc:Dimension` has | Confirm |
+
+Three examples now warn on residency, as R-6 foresaw. No example declares a response time, so
+`sdlc:dimensionResponseTime` is proved only by plants, not by data (#102, F-3).

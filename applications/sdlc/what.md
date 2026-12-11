@@ -4,7 +4,7 @@
 reader: architects, developers and product owners specifying a software product, and the people and agents who build or check software against that specification
 act: write a product's What, change it by decision, and hand it to the people and agents who realise it and check against it
 pin: v5.15.2
-basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-131]
+basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125, DDD-dec-131]
 status: current
 supersedes: 84aa466:applications/sdlc/what.md
 -->
@@ -15,7 +15,7 @@ write down a product's What (its domains, its systems, and the behaviour and scr
 change it by decision, and hand it to the people and agents who realise it, with an executable
 oracle they can be checked against.
 
-**How settled this is.** Decided throughout, except one point marked *(open)* in §3.2.2. The
+**How settled this is.** Decided throughout. The
 document was moved here from the Product Framework and rewritten against the rulings on the move.
 It was ratified when its pull request merged.
 
@@ -381,9 +381,10 @@ is a missing binding, which is debt on the How's coverage (how.md §8).
 not What elements: `trigger-action`, `single-select`, `multi-select`, `text-entry`,
 `numeric-entry`, `date-entry`, `display-value`, `display-collection`, `navigate` and `edit`.
 "Input AIOs derive their shape from the domain model": an input interaction enters a command
-payload field, whose type and allowed values come from the domain. *(open)* Whether an adopter
-may register AIOs, as the source allowed, is how.md §6's open question. Under this ontology a
-registered AIO would be a vocabulary change in this repository, not a What element.
+payload field, whose type and allowed values come from the domain. An adopter registers no AIO
+in edition 1, though the source allowed it: the base set is these ten. Under this ontology a
+registered AIO would be a vocabulary change in this repository, not a What element. Whether a
+later edition opens a route is how.md §6's open question.
 
 **The context of use is a declared model.** A system declares its contexts of use
 (`sdlc:ContextOfUse` elements, each a value of one dimension: platform, form factor, modality,
@@ -992,11 +993,11 @@ they were ruled: the multi-scope rule, and view fields among the kinds that carr
 
 ## Not settled yet
 
-- **Whether an adopter may register AIOs** (§3.2.2) *(open)*. The source allowed it. Under this
-  ontology a registered AIO would be a vocabulary change in this repository, not a What element.
-  It is the same question as how.md's open question on adopters registering What kinds. Deciding
-  it yes would add a registration route for vocabulary; deciding it no would close the base set
-  at ten.
+Nothing in this document is open.
+
+Whether an adopter may register AIOs (§3.2.2) was open until 2026-12-08. It is ruled no for
+edition 1, which closes the base set at ten. how.md's wider question, whether adopters may
+register What kinds at all, stays open there, and a later edition may answer it differently.
 
 ## Where this comes from
 
@@ -1019,7 +1020,7 @@ merged.
 | §3.1 | PF §3.1, §3.2.0 (datatypes). Every box says what it is: `DDD-dec-113` E-7. Context mapping direction: `DDD-dec-113` E-8. Data conformance: PF §13; `DDD-dec-44` |
 | §3.2, §3.2.0 | PF §3.2, §3.2.0. Trigger source and subject: move Round 1, Q-1 and Q-5; PF v1.11.0 §3.2.0. Slices and work units: PF §5 |
 | §3.2.1 | PF §3.2.1; offered to: Q-1, Q-5, PF v1.11.0 §3.2.1. Concrete controls: `DDD-dec-57`. The reification rule (PF §4.5) is not the What's: `DDD-dec-45` |
-| §3.2.2 | PF §3.2.2. The open point: how.md §6 |
+| §3.2.2 | PF §3.2.2. No adopter-registered AIO in edition 1: `DDD-dec-125` R-8. The wider question: how.md §6 |
 | §3.2.3 | PF §3.2.3. Criteria not re-minted: `DDD-dec-63` §4. Attestations: `DDD-dec-52`; held by the authority profile (move Round 1, Q-4) |
 | §3.2.4, §3.2.5 | PF §3.2.4, §3.2.5 |
 | §3.3 | PF v1.11.0 §3.3 (signature: Q-1; subject: Q-5); PF §3.3 (scenarios; pure core, PF §4.2) |

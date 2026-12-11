@@ -4,7 +4,7 @@
 reader: architects and developers who decide how a product's What is realised in code and deployments, and tool builders who implement the gate's side of it
 act: write a How decision of the right kind and anchor, ship decisions as a package, import them into a product, and say when a product's How is specified
 pin: v5.15.2
-basis: [DDD-dec-54, DDD-dec-55, DDD-dec-56, DDD-dec-57, DDD-dec-58, DDD-dec-59, DDD-dec-60, DDD-dec-61, DDD-dec-62, DDD-dec-119, DDD-dec-41, DDD-dec-42, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-63]
+basis: [DDD-dec-54, DDD-dec-55, DDD-dec-56, DDD-dec-57, DDD-dec-58, DDD-dec-59, DDD-dec-60, DDD-dec-61, DDD-dec-62, DDD-dec-119, DDD-dec-41, DDD-dec-42, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-63, DDD-dec-125]
 status: current
 supersedes: 84aa466:applications/sdlc/how.md
 -->
@@ -385,8 +385,9 @@ vocabulary editions.
 
 A package that needs a What kind the framework lacks, such as a new AIO like `range-select`,
 cannot ship it. A new kind is a change to the framework here. An instance of a new kind is a What
-element in the importer's product. Whether an adopter may register AIOs, as the Product
-Framework allowed, survives the move *(open)*.
+element in the importer's product. Whether an adopter may register What kinds, as the Product
+Framework allowed for AIOs, survives the move *(open)*. For AIOs in edition 1 it is ruled: an
+adopter registers none (what.md §3.2.2).
 
 ---
 
@@ -709,7 +710,8 @@ as a kind with reporter facts; principle is not a kind; coverage generalised acr
 ## Not settled yet
 
 - **Whether adopters may register What kinds** (§6, §13) *(open)*. The Product Framework let an
-  adopter register AIOs. Deciding it would say whether a product may extend the framework's kinds
+  adopter register AIOs. For AIOs in edition 1 that is ruled no (what.md §3.2.2); for any later
+  edition, and for every other kind, it is open. Deciding it would say whether a product may extend the framework's kinds
   locally, or only through a change to the framework.
 - **The ratchet semantics of a baseline** (§8.2) *(Claude's reading, not yet confirmed by Emil)*.
   The How assumed them before the authority profile was written. The profile now states

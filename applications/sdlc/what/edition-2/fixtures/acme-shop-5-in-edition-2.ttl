@@ -7,6 +7,9 @@
 #     live as [OPEN] records off the graph;
 #   - the state annotation references a new content key (role empty-message) for its meaning, and
 #     keeps sdlc:meaning for people (P2 row 4). The new key's ULID is a fixture's, minted by hand.
+#   - the residency constraint is typed (P2 row 1): data-store jurisdiction, within, "EU". Which
+#     stores it applies to ("personal data") stays in the statement: the What has no applicability
+#     predicate (#102, F-1);
 # Not changed: two invariants with no rejecting scenario still warn. That is a finding about the
 # example, not about the edition.
 # The acme-shop What at what@5 — the graph after SCN@1 (DDD-dec-113, E-5): product-cli's
@@ -145,4 +148,5 @@ w:01M610JNAM8Y7FS4CTRQQV5KR5 a sdlc:ContentKey ; sdlc:within w:01M610JNAM8K9PG65
 # ---- §3.6 a product-wide architectural constraint
 w:01M610JNAMGQQ2DJENWGA6MWCK a sdlc:ArchitecturalConstraint ; sdlc:within <https://acme.example/products/shop> ;
     rdfs:label "personal data resides in the EU" ;
-    sdlc:statement "Every store of personal data, in every deployment of every system, is in an EU-jurisdiction region." .
+    sdlc:statement "Every store of personal data, in every deployment of every system, is in an EU-jurisdiction region." ;
+    sdlc:onDimension sdlc:dimensionDataStoreJurisdiction ; sdlc:comparator sdlc:comparatorWithin ; sdlc:demandValue "EU" .

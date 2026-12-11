@@ -63,3 +63,18 @@ files, the examples, the vectors and the How examples are not touched.
 | P-4.5 | A conversion of `acme-shop-5.ttl` into edition 2's forms (a fixture, not a What-version) raises no warning at all except the invariant and quality-demand rows P2 leaves open, so the edition is satisfiable by a graph every reviewer would call correct (falsifier 3) | Held on the second run. On the first, closure caught `sdlc:references` on the state annotation: P2 row 4 adds a property the admitted list did not yet know. The builder then counted the rule-1 shapes' own paths. The fixture has two warnings, both invariants with no rejecting scenario (F-14). They are a finding about the example, not a row P2 leaves open, which the prediction said wrongly |
 | P-4.6 | The scramble test passes under edition 2 on all four graphs | Held, on all four graphs, with `sdlc:statement` and `sdlc:meaning` added to the scrambled set |
 | P-4.7 | `python3 scripts/ci.py` passes with the new gate | Held. `all gates passed`, with the new `what-e2` gate |
+
+## Operation 5 — P2 row 1: quality demands typed by dimension, comparator and value
+
+Written on 2026-12-10 after #102's G1 (`DDD-dec-132`, on PR #124 at `a343df5`) and before any
+file changes. It writes the dimension vocabulary of #102's `proposals.md` ("The dimension, as
+#104's edition 2 needs it") into `what/edition-2/`, as warnings. The link from a demand to its
+dimension cannot be `sdlc:dimension`, which edition 2 gives a context of use (`DDD-dec-132`,
+notes), so it is named `sdlc:onDimension`, for G2.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-5.1 | Each of the three examples gains warnings on its residency constraint (no dimension, comparator or value), and nothing else changes in their results. R-6's "the first to warn" then holds | Held. Each example gains exactly three warnings, all on the residency constraint (no dimension, no comparator, no value), and nothing else changes |
+| P-5.2 | The fixture, with the residency constraint typed (data-store jurisdiction, within, "EU"), gains no warning. Rule 1 still leaves "personal data" in the statement's text: which stores the demand applies to is an applicability predicate, and the What has none (#102, F-1) | Held. The fixture's two warnings are unchanged, and none is added. "Personal data" stays in the statement (F-22) |
+| P-5.3 | `sdlc:Constraint` and `sdlc:ConstraintSet` cannot be written in the What's vocabulary without an encoding of applicability predicates over act addresses, which no file in the repository has. They are proposed for G2, not written | Held. No file has an encoding of an applicability predicate over act addresses. `sdlc:Constraint` and `sdlc:ConstraintSet` are not written (F-23) |
+| P-5.4 | `python3 scripts/ci.py` passes, the planted defects grow by at least three (a demand without a dimension, a comparator against the dimension's direction, a kind that disagrees with the dimension's check), and each is caught as a warning | Held. Fourteen plants, four of them new, each caught as a warning. `ci.py`: `all gates passed` |
