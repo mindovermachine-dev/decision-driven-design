@@ -50,8 +50,8 @@ lc:Address a owl:Class ;
   dct:source "DDD-ground-06" .
 
 lc:surfaceRead a owl:ObjectProperty ;
-  rdfs:comment "Axis 1: the surface the act reads its ground from." ;
-  dct:source "rulings.md, the act map (axes accepted for now, Round 2)" .
+  rdfs:comment "Axis 1 until DDD-dec-138: the surface the act reads its ground from. Superseded: a surface is a place, and a place is part of the arrangement, not the address (DDD-dec-135 Q-4). An address no longer carries it (lc:AddressShape); the place is the lens lc:keptIn. Kept defined so that earlier records still read." ;
+  dct:source "rulings.md, the act map (axes accepted for now, Round 2); superseded by DDD-dec-138 P-b" .
 
 lc:changeLocus a owl:ObjectProperty ;
   rdfs:comment "Axis 2: the DDD-frame-01 coordinate the change moves, as declared on the issue." ;
@@ -61,7 +61,7 @@ lc:authorityRead a owl:ObjectProperty ;
   rdfs:comment "Axis 3: the authority the act reads." ;
   dct:source "rulings.md, the act map" .
 
-lc:Surface a owl:Class ; rdfs:comment "A value of the surface-read axis." ; dct:source "rulings.md, the act map" .
+lc:Surface a owl:Class ; rdfs:comment "A place where things are kept: issue thread, session branch, candidate, trunk, production. Part of the arrangement since DDD-dec-138 (the value of lc:keptIn), and no longer an axis of the address." ; dct:source "rulings.md, the act map" .
 lc:Locus a owl:Class ; rdfs:comment "A value of the change-locus axis: a DDD-frame-01 coordinate." ; dct:source "DDD-dec-114 P-8" .
 lc:Authority a owl:Class ; rdfs:comment "A value of the authority-read axis." ; dct:source "rulings.md, the act map" .
 
@@ -199,11 +199,15 @@ lc:wallSeconds a owl:DatatypeProperty ; rdfs:comment "Wall time of the occurrenc
 lc:humanWaitSeconds a owl:DatatypeProperty ; rdfs:comment "Time the occurrence's issue waited on a human before this occurrence could start." ; dct:source "DDD-dec-115 S-6" .
 lc:startedAt a owl:DatatypeProperty ; rdfs:comment "Wall-clock start: for measurement only, never the time index." ; dct:source "DDD-address-01" .
 lc:verdict a owl:ObjectProperty ; rdfs:comment "The occurrence's outcome." ; dct:source "DDD-dec-115 S-6" .
-lc:Verdict a owl:Class ; rdfs:comment "An occurrence's outcome." ; dct:source "DDD-dec-115 S-6" .
-lc:Passed a lc:Verdict ; rdfs:label "passed" ; dct:source "DDD-dec-115 S-6" .
-lc:Failed a lc:Verdict ; rdfs:label "failed" ; dct:source "DDD-dec-115 S-6" .
-lc:Refused a lc:Verdict ; rdfs:label "refused (by a gate or the dispatcher)" ; dct:source "DDD-dec-115 S-6" .
-lc:Done a lc:Verdict ; rdfs:label "done (an act with no pass/fail, e.g. a direction)" ; dct:source "DDD-dec-115 S-6" .
+lc:Verdict a owl:Class ; rdfs:comment "Deprecated name for lc:Outcome, kept so that earlier records still read: the class holds an occurrence's outcome, not a verdict (upstream term:outcome; DDD-dec-52). Every value is typed with both." ; dct:source "DDD-dec-115 S-6; renamed by DDD-dec-138 P-f" .
+lc:Outcome a owl:Class ; rdfs:comment "An occurrence's outcome as recorded: passed, failed, refused, done or unknown." ; dct:source "DDD-dec-138 P-f" .
+lc:Unknown a lc:Outcome , lc:Verdict ; rdfs:label "unknown (an act on an outside system whose answer did not come back)" ;
+  rdfs:comment "A value of the record, not of the outcome: the world rendered an outcome, and our reading of it is missing. Allowed only at an act whose lc:outward is true (DDD-address-20)." ;
+  dct:source "DDD-address-20; DDD-dec-138 P-f" .
+lc:Passed a lc:Outcome , lc:Verdict ; rdfs:label "passed" ; dct:source "DDD-dec-115 S-6" .
+lc:Failed a lc:Outcome , lc:Verdict ; rdfs:label "failed" ; dct:source "DDD-dec-115 S-6" .
+lc:Refused a lc:Outcome , lc:Verdict ; rdfs:label "refused (by a gate or the dispatcher)" ; dct:source "DDD-dec-115 S-6" .
+lc:Done a lc:Outcome , lc:Verdict ; rdfs:label "done (an act with no pass/fail, e.g. a direction)" ; dct:source "DDD-dec-115 S-6" .
 lc:suppliedLocus a owl:ObjectProperty ;
   rdfs:comment "For o6 only: the locus of the decision a direction supplied (What, How, or lc:CodeOnly), for the hotspot classes." ;
   dct:source "sdlc.md §14 (hotspot o5 ↔ o6)" .
@@ -332,3 +336,78 @@ lc:step a owl:ObjectProperty ; rdfs:comment "A step of a trace." ; dct:source "D
 lc:TraceStep a owl:Class ;
   rdfs:comment "A step of a trace: an act of the map, after the step whose state change is in its ground reading (lc:after; DDD-address-01)." ;
   dct:source "DDD-dec-118; DDD-address-01" .
+
+#########################  THE AXES AND LENSES OF DDD-dec-138  #########################
+#  The address answers five of DDD-frame-01's six questions and never the arrangement
+#  (DDD-address-13). DDD-dec-138 P-b: the thing acted on (task), the change locus (acceptance
+#  relation), the authority read, where the tolerance is stated (tolerance) and the declared
+#  implementation assurance (assurance). The place moves to a lens (lc:keptIn).
+
+lc:actsOn a owl:ObjectProperty ;
+  rdfs:comment "Axis: the thing the act acts on, inside its act's scope (DDD-dec-128 A-5; DDD-dec-135 Q-3)." ;
+  dct:source "DDD-dec-138 P-b" .
+lc:toleranceStated a owl:ObjectProperty ;
+  rdfs:comment "Axis: where the tolerance the act's change must meet is stated, as declared on the issue (2026-11-23 R-8)." ;
+  dct:source "DDD-dec-138 P-b" .
+lc:assuranceDeclared a owl:ObjectProperty ;
+  rdfs:comment "Axis: the implementation-assurance level declared on the issue, already in the dispatcher's header (sdlc.md §13)." ;
+  dct:source "DDD-dec-138 P-b" .
+lc:keptIn a owl:ObjectProperty ;
+  rdfs:comment "Lens, beside the address: the place the act's thing is kept. A place is part of the arrangement (DDD-dec-135 Q-4)." ;
+  dct:source "DDD-dec-138 P-b" .
+lc:outward a owl:DatatypeProperty ;
+  rdfs:comment "On an act: true when the act acts on a thing outside the map's scope (a call to another system), so its record may carry lc:Unknown (DDD-address-20)." ;
+  dct:source "DDD-address-20; DDD-dec-138 P-f" .
+lc:declaredReading a owl:DatatypeProperty ;
+  rdfs:comment "A reading of an act or composite act, declared before it is decomposed (DDD-dec-134 Q-2) or listed in its description (DDD-dec-128 A-3), as text. Readings the map also holds as dependencies are not repeated." ;
+  dct:source "DDD-dec-134 Q-2; DDD-dec-138 P-f" .
+
+lc:Thing a owl:Class ; rdfs:comment "A value of the thing-acted-on axis." ; dct:source "DDD-dec-138 P-b" .
+lc:Options a lc:Thing ; rdfs:label "the options in the pool" ; dct:source "DDD-dec-138 P-b" .
+lc:ReleaseForWork a lc:Thing ; rdfs:label "the release for work" ; dct:source "DDD-dec-138 P-b" .
+lc:Framing a lc:Thing ; rdfs:label "the framed issue: its locus, its kind and its tolerance declared" ; dct:source "DDD-dec-138 P-b" .
+lc:CutProposal a lc:Thing ; rdfs:label "a scope or assurance cut proposal" ; dct:source "DDD-dec-138 P-b" .
+lc:ClassificationVerdict a lc:Thing ; rdfs:label "the classification of a reported defect" ; dct:source "DDD-dec-138 P-b" .
+lc:OwnGroundIssue a lc:Thing ; rdfs:label "an own-ground issue" ; dct:source "DDD-dec-138 P-b" .
+lc:Plan a lc:Thing ; rdfs:label "the realisation plan" ; dct:source "#95 things by place" .
+lc:Allocation a lc:Thing ; rdfs:label "the allocation" ; dct:source "#95 things by place" .
+lc:DispatchedSession a lc:Thing ; rdfs:label "the dispatch: a session started" ; dct:source "#95 things by place" .
+lc:RunReport a lc:Thing ; rdfs:label "the run report, with the decisions made where the specification was silent" ; dct:source "#95 things by place; DDD-address-25" .
+lc:DirectionGiven a lc:Thing ; rdfs:label "a direction" ; dct:source "#95 things by place" .
+lc:ApprovalGiven a lc:Thing ; rdfs:label "the approval" ; dct:source "#95 things by place" .
+lc:Charter a lc:Thing ; rdfs:label "the charter: prompt, bootstrap and plan" ; dct:source "#95 things by place; DDD-dec-138 P-c" .
+lc:CodeAndDeclarations a lc:Thing ; rdfs:label "the code, the How decisions and the infrastructure declaration" ; dct:source "#95 things by place; 2026-11-21 R-3" .
+lc:FastCheckResult a lc:Thing ; rdfs:label "the fast-check result" ; dct:source "#95 things by place" .
+lc:ProposedSha a lc:Thing ; rdfs:label "the proposed SHA (ready/<N>)" ; dct:source "#95 things by place" .
+lc:GateResult a lc:Thing ; rdfs:label "the gate result" ; dct:source "#95 things by place" .
+lc:AgentReviewResult a lc:Thing ; rdfs:label "the agent review result" ; dct:source "#95 things by place" .
+lc:MainHead a lc:Thing ; rdfs:label "main's head" ; dct:source "#95 things by place" .
+lc:RunsOn a lc:Thing ; rdfs:label "what the product runs on" ; dct:source "#95 things by place; 2026-11-21 R-4" .
+lc:SeparateEnvironment a lc:Thing ; rdfs:label "the separate environment" ; dct:source "DDD-dec-138 P-e" .
+lc:IdleSlot a lc:Thing ; rdfs:label "the idle deployment slot" ; dct:source "2026-11-21 R-5; DDD-dec-138 P-c" .
+lc:SlotCheckResult a lc:Thing ; rdfs:label "the slot check result" ; dct:source "DDD-dec-138 P-c" .
+lc:WhatRuns a lc:Thing ; rdfs:label "what runs in production" ; dct:source "#95 things by place" .
+lc:UserVerdict a lc:Thing ; rdfs:label "the author's verdict on the decisions made for them" ; dct:source "2026-11-23 R-10; DDD-address-25" .
+lc:ReadyVerdict a lc:Thing ; rdfs:label "the ready-for-users verdict" ; dct:source "DDD-dec-138 P-b" .
+lc:ToggleState a lc:Thing ; rdfs:label "the toggle's on state" ; dct:source "DDD-dec-138 P-b" .
+lc:ProductInUse a lc:Thing ; rdfs:label "the product in use" ; dct:source "DDD-dec-138 P-b" .
+
+lc:ToleranceStatement a owl:Class ; rdfs:comment "A value of the tolerance axis." ; dct:source "DDD-dec-138 P-b" .
+lc:InWhat a lc:ToleranceStatement ; rdfs:label "in the What" ; dct:source "2026-11-23 R-8" .
+lc:InChecks a lc:ToleranceStatement ; rdfs:label "in the checks" ; dct:source "2026-11-23 R-8" .
+lc:HeldByPerson a lc:ToleranceStatement ; rdfs:label "held by a person" ;
+  rdfs:comment "The tolerance can't be specified and only exists in a human's head (R-8): user acceptance (oUA) occurs." ; dct:source "2026-11-23 R-8" .
+lc:DeclaredTolerance a lc:ToleranceStatement ; rdfs:label "as declared on the issue" ;
+  rdfs:comment "The map's placeholder; a recorded occurrence carries the concrete value." ; dct:source "DDD-dec-138 P-b" .
+
+lc:AssuranceLevel a owl:Class ; rdfs:comment "A value of the assurance axis." ; dct:source "DDD-dec-138 P-b" .
+lc:SelfAssurance a lc:AssuranceLevel ; rdfs:label "self" ; dct:source "sdlc.md §5 (O-6)" .
+lc:IndependentAssurance a lc:AssuranceLevel ; rdfs:label "independent" ; dct:source "sdlc.md §5 (O-6)" .
+lc:DeclaredAssurance a lc:AssuranceLevel ; rdfs:label "as declared on the issue" ;
+  rdfs:comment "The map's placeholder; a recorded occurrence carries the concrete value." ; dct:source "DDD-dec-138 P-b" .
+lc:NoAssuranceLevel a lc:AssuranceLevel ; rdfs:label "none declared" ;
+  rdfs:comment "An act no issue's implementation-assurance level governs: the PDLC's owner acts." ; dct:source "DDD-dec-138 P-b" .
+
+lc:IntentAuthor a lc:OwnerRole ; rdfs:label "the author of the intent" ;
+  rdfs:comment "Whoever wrote the intent the change realises: usually the What owner, or whoever asked for the change. Holds oUA (2026-11-23 R-10). Outside the How owner's scope, so oUA is an act across a cut (DDD-address-25)." ;
+  dct:source "2026-11-23 R-10; DDD-dec-138 P-a" .

@@ -4,7 +4,7 @@
 reader: product, business and engineering leads deciding who decides what over a product's life
 act: place each lifecycle decision with one owner, run new demand through an option pool, route owed and own-ground work, and plan against a computed forecast
 pin: v5.15.2
-basis: [DDD-dec-114, DDD-dec-120, DDD-dec-115, DDD-dec-118, DDD-dec-42, DDD-dec-60, DDD-dec-70, DDD-dec-85, DDD-dec-87, DDD-frame-01, DDD-frame-02, DDD-ground-06, term:answerability, term:liability, term:seam-identity, term:capability, DDD-address-01@projected, DDD-org-03@projected]
+basis: [DDD-dec-138, DDD-dec-114, DDD-dec-120, DDD-dec-115, DDD-dec-118, DDD-dec-42, DDD-dec-60, DDD-dec-70, DDD-dec-85, DDD-dec-87, DDD-frame-01, DDD-frame-02, DDD-ground-06, term:answerability, term:liability, term:seam-identity, term:capability, DDD-address-01@projected, DDD-org-03@projected]
 status: current
 supersedes: 84aa466:applications/pdlc/pdlc.md
 -->
@@ -35,6 +35,20 @@ under "Not settled yet". Nothing here has run on a real product yet.
 <!-- ddd:ref id=term:liability -->
 <!-- ddd:ref id=term:seam-identity -->
 <!-- ddd:ref id=term:capability -->
+
+**Amended by `DDD-dec-138` (the SDLC as mapped).** Where this text and that decision differ, the
+decision governs, and this text stays as written:
+- **o1 is two act sites, split on the change locus.** o1 frames at locus What, held by the What
+  owner; o1h frames at locus How, held by the How owner. Framing at locus ground or assurance has
+  no site yet (`sdlc.md` §19, O-10).
+- **User acceptance is an act of the SDLC's tree** (oUA), held by the author of the intent, per
+  change whose tolerance is held by a person (`DDD-address-25`). oR reads it where it occurred,
+  and keeps the telemetry check. R-1's order holds: oUA, then oR, then o16.
+- **The deployment is o13d.** "o13" now names the composite "deploy, dark" (o13a, o13e, o13b,
+  o13c, o13d). Where this text says o13 for the deployment, read o13d.
+- **The address** is the thing acted on, the change locus, the authority read, where the
+  tolerance is stated and the declared assurance. The surface is a place, kept beside the address
+  as `lc:keptIn`. See [`../sdlc/sdlc.md`](../sdlc/sdlc.md), "The SDLC as mapped".
 
 **Where to start.** §2 and §6 say who owns what. §9 and §10 say how work enters. §1 is the
 forecast. §14 lists what would show this design wrong.

@@ -10,7 +10,8 @@
 #  occurrence's own address (concrete: the change locus is the issue's declared value, never
 #  lc:DeclaredLocus), its act site, its time index as the earlier occurrences in its ground
 #  reading, the ground position it read (DDD-dec-52), its occupant (beside the address, never in
-#  it), its cost, and its verdict. Cost fields are absent when the run did not report them, and
+#  it), its cost, and its outcome. DDD-dec-138: the address is on the five axes of P-b, the outcome
+#  may be unknown at an outward act, and a deployment is recorded at o13a to o13d. Cost fields are absent when the run did not report them, and
 #  never estimated.
 #
 #  The regime is lc:'s (applications/pdlc/graph/shapes.ttl header). The act map's shapes apply
@@ -51,8 +52,12 @@ lc:OccurrenceShape a sh:NodeShape ;
                 sh:message "An occurrence records the human wait before it, in seconds (0 when none)." ] ;
   sh:property [ sh:path lc:startedAt ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ;
                 sh:message "An occurrence records its wall-clock start, for measurement only." ] ;
-  sh:property [ sh:path lc:verdict ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lc:Verdict ;
-                sh:message "An occurrence records its verdict." ] ;
+  sh:property [ sh:path lc:verdict ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lc:Outcome ;
+                sh:message "An occurrence records its outcome (lc:Outcome; DDD-dec-138 P-f)." ] ;
+  sh:property [ sh:path ( lc:address lc:toleranceStated ) ; sh:in ( lc:InWhat lc:InChecks lc:HeldByPerson ) ;
+                sh:message "A recorded address carries the issue's declared tolerance, never the map's placeholder (DDD-dec-138 P-b)." ] ;
+  sh:property [ sh:path ( lc:address lc:assuranceDeclared ) ; sh:in ( lc:SelfAssurance lc:IndependentAssurance ) ;
+                sh:message "A recorded address carries the issue's declared assurance, never the map's placeholder (DDD-dec-138 P-b)." ] ;
   sh:property [ sh:path lc:demandKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lc:DemandKind ;
                 sh:message "An occurrence records its issue's demand kind (new, owed or own-ground), so the PDLC can read cadence, DORA and the How owner's split of capacity by kind (Round 22)." ] ;
   sh:property [ sh:path lc:restores ; sh:class lc:Occurrence ;
@@ -61,15 +66,43 @@ lc:OccurrenceShape a sh:NodeShape ;
 lc:OccurrenceAgreesWithMapShape a sh:NodeShape ;
   sh:targetClass lc:Occurrence ;
   sh:sparql [
-    sh:message "A recorded address agrees with its act site's address on the surface and authority axes: a cost that lands at another position means the occurrence or the axes are wrong (sdlc.md §15)." ;
+    sh:message "A recorded address agrees with its act site's address on every axis the map fixes: the thing acted on and the authority always, and the locus, tolerance and assurance where the map does not leave them to the issue. A cost that lands at another position means the occurrence or the axes are wrong (sdlc.md §15; DDD-dec-138 P-b)." ;
     sh:prefixes lc:recordPrefixes ;
     sh:select """
       SELECT $this WHERE {
         $this lc:atAct ?a ; lc:address ?ra .
         ?a lc:address ?ma .
-        { ?ra lc:surfaceRead ?s1 . ?ma lc:surfaceRead ?s2 . FILTER (?s1 != ?s2) }
+        { ?ra lc:actsOn ?s1 . ?ma lc:actsOn ?s2 . FILTER (?s1 != ?s2) }
         UNION
         { ?ra lc:authorityRead ?r1 . ?ma lc:authorityRead ?r2 . FILTER (?r1 != ?r2) }
+        UNION
+        { ?ra lc:changeLocus ?l1 . ?ma lc:changeLocus ?l2 . FILTER (?l2 != lc:DeclaredLocus && ?l1 != ?l2) }
+        UNION
+        { ?ra lc:toleranceStated ?t1 . ?ma lc:toleranceStated ?t2 . FILTER (?t2 != lc:DeclaredTolerance && ?t1 != ?t2) }
+        UNION
+        { ?ra lc:assuranceDeclared ?x1 . ?ma lc:assuranceDeclared ?x2 . FILTER (?x2 != lc:DeclaredAssurance && ?x1 != ?x2) }
+      }""" ] .
+
+lc:UnknownOnlyOutwardShape a sh:NodeShape ;
+  sh:targetClass lc:Occurrence ;
+  sh:sparql [
+    sh:message "Unknown is recorded only at an act on an outside system (lc:outward true): elsewhere the act's own result is read, not awaited (DDD-address-20; DDD-dec-138 P-f)." ;
+    sh:prefixes lc:recordPrefixes ;
+    sh:select """
+      SELECT $this WHERE {
+        $this lc:verdict lc:Unknown ; lc:atAct ?a .
+        FILTER NOT EXISTS { ?a lc:outward true }
+      }""" ] .
+
+lc:NoOccurrenceAtCompositeShape a sh:NodeShape ;
+  sh:targetClass lc:Occurrence ;
+  sh:sparql [
+    sh:message "An occurrence is recorded at an act site, never at a composite act: since DDD-dec-138, o13 names the composite \"deploy, dark\", and a deployment is recorded at o13a to o13d." ;
+    sh:prefixes lc:recordPrefixes ;
+    sh:select """
+      SELECT $this WHERE {
+        $this lc:atAct ?a .
+        FILTER NOT EXISTS { ?a a lc:Act }
       }""" ] .
 
 lc:ModelOccurrenceShape a sh:NodeShape ;
@@ -97,13 +130,13 @@ lc:DirectionLocusShape a sh:NodeShape ;
 lc:RestoresShape a sh:NodeShape ;
   sh:targetSubjectsOf lc:restores ;
   sh:sparql [
-    sh:message "Only an owed issue's o13 restores an earlier o13, and it records when the failure was observed (DDD-dec-115 S-10; Round 22)." ;
+    sh:message "Only an owed issue's o13d restores an earlier o13d, and it records when the failure was observed (DDD-dec-115 S-10; Round 22; the deployment is o13d since DDD-dec-138)." ;
     sh:prefixes lc:recordPrefixes ;
     sh:select """
       SELECT $this WHERE {
         $this lc:restores ?d .
-        FILTER ( NOT EXISTS { $this lc:atAct <https://decision-driven-design.dk/ns/lifecycle/map#o13> ; lc:demandKind lc:OwedDemand ; lc:failureObservedAt ?t }
-                 || NOT EXISTS { ?d lc:atAct <https://decision-driven-design.dk/ns/lifecycle/map#o13> } )
+        FILTER ( NOT EXISTS { $this lc:atAct <https://decision-driven-design.dk/ns/lifecycle/map#o13d> ; lc:demandKind lc:OwedDemand ; lc:failureObservedAt ?t }
+                 || NOT EXISTS { ?d lc:atAct <https://decision-driven-design.dk/ns/lifecycle/map#o13d> } )
       }""" ] .
 
 lc:NoReleaseForWorkOutsideNewShape a sh:NodeShape ;

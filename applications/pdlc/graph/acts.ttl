@@ -6,7 +6,7 @@
 #
 #  Written as a stream of state changes in causal order: each act after the acts whose state
 #  changes are in its ground reading (DDD-address-01). No spatial embedding of the categorical
-#  axes. The SDLC's acts (o1b to o13) are in applications/sdlc/acts/acts.ttl; the two files are
+#  axes. The SDLC's acts (o1b to o13d, and oUA) are in applications/sdlc/acts/acts.ttl; the two files are
 #  one map, validated together by check.py.
 #
 #  Ids. o14 was retired in Round 2 and is not reused; o15 was in the o1–o15 map Round 2 was
@@ -20,7 +20,8 @@ m:PDLC a lc:CompositeAct ; lc:label "PDLC" .
 m:o0 a lc:Act ;
   lc:label "propose an option (an outcome or need, never a What change)" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:OptionPool ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Options ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:OptionPool ;
   lc:heldBy lc:AnyOwner ;
   lc:occupantLens "human: any owner, mostly the When owner" ;
   lc:recurs "per option" .
@@ -29,20 +30,39 @@ m:o0 a lc:Act ;
 m:o2a a lc:Act ;
   lc:label "release for work: pull an option (or decline it, or let it expire)" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:OptionPool ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ReleaseForWork ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:OptionPool ;
   lc:heldBy lc:WhenOwner ;
   lc:occupantLens "human: the When owner" ;
   lc:recurs "per option exit" ;
   lc:dependency [ a lc:Dependency ; lc:on m:o0 ; lc:because "the option, in the pool" ] ;
-  lc:readsEarlier m:o13 , m:o1 .
+  lc:readsEarlier m:o13d , m:o1 , m:o1h .
 
 # o1 — frame the issue, declaring its locus. Held by the owner of the declared locus (P-8; Round 3).
+# Split by DDD-dec-138 P-c (#88's B-9): framing is inside the How owner's scope or outside it by the
+# change locus, a ground axis, so it is two act sites at two addresses. o1 keeps its id at locus
+# What, held by the What owner; o1h is framing at locus How. Each has one address, shared by the
+# PDLC and SDLC maps (DDD-address-07). Framing at locus ground or assurance has no site yet: open
+# (sdlc.md, O-10). UNVERIFIED — Emil review: that a missing axis makes a second map.
 m:o1 a lc:Act ;
-  lc:label "frame the issue, declaring its locus; turn the pulled need into What decisions where the locus is What" ;
+  lc:label "frame the issue at locus What, declaring its locus, kind and tolerance; turn the pulled need into What decisions" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:OwnerScope ] ;
-  lc:heldBy lc:LocusOwner ;
-  lc:occupantLens "human: the locus's owner; a session may draft, the owner accepts" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Framing ; lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:IssueThread ;
+  lc:heldBy lc:WhatOwner ;
+  lc:occupantLens "human: the What owner; a session may draft, the owner accepts" ;
+  lc:recurs "per issue" ;
+  lc:dependency [ a lc:Dependency ; lc:on m:o2a ; lc:because "the pulled option (a need) and its rank" ] ;
+  lc:readsEarlier m:oU , m:oS .
+
+# o1h — frame the issue at locus How: the How owner's framing of new demand it will realise (DDD-dec-138 P-c).
+m:o1h a lc:Act ;
+  lc:label "frame the issue at locus How, declaring its locus, kind and tolerance" ;
+  lc:within m:PDLC ; lc:layerPath "PDLC" ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Framing ; lc:changeLocus lc:How ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:IssueThread ;
+  lc:heldBy lc:HowOwner ;
+  lc:occupantLens "human: the How owner; a session may draft, the owner accepts" ;
   lc:recurs "per issue" ;
   lc:dependency [ a lc:Dependency ; lc:on m:o2a ; lc:because "the pulled option (a need) and its rank" ] ;
   lc:readsEarlier m:oU , m:oS .
@@ -53,11 +73,12 @@ m:o1 a lc:Act ;
 m:oS a lc:Act ;
   lc:label "propose a scope or product-assurance cut to hold a date" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:CutProposal ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:WhenOwner ;
   lc:occupantLens "human: the When owner" ;
   lc:recurs "per proposal" ;
-  lc:readsEarlier m:o13 .
+  lc:readsEarlier m:o13d .
 
 # oC — classify a reported defect: owed (the software breaks the What in force) or new (the What
 # must change). The What owner's verdict, read by How and When (Round 22). An owed verdict enters the
@@ -65,29 +86,33 @@ m:oS a lc:Act ;
 m:oC a lc:Act ;
   lc:label "classify a reported defect: owed or new" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:UseSite ; lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ClassificationVerdict ; lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:IssueThread ;
   lc:heldBy lc:WhatOwner ;
   lc:occupantLens "human: the What owner" ;
   lc:recurs "per reported defect" ;
-  lc:readsEarlier m:oU , m:o13 .
+  lc:readsEarlier m:oU , m:o13d .
 
-# ... the SDLC, o1b to o13, runs here (applications/sdlc/acts/acts.ttl) ...
+# ... the SDLC, o1b to o13d with oUA, runs here (applications/sdlc/acts/acts.ttl) ...
 
 # oR — ready for users: the What owner's verdict (P-4).
 m:oR a lc:Act ;
   lc:label "ready for users: product acceptance met, by the software's share and the user-side share" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Production ; lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ReadyVerdict ; lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:Production ;
   lc:heldBy lc:WhatOwner ;
   lc:occupantLens "human: the What owner" ;
   lc:recurs "per toggle" ;
-  lc:dependency [ a lc:Dependency ; lc:on m:o13 ; lc:because "the change in production, dark, with its verdicts, and the telemetry each observation need asks for, present" ] .
+  lc:dependency [ a lc:Dependency ; lc:on m:o13d ; lc:because "the change in production, dark, with its verdicts, and the telemetry each observation need asks for, present" ] ;
+  lc:dependency [ a lc:Dependency ; lc:on m:oUA ; lc:because "the author's verdict on the decisions made for them, where the issue declared the tolerance held by a person (DDD-dec-138 P-a); an issue with no oUA occurrence has none to read" ] .
 
 # o16 — turn the toggle on: the When owner's delivery decision (P-4).
 m:o16 a lc:Act ;
   lc:label "turn the toggle on" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Production ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ToggleState ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:HeldByPerson ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:Production ;
   lc:heldBy lc:WhenOwner ;
   lc:occupantLens "human: the When owner" ;
   lc:recurs "per delivery" ;
@@ -99,7 +124,8 @@ m:o16 a lc:Act ;
 m:oU a lc:Act ;
   lc:label "use the product: the acts its acceptance is about" ;
   lc:within m:PDLC ; lc:layerPath "PDLC" ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:UseSite ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ProductInUse ; lc:changeLocus lc:NoLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:NoAssuranceLevel ] ;
+  lc:keptIn lc:UseSite ;
   lc:heldBy lc:WhatOwner ;
   lc:occupantLens "software (the How owner's share) or user (the user-side share: training, guidance, procedure)" ;
   lc:recurs "per use" ;

@@ -32,41 +32,58 @@ PLANTS = [
     ("an o10 occupied by a model",
      "r:o10-1 lc:occupantKind \"model\" .", "an agent never holds Approve"),
     ("a recorded address with the map's placeholder locus",
-     "r:x a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
+     "r:x a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; "
+     "lc:changeLocus lc:DeclaredLocus ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
      "lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:verdict lc:Passed .",
      "never the map's placeholder"),
     ("an o6 with no supplied locus",
-     "r:y a lc:Occurrence ; lc:atAct m:o6 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ] ; lc:readsIssuePosition 1 ; lc:occupant \"emil\" ; "
+     "r:y a lc:Occurrence ; lc:atAct m:o6 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:DirectionGiven ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 1 ; lc:occupant \"emil\" ; "
      "lc:occupantKind \"human\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:verdict lc:Done .",
      "records the locus of the decision its direction supplied"),
     ("an occurrence at a position its act site does not have",
-     "r:z a lc:Occurrence ; lc:atAct m:o9 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:surfaceRead lc:Trunk ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ; lc:readsIssuePosition 1 ; lc:occupant \"program:on_ready.yml\" ; "
+     "r:z a lc:Occurrence ; lc:atAct m:o9 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:MainHead ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 1 ; lc:occupant \"program:on_ready.yml\" ; "
      "lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:verdict lc:Passed .",
      "agrees with its act site's address"),
     ("an occurrence with no verdict",
-     "r:w a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
+     "r:w a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
      "lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime .",
-     "records its verdict"),
+     "records its outcome"),
     ("a short head SHA",
      "r:o9-1 lc:readsHead \"0000004\" .", "full 40-character SHA"),
     ("an occurrence with no demand kind",
-     "r:u a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
+     "r:u a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
      "lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:verdict lc:Passed .",
      "records its issue's demand kind"),
     ("a new-demand deployment claiming to restore",
-     "r:o13-1 lc:restores r:o13-103 .", "Only an owed issue's o13 restores"),
+     "r:o13d-1 lc:restores r:o13d-103 .", "Only an owed issue's o13d restores"),
     ("an owed issue that read a release for work",
      "r:rel a lc:Occurrence ; lc:atAct m:o2a . r:o4-103 lc:after r:rel .", "enter without o2a"),
     ("an occupant on the address",
-     "r:v a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; "
-     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:occupant \"claude-code\" ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
+     "r:v a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ; lc:occupant \"claude-code\" ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; "
      "lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:verdict lc:Passed .",
      "never part of the address"),
+    # DDD-dec-138
+    ("unknown recorded at an act that is not outward",
+     "r:k a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:demandKind lc:NewDemand ; lc:verdict lc:Unknown .",
+     "Unknown is recorded only at an act on an outside system"),
+    ("user acceptance on an issue whose tolerance is not held by a person",
+     "r:ua a lc:Occurrence ; lc:atAct m:oUA ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:UserVerdict ; "
+     "lc:changeLocus lc:What ; lc:authorityRead lc:OwnerScope ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:demandKind lc:NewDemand ; lc:verdict lc:Passed .",
+     "agrees with its act site's address"),
+    ("a deployment recorded at the composite o13",
+     "r:c a lc:Occurrence ; lc:atAct m:o13 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:WhatRuns ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:demandKind lc:NewDemand ; lc:verdict lc:Passed .",
+     "never at a composite act"),
+    ("a recorded address with the map's placeholder tolerance",
+     "r:q a lc:Occurrence ; lc:atAct m:o7 ; lc:issue 101 ; lc:address [ a lc:Address ; lc:actsOn lc:FastCheckResult ; "
+     "lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:DeclaredTolerance ; lc:assuranceDeclared lc:SelfAssurance ] ; lc:readsIssuePosition 0 ; lc:occupant \"program:on_dev.yml\" ; lc:occupantKind \"program\" ; lc:wallSeconds 1 ; lc:humanWaitSeconds 0 ; lc:startedAt \"2026-11-05T09:00:00Z\"^^xsd:dateTime ; lc:demandKind lc:NewDemand ; lc:verdict lc:Passed .",
+     "declared tolerance, never the map's placeholder"),
 ]
 
 
@@ -79,8 +96,8 @@ def run(data):
 
 
 WINDOW = ("2026-11-02T00:00:00+00:00", "2026-11-09T00:00:00+00:00")  # one week
-# Worked by hand from example-record.ttl (sdlc.md §18): #101 o4 09:01 -> o13 13:45 = 17040 s;
-# #103 o4 10:00 -> o13 15:00 = 18000 s; median 17520. Two deployments in one week. One of two
+# Worked by hand from example-record.ttl (sdlc.md §18): #101 o4 09:01 -> o13d 13:45 = 17040 s;
+# #103 o4 10:00 -> o13d 15:00 = 18000 s (o13d is o13 before DDD-dec-138); median 17520. Two deployments in one week. One of two
 # restored. Failure observed 09:00, restored 15:00 = 21600 s.
 EXPECTED = {"LeadTime": (Decimal("17520"), "seconds", 2), "DeployFrequency": (Decimal("2"), "per week", 2),
             "ChangeFailureRate": (Decimal("0.5"), "ratio", 2), "TimeToRestore": (Decimal("21600"), "seconds", 1)}

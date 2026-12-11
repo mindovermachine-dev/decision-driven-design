@@ -4,7 +4,7 @@
 reader: the How owner of a product, and whoever sets up its repository's workflows, dispatcher and gates
 act: run a product's changes from a released issue to production, dark, with every act recorded, and know which act each check, approval and cost belongs to
 pin: v5.15.2
-basis: [DDD-dec-115, DDD-dec-125, DDD-dec-114, DDD-dec-113, DDD-dec-108, DDD-dec-109, DDD-dec-110, DDD-dec-20, DDD-dec-52, DDD-dec-70, DDD-frame-01, DDD-frame-02, DDD-ground-06, DDD-address-01@projected, DDD-address-03@projected, DDD-address-05@projected]
+basis: [DDD-dec-115, DDD-dec-125, DDD-dec-114, DDD-dec-113, DDD-dec-108, DDD-dec-109, DDD-dec-110, DDD-dec-20, DDD-dec-52, DDD-dec-70, DDD-frame-01, DDD-frame-02, DDD-ground-06, DDD-address-01@projected, DDD-address-03@projected, DDD-address-05@projected, DDD-dec-138, DDD-address-25@projected, DDD-address-26@projected]
 status: current
 supersedes: 84aa466:applications/sdlc/sdlc.md
 -->
@@ -21,7 +21,7 @@ falsifiers. The points still open are listed in §19 and in "Not settled yet". N
 a real product yet. §0 names the two assumptions that would break it. Where this text and its
 decision disagree, the decision governs ("Where this comes from").
 
-**Where to start.** For the shape of the work, read §1 and §3. To set up a repository, read §6 to
+**Where to start.** Read "The SDLC as mapped" first: it supersedes parts of §1, §2, §3, §7, §13, §17 and §18 (`DDD-dec-138`). For the shape of the work, then read §1 and §3. To set up a repository, read §6 to
 §9 and §12. To measure the work, read §13, §14 and §18.
 
 **This arrangement is the SDLC, and it has no other name.** It is not Delivery. Delivery cares
@@ -37,6 +37,246 @@ principle repository, pinned at `v5.15.2` in [`graph/upstream.yaml`](../../graph
 <!-- ddd:ref id=DDD-frame-01 -->
 <!-- ddd:ref id=DDD-frame-02 -->
 <!-- ddd:ref id=DDD-ground-06 -->
+
+---
+
+## The SDLC as mapped (`DDD-dec-138`)
+
+**What this section does.** It supersedes, where they differ, §1 (its place), §2 (the axes), §3
+(the act map), §7 (production), §13 (the record's address and outcome), §17 and §18 (which
+occurrence is the deployment). Those sections stay as written. Where they and this section
+disagree, this section governs, and `DDD-dec-138` governs both. It is filed from the rulings of
+2026-11-21 to -23 (R-1 to R-10) and the G1 ruling of 2026-12-10, recorded in
+[`meta/sessions/2026-12-10-sdlc-as-mapped/rulings.md`](../../meta/sessions/2026-12-10-sdlc-as-mapped/rulings.md).
+
+**How settled this is.** The rulings are Emil's. Their working out (the act ids, the positions on
+the axes, the readings, the DORA choice, the worked example) is Claude's, accepted at G1 as
+recommendations. Items marked `UNVERIFIED — Emil review` were accepted inside a proposal without
+being confirmed one by one. None of it has run on a real product.
+
+### The map's scope (R-6)
+
+A scope is the decisions its holders take (`DDD-address-06`). The holders are the team that
+builds and runs the software.
+
+| Decision | Side | Act |
+|---|---|---|
+| How a request will be realised | Inside | o1b |
+| Who does the work, a person or a model | Inside | o2b |
+| What code, How decisions and infrastructure declaration to write | Inside | o5 |
+| What the product runs on | Inside | o13a |
+| How sure the implementation must be | Inside | A How decision, declared on the issue |
+| Whether a candidate is accepted | Inside | o10 at locus How; at locus What it is a cut (`DDD-dec-134`) |
+| Which dependency to use | Inside | o5 |
+| Who changes the SDLC's own rules | Inside | How one layer up, §10 |
+| Whether the change is what its author expected: user acceptance | **In the tree, across a cut** (R-7; G1 Q-2) | oUA, held by the author of the intent |
+| What the product must do | Outside | The What |
+| Whether a defect is owed or new | Outside | oC |
+| Which work comes first | Outside | The When |
+| When a feature is switched on | Outside | o16. Its state stays outside trunk so the When owner does not wait on the How owner's gate (§7, a placement decision) |
+| How a dependency or the language behaves | World. Nobody inside decides it | None. Its movement is a pull entry at oG |
+
+Still open: who holds acceptance of the plan (§19, O-8), and whether an independent approver who
+is not the How owner is inside the scope or at its edge.
+
+### The axes (supersedes §2)
+
+The address answers five of `DDD-frame-01`'s six questions and never the arrangement
+(`DDD-address-13`). A place is part of the arrangement (`DDD-dec-135` Q-4), so it leaves the
+address.
+
+| Axis | Values | Answers |
+|---|---|---|
+| **Thing acted on** (`lc:actsOn`) | The things in the table below | Task |
+| **Change locus** | what · how · ground · assurance, as declared on the issue | Acceptance relation |
+| **Authority read** | none · base identity map · approval at head · owner scope | Ground. Whether it answers one of the six is open (#90's S-3) |
+| **Tolerance stated** (`lc:toleranceStated`) | in the What · in the checks · held by a person, as declared on the issue | Tolerance (R-8) |
+| **Assurance** (`lc:assuranceDeclared`) | self · independent, as declared on the issue | Assurance. Already in the dispatcher's header (§13) |
+
+**The place is a lens** (`lc:keptIn`), beside the occupant lens: issue thread, session branch,
+candidate, trunk, production. The issue declares its locus, kind, tolerance and assurance at o1 or
+o1h, and every later act reads them there.
+
+### The things, by place
+
+| Place | Thing | Pull on it | Act |
+|---|---|---|---|
+| Issue | The request | A need arrives | Outside (o1, o1h), or oG |
+| Issue | The plan | A request with no way to do it | o1b |
+| Issue | The allocation | A plan with nobody to do it | o2b |
+| Issue | The dispatch | An allocation with no session started | o3 |
+| Issue | The run report, with the decisions made where the specification was silent | Work done that nobody outside can see | o5r |
+| Issue | A direction | The session lacks a decision | o6 |
+| Issue | The approval | A candidate nobody has accepted | o10 |
+| Branch | The charter, with the plan | A session with no committed starting point | o4 |
+| Branch | Code, How decisions and the infrastructure declaration | The plan says what should exist, and it does not | o5 |
+| Branch | The fast-check result | Code nobody has checked | o7 |
+| Candidate | The proposed SHA | Work with nothing put forward | o5c |
+| Candidate | The gate result | A SHA with nothing shown about it | o9 |
+| Candidate | The agent review result | An approval nobody has verified | o11 |
+| Trunk | Main's head | An accepted candidate that trunk lacks | o12 |
+| Production | The separate environment (strict path) | A change that acts on what cannot be restored, or on what everything reads, unapplied anywhere | o13e |
+| Production | What the product runs on | Trunk declares something not provisioned | o13a |
+| Production | The idle slot | Trunk is ahead of the idle slot | o13b |
+| Production | The slot check result | A slot nobody has checked | o13c |
+| Production | What runs | Trunk is ahead of what runs | o13d |
+| Production | The author's verdict | Decisions made for the author that the author has not seen | oUA |
+
+### The act map, as changed (supersedes §3 where they differ)
+
+```
+o1/o1h frame the issue          PDLC                     framing · what/how · owner scope   (split on the locus, #88's B-9)
+o1b  plan the realisation       PDLC▸SDLC▸frame          plan
+o2b  allocate the occupant      PDLC▸SDLC▸frame          allocation
+o3   dispatch                   PDLC▸SDLC▸frame          dispatch                outward
+o4   commit the charter + plan  PDLC▸SDLC▸build          charter
+     work run (composite)       PDLC▸SDLC▸build▸work run
+o5     change code, How decisions, infrastructure declaration   reads o4; main as earlier o12s left it
+o5r    report the run, with the decisions made for the author   reads o5        outward
+o5c    put the candidate forward (ready/<N>)                     reads o5
+o6   direct on the issue        PDLC▸SDLC▸build          reads o5r
+o7   trunk-worthy               PDLC▸SDLC▸build          reads o5
+o9   gate the candidate         PDLC▸SDLC▸accept         reads o5c
+o10  approve <sha>              PDLC▸SDLC▸accept         reads o9; the product assurance
+o11  agent review               PDLC▸SDLC▸accept         reads o10; main's map
+o12  fast-forward main          PDLC▸SDLC▸land and run   reads o9, o11
+     deploy, dark (composite o13)  PDLC▸SDLC▸land and run▸deploy, dark
+o13e   strict path: separate environment                 reads o12               outward
+o13a   apply the infrastructure declaration              reads o12 (o13e)        outward
+o13b   deploy to the idle slot                           reads o13a              outward
+o13c   check the slot                                    reads o13b
+o13d   swap the checked slot in: production runs main, dark  reads o13c          outward
+oUA  accept for users           PDLC▸SDLC▸land and run   reads o13d, o5r · held by the author of the intent, across a cut
+oR   ready for users            PDLC                     reads o13d and, where it occurred, oUA
+```
+
+- **o13 names the composite "deploy, dark".** No occurrence is recorded at it. The id is not
+  reused for a site. o8 and o14 stay retired.
+- **o5 keeps its id, narrowed.** Each o5 occurrence reads main as earlier o12 occurrences left
+  it, which brings the branch up to date (`DDD-address-12`). No act is added for it.
+- **o1 keeps its id at locus What** (the What owner). **o1h** is framing at locus How (the How
+  owner). Each has one address, shared by the PDLC and SDLC maps (`DDD-address-07`). Framing at
+  locus ground or assurance has no site yet (§19, O-10). `UNVERIFIED — Emil review`: that a
+  missing axis makes a second map.
+- **Every stage and composite declares its readings** before it is decomposed (`DDD-dec-134`
+  Q-2), as `lc:declaredReading` in [`acts/acts.ttl`](acts/acts.ttl). So do o5 (its description's
+  readings, #90's), oG (DORA trends; dependency advisories and language releases, a pull entry), o6
+  (a pull entry: the What is silent) and o10 (the product assurance).
+- **o11's reading of o10 at locus What is a pull.** Its pull statement: the candidate's
+  acceptance by the What owner, specified by the issue's locus, against no approval at head; entry
+  act o10; it lands at o11.
+- **The SDLC's outcome** (G1, P-f): one outcome, "the change in production, dark, recorded and
+  observable". The record and the telemetry are part of reaching it. `UNVERIFIED — Emil review`.
+
+### User acceptance (R-1, R-7 to R-10; `DDD-address-25`)
+
+- **It is an act of the SDLC's tree.** oUA, "accept for users", sits in "land and run". It is
+  held by the author of the intent (R-10): usually the What owner, or whoever asked for the
+  change. That holder is outside the How owner's scope, so the map draws it as a cut, as it draws
+  o10 at locus What (`DDD-address-16`).
+- **It occurs per change, and only where the tolerance is held by a person** (R-8, R-10). The
+  issue's author declares the tolerance at o1 or o1h, and o1b may not lower it. A one-line intent
+  defaults to "held by a person". The record refuses an oUA on an issue that declares otherwise
+  (`lc:OccurrenceAgreesWithMapShape`).
+- **The run lists what it decided for the author.** o5r reports the decisions o5 made where the
+  specification was silent. oUA reads that list and judges it, behind the flag, for the author only
+  (R-1). The author does not have to find the decisions by looking.
+- **A refused oUA is owed work on the same issue**, not a defect in production: the change is
+  still dark.
+- **An accepted decision may enter the What**, by a What decision anchored to a What element and
+  signed by a human principal. That is how a specification becomes complete, and so how user
+  acceptance leaves the SDLC.
+- **oR reads oUA.** oR, ready for users, stays the What owner's product acceptance in the PDLC,
+  with §17's telemetry check. It now reads oUA where oUA occurred. R-1's order holds: the What does
+  user acceptance (oUA), the What owner finds the product ready (oR), then the When releases
+  (o16). `UNVERIFIED — Emil review`: whether oR and oUA are one act.
+- **DORA does not include it.** Lead time runs o4 to o13d, before oUA. Flow time to the user does
+  include it. `UNVERIFIED — Emil review`.
+
+### Infrastructure as code (R-2, R-3, R-4)
+
+- **The declaration lives with the code** and changes in the same commit, at o5 (R-3). That is
+  placement rule 1 of `DDD-dec-135`: things changed together live together.
+- **Applying it is its own act** (R-4): o13a, before the slot. It reads main's declaration at o12's
+  SHA.
+- **The declaration is the record that cannot be restored** (`DDD-address-19`). o13a may replace
+  what runs without reading it, because the declaration states what is to stand. What holds data
+  cannot be replaced from a declaration, so o13a reads it first (`DDD-address-12`).
+- **o13a is an act on an outside system.** It records passed, failed or unknown
+  (`DDD-address-20`). An unknown blocks o13b until a later o13a reads the platform as it stands.
+- **The path is chosen by what the change acts on**, not by whether the commit touches the
+  declaration. A declaration change that touches nothing which holds data or is read by
+  everything takes the normal path.
+- [`how.md`](how.md) §4.2 still reads the declaration as a source of facts. The map now has the act
+  that changes it (o5) and the act that applies it (o13a).
+
+### What shields production (R-5; `DDD-address-26`; extends §7)
+
+| Shield | Covers | Does not cover |
+|---|---|---|
+| The flag | Behaviour reaching users | Anything that takes effect at deploy |
+| The slot (o13b to o13d) | An app that will not start or run | Resources both slots share |
+| A separate environment (o13e) | Whether the change applies, and whether the app still stands on it | Anything its data does not resemble |
+| Each step works with the old and the new app | Makes the swap back cheap | Nothing, if it is not checked |
+
+- **The strict path.** A change takes o13e before o13a when what it acts on either holds what no
+  declaration can restore, or is read by every act of the product. The issue declares what the
+  change acts on, at the product's layer, so o13e's applicability predicate reads it there. With
+  event sourcing, a change to a read model takes the normal path, since it can be rebuilt from the
+  log. A change to the event contract takes the strict path. Networking takes it because
+  everything reads it. A SQL schema change takes it on both counts.
+- **The check of the fourth shield.** On the strict path, o13e runs the old app against the new
+  state before o13a. That is the check. On the normal path it is a line in o10's acceptance, and is
+  recorded as judgement, not as a check.
+- **Slots belong to one platform.** The general thing is a second place in production that can be
+  swapped in. A product on a platform without slots names its second place, or records that it has
+  none and that the flag is its only shield.
+- **Swapping back is o13d,** with the slots reversed in the record.
+- Already filed and not repeated: checks before production run over a copy of the world, and
+  flags and real traffic outperform better staging ([`production-as-ground.md`](production-as-ground.md)
+  §1, §4, §7).
+
+### The record (supersedes §13, §17 and §18 where they differ)
+
+- **The address** is recorded on the five axes, with the issue's concrete locus, tolerance and
+  assurance, never the map's placeholders. It agrees with its act site on every axis the map fixes.
+- **The outcome.** The class is `lc:Outcome` (an occurrence's outcome is not a verdict;
+  `DDD-dec-52`), with `lc:Verdict` kept as a deprecated name. **Unknown** is a value, allowed only at
+  an act on an outside system (`lc:outward`): o3, o5r, o13a, o13b, o13d and o13e
+  (`DDD-address-20`). A retry after unknown reads the outside thing first.
+- **The deployment is o13d.** The four DORA keys, the restoration shape and the PDLC's forecast
+  read o13d where they read o13. Over the illustrative record the readings are unchanged: lead time
+  17520 s, two deployments per week, change failure rate 0.5, time to restore 21600 s. The record
+  now also shows o13a to o13c for #101 and #103, and #103's first o13a coming back unknown, read
+  and retried.
+- **The slot's catches stay visible.** o13c occurrences that failed, over o13b occurrences, is a
+  ratio the record supports. Whether it is a fifth key or a lever (§14) is `UNVERIFIED — Emil
+  review`.
+- **Not here.** That the occurrence record is the SDLC's audit log and could be replayed is #94's.
+
+### Worked example: show stock on the product page
+
+The acme shop is invented, as in the examples above. This is exposition, not evidence. Issue #212
+is invented.
+
+| Act | Occurrence on #212 |
+|---|---|
+| o0, o2a | The When owner pulls "shoppers cannot see whether an item is in stock". |
+| o1 | The What owner frames it at locus What, in one line: "show stock on the product page". Kind new. Tolerance **held by a person**: the What owner. Assurance self |
+| o1b | The How owner plans: a `stock_view` read model, a field on the product page, behind toggle `stock-on-page` |
+| o2b, o3 | A model session is allocated and dispatched. o3 records passed |
+| o4 | The charter is committed: prompt, bootstrap and the plan, as `.sdlc/sessions/212/plan.md` |
+| o5 | One commit adds the `stock_view` projection, its column in the read model's declaration and the page field (R-3). It reads main as it stands |
+| o5r | The report lists two decisions the one line left open: stock below five shows as "low"; out-of-stock items show "sold out" and stay listed. o5r records passed |
+| o5c, o7, o9 | `ready/212` is pushed, checked and gated |
+| o10, o11, o12 | The What owner approves the SHA (locus What, across the cut); agent review passes; main fast-forwards |
+| o13e | Not taken. The change acts on a read model, which can be rebuilt from the event log (`DDD-address-19`), so it takes the normal path. A change to the stock event's contract would take the strict path |
+| o13a | The declaration's new column is applied. The first call times out and records **unknown**. The retry reads the platform, finds the column absent, applies it, and records passed |
+| o13b, o13c, o13d | Deploy to the idle slot, check it, swap it in. Production runs main, dark |
+| oUA | The What owner turns the flag on for themselves and reads the list. They refuse "low": they expected a number. The refusal is owed work on #212, still dark. o5 runs again; o5r lists "stock shows as a number below five"; oUA accepts |
+| oR | The What owner finds the product ready: oUA accepted, and the stock telemetry is present (§17) |
+| o16 | The When owner turns `stock-on-page` on |
+| After | The accepted decision ("stock below five shows as a number") enters the What by a What decision. The next change to the page has one less decision for its author to judge |
 
 ---
 
@@ -769,6 +1009,7 @@ cited with its document.
 | O-7 | Closed. The issue closes at o13, with delivery recorded against the toggle | Closed |
 | O-8 | *(open)* **An act that accepts the realisation plan.** o1b plans the realisation on the issue, but no act accepts the plan before work starts: o2b reads it, and o10 accepts only the candidate, after the work. product-cli's issue sessions have one (product-cli ADR-0014 D5, mindovermachine-dev/product-cli#171, *Proposed* there): a run posts a plan and stops, and works only after the principal approves that plan comment on the issue. It is cheap judgment placed before the expensive acts (o5, o6 and o10; §14). *(proposed, not yet ruled)* A plan-acceptance act between o1b and o4, by the How owner or a holder of its grant, whose verdict is in o4's ground reading. **In the record** (§13): one occurrence per acceptance or refusal of a plan, at surface issue, the declared locus, and authority base map, as for o2b; `lc:after` names the o1b occurrence it accepts; `lc:readsIssuePosition` is the plan comment's position; the verdict is passed or refused; its wall time and human wait are recorded. o4's `lc:after` names it, and the bootstrap header carries the accepted plan's position. *(open)* Whether a model may occupy it, as `lc:ModelOccurrenceShape` forbids at o10. **In the meters** (§14, §18): its human wait is a new cost line. Its effect is read on the o5 ↔ o6 hotspot, as the How-class o6 per issue ("the realisation plan was incomplete") falling on issues whose plan was accepted. A refused plan is demand caught before o5. Placed after o2b, its wait falls inside flow time (o2b to o13); placed before o2b, it does not. It falls inside DORA's lead time (o4 to o13) in neither place. Its act id is assigned when it is ruled. o8 and o14 are retired and not reused (§3) | Emil |
 | O-9 | *(ruled 2026-12-08: product-cli records its departures)* **Reconciling product-cli's issue sessions with the SDLC.** product-cli specifies issue sessions on its own (product-cli ADR-0014, mindovermachine-dev/product-cli#171): a `claude` label by one hard-coded maintainer, plan approval on the issue, landing by a maintainer fast-forward under its ADR-0007, and a traceability record per session. The SDLC uses an allocation label checked against the identity map (o2b, o3; §9), `approve <head sha>` on the candidate (o10, o11), the gates App's fast-forward (o12), and a record per act occurrence (§13). Also different: there, the dispatched run writes the plan itself, so o1b is occupied after o2b and o3, where §5 plans before allocation. product-cli is the natural first adopter. product-cli either adopts the SDLC (its ADR-0014 superseded, or mapped onto the act map) or records its departures. **Ruled:** it records its departures, and amends its ADR-0014 so that one approved plan may cover a chain of steps. Adopting the act map is taken up after step 5 of its order of work, when the tool is used on itself; until then the differences above stand as recorded departures | product-cli |
+| O-10 | *(open)* **Framing at locus ground or assurance.** o1 frames at locus What and o1h at locus How (`DDD-dec-138`). Framing at the other two loci has no act site, and its holder is not named | Emil |
 
 ---
 

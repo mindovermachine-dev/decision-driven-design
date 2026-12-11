@@ -31,11 +31,11 @@ lc:NewDemand
 
 lc:OwedDemand
   lc:kindTest "A governing decision in force covers it, and an act does not meet that decision: an escape." ;
-  lc:entersAt m:oC ; lc:orderedBy lc:HowOwner ; lc:judgedOn lc:HowOwner ; lc:dischargedAt m:o13 .
+  lc:entersAt m:oC ; lc:orderedBy lc:HowOwner ; lc:judgedOn lc:HowOwner ; lc:dischargedAt m:o13d .
 
 lc:OwnGroundDemand
   lc:kindTest "It concerns no decision about what the product must do, but the ground of the arrangement that realises the decisions: the How owner's own ground." ;
-  lc:entersAt m:oG ; lc:orderedBy lc:HowOwner ; lc:judgedOn lc:HowOwner ; lc:dischargedAt m:o13 .
+  lc:entersAt m:oG ; lc:orderedBy lc:HowOwner ; lc:judgedOn lc:HowOwner ; lc:dischargedAt m:o13d .
 
 #########################  2. SOURCES OF PULL  #########################
 #  pdlc.md §9's table, row by row. Sighting and entry are separate (Round 26, demand-flow
@@ -80,35 +80,42 @@ f:what-ground-changes a lc:SourceOfPull ;
 f:telemetry a lc:Seam ;
   lc:crosses "Telemetry of the product in use" ;
   lc:fromOwner lc:HowOwner ; lc:toOwner lc:WhatOwner ;
-  lc:producedAt m:o13 ; lc:readAt m:oC .
+  lc:producedAt m:o13d ; lc:readAt m:oC .
 
 #########################  3. THREE ITEMS, TRACED  #########################
 #  One trace per kind, at act grain: one step per act, in causal order. Rework loops at one
 #  site (o6 then o5 again, for #101) are told apart in the occurrence record, not here.
+#  DDD-dec-138: #101 is How-locus, so it is framed at o1h; the work run puts the candidate forward
+#  at o5c; deploy, dark is o13a to o13d (normal path). #101's tolerance is in the checks, so it has
+#  no oUA.
 
 # #101, new: the acme shop's reorder feature (ex:opt1, pulled at rank 1).
 ex:t101 a lc:Trace ; lc:issue 101 ; lc:demandKind lc:NewDemand ;
-  lc:step ex:t101-1 , ex:t101-2 , ex:t101-3 , ex:t101-4 , ex:t101-5 , ex:t101-6 , ex:t101-7 , ex:t101-8 , ex:t101-9 , ex:t101-10 , ex:t101-11 , ex:t101-12 , ex:t101-13 , ex:t101-14 , ex:t101-15 , ex:t101-16 .
+  lc:step ex:t101-1 , ex:t101-2 , ex:t101-3 , ex:t101-4 , ex:t101-5 , ex:t101-6 , ex:t101-7 , ex:t101-8 , ex:t101-9 , ex:t101-10 , ex:t101-11 , ex:t101-12 , ex:t101-13 , ex:t101-14 , ex:t101-15 , ex:t101-16 , ex:t101-17 , ex:t101-18 , ex:t101-19 , ex:t101-20 .
 ex:t101-1 a lc:TraceStep ; lc:atAct m:o0 .
 ex:t101-2 a lc:TraceStep ; lc:atAct m:o2a ; lc:after ex:t101-1 .
-ex:t101-3 a lc:TraceStep ; lc:atAct m:o1 ; lc:after ex:t101-2 .
+ex:t101-3 a lc:TraceStep ; lc:atAct m:o1h ; lc:after ex:t101-2 .
 ex:t101-4 a lc:TraceStep ; lc:atAct m:o1b ; lc:after ex:t101-3 .
 ex:t101-5 a lc:TraceStep ; lc:atAct m:o2b ; lc:after ex:t101-4 .
 ex:t101-6 a lc:TraceStep ; lc:atAct m:o3 ; lc:after ex:t101-5 .
 ex:t101-7 a lc:TraceStep ; lc:atAct m:o4 ; lc:after ex:t101-6 .
 ex:t101-8 a lc:TraceStep ; lc:atAct m:o5 ; lc:after ex:t101-7 .
-ex:t101-9 a lc:TraceStep ; lc:atAct m:o9 ; lc:after ex:t101-8 .
-ex:t101-10 a lc:TraceStep ; lc:atAct m:o10 ; lc:after ex:t101-9 .
-ex:t101-11 a lc:TraceStep ; lc:atAct m:o11 ; lc:after ex:t101-10 .
-ex:t101-12 a lc:TraceStep ; lc:atAct m:o12 ; lc:after ex:t101-11 .
-ex:t101-13 a lc:TraceStep ; lc:atAct m:o13 ; lc:after ex:t101-12 .
-ex:t101-14 a lc:TraceStep ; lc:atAct m:oR ; lc:after ex:t101-13 .
-ex:t101-15 a lc:TraceStep ; lc:atAct m:o16 ; lc:after ex:t101-14 .
-ex:t101-16 a lc:TraceStep ; lc:atAct m:oU ; lc:after ex:t101-15 .
+ex:t101-9 a lc:TraceStep ; lc:atAct m:o5c ; lc:after ex:t101-8 .
+ex:t101-10 a lc:TraceStep ; lc:atAct m:o9 ; lc:after ex:t101-9 .
+ex:t101-11 a lc:TraceStep ; lc:atAct m:o10 ; lc:after ex:t101-10 .
+ex:t101-12 a lc:TraceStep ; lc:atAct m:o11 ; lc:after ex:t101-11 .
+ex:t101-13 a lc:TraceStep ; lc:atAct m:o12 ; lc:after ex:t101-12 .
+ex:t101-14 a lc:TraceStep ; lc:atAct m:o13a ; lc:after ex:t101-13 .
+ex:t101-15 a lc:TraceStep ; lc:atAct m:o13b ; lc:after ex:t101-14 .
+ex:t101-16 a lc:TraceStep ; lc:atAct m:o13c ; lc:after ex:t101-15 .
+ex:t101-17 a lc:TraceStep ; lc:atAct m:o13d ; lc:after ex:t101-16 .
+ex:t101-18 a lc:TraceStep ; lc:atAct m:oR ; lc:after ex:t101-17 .
+ex:t101-19 a lc:TraceStep ; lc:atAct m:o16 ; lc:after ex:t101-18 .
+ex:t101-20 a lc:TraceStep ; lc:atAct m:oU ; lc:after ex:t101-19 .
 
 # #103, owed: reorder adds the out-of-stock line to the basket (ex:class103), restoring #101's deployment.
 ex:t103 a lc:Trace ; lc:issue 103 ; lc:demandKind lc:OwedDemand ;
-  lc:step ex:t103-1 , ex:t103-2 , ex:t103-3 , ex:t103-4 , ex:t103-5 , ex:t103-6 , ex:t103-7 , ex:t103-8 , ex:t103-9 , ex:t103-10 , ex:t103-11 , ex:t103-12 .
+  lc:step ex:t103-1 , ex:t103-2 , ex:t103-3 , ex:t103-4 , ex:t103-5 , ex:t103-6 , ex:t103-7 , ex:t103-8 , ex:t103-9 , ex:t103-10 , ex:t103-11 , ex:t103-12 , ex:t103-13 , ex:t103-14 , ex:t103-15 , ex:t103-16 .
 ex:t103-1 a lc:TraceStep ; lc:atAct m:oU .
 ex:t103-2 a lc:TraceStep ; lc:atAct m:oC ; lc:after ex:t103-1 .
 ex:t103-3 a lc:TraceStep ; lc:atAct m:o1b ; lc:after ex:t103-2 .
@@ -116,25 +123,33 @@ ex:t103-4 a lc:TraceStep ; lc:atAct m:o2b ; lc:after ex:t103-3 .
 ex:t103-5 a lc:TraceStep ; lc:atAct m:o3 ; lc:after ex:t103-4 .
 ex:t103-6 a lc:TraceStep ; lc:atAct m:o4 ; lc:after ex:t103-5 .
 ex:t103-7 a lc:TraceStep ; lc:atAct m:o5 ; lc:after ex:t103-6 .
-ex:t103-8 a lc:TraceStep ; lc:atAct m:o9 ; lc:after ex:t103-7 .
-ex:t103-9 a lc:TraceStep ; lc:atAct m:o10 ; lc:after ex:t103-8 .
-ex:t103-10 a lc:TraceStep ; lc:atAct m:o11 ; lc:after ex:t103-9 .
-ex:t103-11 a lc:TraceStep ; lc:atAct m:o12 ; lc:after ex:t103-10 .
-ex:t103-12 a lc:TraceStep ; lc:atAct m:o13 ; lc:after ex:t103-11 .
+ex:t103-8 a lc:TraceStep ; lc:atAct m:o5c ; lc:after ex:t103-7 .
+ex:t103-9 a lc:TraceStep ; lc:atAct m:o9 ; lc:after ex:t103-8 .
+ex:t103-10 a lc:TraceStep ; lc:atAct m:o10 ; lc:after ex:t103-9 .
+ex:t103-11 a lc:TraceStep ; lc:atAct m:o11 ; lc:after ex:t103-10 .
+ex:t103-12 a lc:TraceStep ; lc:atAct m:o12 ; lc:after ex:t103-11 .
+ex:t103-13 a lc:TraceStep ; lc:atAct m:o13a ; lc:after ex:t103-12 .
+ex:t103-14 a lc:TraceStep ; lc:atAct m:o13b ; lc:after ex:t103-13 .
+ex:t103-15 a lc:TraceStep ; lc:atAct m:o13c ; lc:after ex:t103-14 .
+ex:t103-16 a lc:TraceStep ; lc:atAct m:o13d ; lc:after ex:t103-15 .
 
 # #104, own-ground: no deploy without a manual cache purge (moved out of the pool by Round 26).
 # The record has it at o4 (r:o4-104): the trace is its path through the map, and the steps after
 # o4 are owed by the How owner, not yet taken.
 ex:t104 a lc:Trace ; lc:issue 104 ; lc:demandKind lc:OwnGroundDemand ;
-  lc:step ex:t104-1 , ex:t104-2 , ex:t104-3 , ex:t104-4 , ex:t104-5 , ex:t104-6 , ex:t104-7 , ex:t104-8 , ex:t104-9 , ex:t104-10 , ex:t104-11 .
+  lc:step ex:t104-1 , ex:t104-2 , ex:t104-3 , ex:t104-4 , ex:t104-5 , ex:t104-6 , ex:t104-7 , ex:t104-8 , ex:t104-9 , ex:t104-10 , ex:t104-11 , ex:t104-12 , ex:t104-13 , ex:t104-14 , ex:t104-15 .
 ex:t104-1 a lc:TraceStep ; lc:atAct m:oG .
 ex:t104-2 a lc:TraceStep ; lc:atAct m:o1b ; lc:after ex:t104-1 .
 ex:t104-3 a lc:TraceStep ; lc:atAct m:o2b ; lc:after ex:t104-2 .
 ex:t104-4 a lc:TraceStep ; lc:atAct m:o3 ; lc:after ex:t104-3 .
 ex:t104-5 a lc:TraceStep ; lc:atAct m:o4 ; lc:after ex:t104-4 .
 ex:t104-6 a lc:TraceStep ; lc:atAct m:o5 ; lc:after ex:t104-5 .
-ex:t104-7 a lc:TraceStep ; lc:atAct m:o9 ; lc:after ex:t104-6 .
-ex:t104-8 a lc:TraceStep ; lc:atAct m:o10 ; lc:after ex:t104-7 .
-ex:t104-9 a lc:TraceStep ; lc:atAct m:o11 ; lc:after ex:t104-8 .
-ex:t104-10 a lc:TraceStep ; lc:atAct m:o12 ; lc:after ex:t104-9 .
-ex:t104-11 a lc:TraceStep ; lc:atAct m:o13 ; lc:after ex:t104-10 .
+ex:t104-7 a lc:TraceStep ; lc:atAct m:o5c ; lc:after ex:t104-6 .
+ex:t104-8 a lc:TraceStep ; lc:atAct m:o9 ; lc:after ex:t104-7 .
+ex:t104-9 a lc:TraceStep ; lc:atAct m:o10 ; lc:after ex:t104-8 .
+ex:t104-10 a lc:TraceStep ; lc:atAct m:o11 ; lc:after ex:t104-9 .
+ex:t104-11 a lc:TraceStep ; lc:atAct m:o12 ; lc:after ex:t104-10 .
+ex:t104-12 a lc:TraceStep ; lc:atAct m:o13a ; lc:after ex:t104-11 .
+ex:t104-13 a lc:TraceStep ; lc:atAct m:o13b ; lc:after ex:t104-12 .
+ex:t104-14 a lc:TraceStep ; lc:atAct m:o13c ; lc:after ex:t104-13 .
+ex:t104-15 a lc:TraceStep ; lc:atAct m:o13d ; lc:after ex:t104-14 .

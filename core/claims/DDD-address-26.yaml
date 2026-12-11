@@ -1,0 +1,60 @@
+format: 1
+id: DDD-address-26
+kind: conceptual
+statement: |
+  A shield covers a change for the ground it does not share with what it shields, and a change that acts on ground the shield shares passes through it unshielded.
+status: projected
+region: |
+  Every arrangement that puts a second instance between a change and what the change would harm: a
+  flag, a deployment slot, a separate environment, a copy of the data, a canary.
+
+  - The cases of the SDLC (2026-11-21 R-5, "Deployment slots are what shields production from a
+    deployment"):
+
+    | Shield | Covers | Does not cover |
+    |---|---|---|
+    | The flag | Behaviour reaching users | Anything that takes effect at deploy |
+    | The slot | An app that will not start or run | Resources both slots share |
+    | A separate environment | Whether the change applies, and whether the app still stands on it | Anything its data does not resemble |
+
+    A slot shares the database with production, so a schema change passes through it unshielded.
+    A flag shares everything that takes effect at deploy, so a migration passes through it.
+  - The strict path follows from it. A change that acts on what no declaration can restore
+    (DDD-address-19), or on what every act reads, needs a shield that does not share that ground,
+    since the shields that do share it pass it through.
+  - A condition a shield relies on and nothing checks, such as "each step works with the old and
+    the new app", is presumed discharge (upstream term:presumed-discharge, draft at the pin). It
+    covers nothing until it is checked.
+  - Unknown is never a pass (upstream DDD-ground-02): a shield whose result came back unknown has
+    not covered the change.
+  - The limiting case is a staging environment that shares nothing with production and so
+    resembles nothing. Checks before production run over a copy of the world, and flags and real
+    traffic outperform better staging: applications/sdlc/production-as-ground.md §1, §4 and §7,
+    already filed and not filed again.
+  - Arithmetic and modelling, apart. That a shield cannot separate what it shares is close to
+    definition. The modelling claim is that the ground a shield shares is where a change's failures
+    escape it, and so that the strict path should be chosen by what the change acts on.
+evidence: []
+falsifier: |
+  Across mapped cases, changes that act only on ground a shield shares with production whose failures that shield catches anyway, no less often than it catches failures on ground it does not share; or changes that took the normal path while acting on what cannot be restored, failing in production no more often than those that took the strict path.
+test: |
+  Counterexample hunt over the occurrence records of mapped cases: for each failed or restored deployment, what the change acted on, which shields it passed and what each shield shares with production, and whether the failure lay on shared ground. Starting with the first independent application case.
+breaks: |
+  The SDLC's "What shields production" and its strict path (applications/sdlc/sdlc.md, DDD-dec-138): the separate-environment act o13e and its applicability, and the slot acts o13b to o13d.
+owner: none
+changed: 2026-12-10, the SDLC as mapped session (G2; DDD-dec-138)
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-21 in the planning project, R-5 as issue #95 states
+  it (meta/sessions/2026-12-10-sdlc-as-mapped/rulings.md), and filed at G1 on 2026-12-10 ("Accept
+  all recommendations"), proposal P-e with Q-5.
+
+  Emil's statements, not ruled: a separate environment is almost always needed for deployments
+  that change networking and SQL databases; a SQL schema change is one of the most dangerous
+  deployments, because it can remove the foundation for the entire application; event sourcing
+  handles most of the issues.
+
+  Nothing in the statement is particular to software. A successor item proposes it upstream, as
+  DDD-dec-135 did for DDD-address-19.
+
+  UNVERIFIED — Emil review: the statement's wording, and the strict path's test as a consequence of
+  the claim rather than a separate rule.

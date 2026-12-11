@@ -756,6 +756,11 @@ So the process is not sound as drawn. The findings say where its descriptions ar
 not that the work is wrong. The record holds no batch. They are for the mapping of the SDLC
 (#95). Whether to stop is the principal's judgement.
 
+The SDLC's data was changed on these findings by `DDD-dec-138` (#95): the stages and composites
+declare their readings, o10 reads the product assurance, o11's reading of o10 has a pull statement,
+and user acceptance (oUA) is a second cut in the tree, held by the author of the intent. See
+[`sdlc.md`](../applications/sdlc/sdlc.md), "The SDLC as mapped". The tree above is as #92 drew it.
+
 ## When you cannot place an act
 
 `[PROPOSED]` (`DDD-dec-135`). Rests on R-4, Emil's ruling of 2026-11-24, and on his stated order

@@ -9,18 +9,21 @@
 #  issue (#104), moved here from the option pool by Round 26. Invented data, not a ruling.
 #  Invented to exercise the shape. It records nothing that happened, and its numbers are not
 #  measurements. sdlc.md §13 reads hotspots off it as a worked example of the computation.
+#  Re-recorded by DDD-dec-138 at the new addresses (thing, locus, authority, tolerance, assurance),
+#  with the work run's o5r and o5c and the deployment's o13a to o13d. The DORA readings keep their
+#  values: o13d takes o13's place in each issue.
 #################################################################
 
 r:o3-1 a lc:Occurrence ; lc:atAct m:o3 ; lc:issue 101 ; lc:after r:o2b-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:DispatchedSession ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 0 ;
   lc:occupant "program:dispatch.yml" ; lc:occupantKind "program" ;
   lc:wallSeconds 41 ; lc:humanWaitSeconds 3600 ; lc:startedAt "2026-11-05T09:00:00Z"^^xsd:dateTime ;
   lc:demandKind lc:NewDemand ;
-  lc:verdict lc:Done .
+  lc:verdict lc:Passed .
 
 r:o4-1 a lc:Occurrence ; lc:atAct m:o4 ; lc:issue 101 ; lc:after r:o3-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Charter ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 0 ; lc:readsHead "0000000000000000000000000000000000000001" ;
   lc:occupant "claude-code" ; lc:occupantKind "model" ;
   lc:tokensIn 18000 ; lc:tokensOut 1200 ;
@@ -29,15 +32,23 @@ r:o4-1 a lc:Occurrence ; lc:atAct m:o4 ; lc:issue 101 ; lc:after r:o3-1 ;
   lc:verdict lc:Done .
 
 r:o5-1 a lc:Occurrence ; lc:atAct m:o5 ; lc:issue 101 ; lc:after r:o4-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 0 ; lc:readsHead "0000000000000000000000000000000000000002" ;
   lc:occupant "claude-code" ; lc:occupantKind "model" ;
   lc:wallSeconds 1460 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T09:03:00Z"^^xsd:dateTime ;
   lc:demandKind lc:NewDemand ;
   lc:verdict lc:Done .
 
-r:o6-1 a lc:Occurrence ; lc:atAct m:o6 ; lc:issue 101 ; lc:after r:o5-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ] ;
+r:o5r-1 a lc:Occurrence ; lc:atAct m:o5r ; lc:issue 101 ; lc:after r:o5-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:RunReport ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 0 ; lc:readsHead "0000000000000000000000000000000000000002" ;
+  lc:occupant "claude-code" ; lc:occupantKind "model" ;
+  lc:wallSeconds 6 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T09:28:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:NewDemand ;
+  lc:verdict lc:Passed .
+
+r:o6-1 a lc:Occurrence ; lc:atAct m:o6 ; lc:issue 101 ; lc:after r:o5r-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:DirectionGiven ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7001 ;
   lc:occupant "emil" ; lc:occupantKind "human" ;
   lc:wallSeconds 120 ; lc:humanWaitSeconds 5400 ; lc:startedAt "2026-11-05T11:00:00Z"^^xsd:dateTime ;
@@ -46,7 +57,7 @@ r:o6-1 a lc:Occurrence ; lc:atAct m:o6 ; lc:issue 101 ; lc:after r:o5-1 ;
   lc:verdict lc:Done .
 
 r:o5-2 a lc:Occurrence ; lc:atAct m:o5 ; lc:issue 101 ; lc:after r:o6-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:CodeAndDeclarations ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7002 ; lc:readsHead "0000000000000000000000000000000000000003" ;
   lc:occupant "claude-code" ; lc:occupantKind "model" ;
   lc:tokensIn 41000 ; lc:tokensOut 3900 ;
@@ -54,8 +65,16 @@ r:o5-2 a lc:Occurrence ; lc:atAct m:o5 ; lc:issue 101 ; lc:after r:o6-1 ;
   lc:demandKind lc:NewDemand ;
   lc:verdict lc:Done .
 
-r:o9-1 a lc:Occurrence ; lc:atAct m:o9 ; lc:issue 101 ; lc:after r:o5-2 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Candidate ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+r:o5c-1 a lc:Occurrence ; lc:atAct m:o5c ; lc:issue 101 ; lc:after r:o5-2 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ProposedSha ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 7002 ; lc:readsHead "0000000000000000000000000000000000000004" ;
+  lc:occupant "claude-code" ; lc:occupantKind "model" ;
+  lc:wallSeconds 8 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T11:14:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:NewDemand ;
+  lc:verdict lc:Done .
+
+r:o9-1 a lc:Occurrence ; lc:atAct m:o9 ; lc:issue 101 ; lc:after r:o5c-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:GateResult ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7002 ; lc:readsHead "0000000000000000000000000000000000000004" ;
   lc:occupant "program:on_ready.yml" ; lc:occupantKind "program" ;
   lc:wallSeconds 380 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T11:15:00Z"^^xsd:dateTime ;
@@ -63,7 +82,7 @@ r:o9-1 a lc:Occurrence ; lc:atAct m:o9 ; lc:issue 101 ; lc:after r:o5-2 ;
   lc:verdict lc:Passed .
 
 r:o10-1 a lc:Occurrence ; lc:atAct m:o10 ; lc:issue 101 ; lc:after r:o9-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Candidate ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:ApprovalGiven ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
   lc:occupant "emil" ; lc:occupantKind "human" ;
   lc:wallSeconds 300 ; lc:humanWaitSeconds 7200 ; lc:startedAt "2026-11-05T13:30:00Z"^^xsd:dateTime ;
@@ -71,7 +90,7 @@ r:o10-1 a lc:Occurrence ; lc:atAct m:o10 ; lc:issue 101 ; lc:after r:o9-1 ;
   lc:verdict lc:Passed .
 
 r:o2b-1 a lc:Occurrence ; lc:atAct m:o2b ; lc:issue 101 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:IssueThread ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Allocation ; lc:changeLocus lc:How ; lc:authorityRead lc:BaseIdentityMap ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 0 ;
   lc:occupant "emil" ; lc:occupantKind "human" ;
   lc:wallSeconds 30 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T08:00:00Z"^^xsd:dateTime ;
@@ -79,7 +98,7 @@ r:o2b-1 a lc:Occurrence ; lc:atAct m:o2b ; lc:issue 101 ;
   lc:verdict lc:Done .
 
 r:o11-1 a lc:Occurrence ; lc:atAct m:o11 ; lc:issue 101 ; lc:after r:o10-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Candidate ; lc:changeLocus lc:How ; lc:authorityRead lc:ApprovalAtHead ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:AgentReviewResult ; lc:changeLocus lc:How ; lc:authorityRead lc:ApprovalAtHead ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
   lc:occupant "program:agent-review.yml" ; lc:occupantKind "program" ;
   lc:wallSeconds 40 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T13:36:00Z"^^xsd:dateTime ;
@@ -87,15 +106,39 @@ r:o11-1 a lc:Occurrence ; lc:atAct m:o11 ; lc:issue 101 ; lc:after r:o10-1 ;
   lc:verdict lc:Passed .
 
 r:o12-1 a lc:Occurrence ; lc:atAct m:o12 ; lc:issue 101 ; lc:after r:o11-1 , r:o9-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Trunk ; lc:changeLocus lc:How ; lc:authorityRead lc:ApprovalAtHead ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:MainHead ; lc:changeLocus lc:How ; lc:authorityRead lc:ApprovalAtHead ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
   lc:occupant "program:land.yml" ; lc:occupantKind "program" ;
   lc:wallSeconds 20 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T13:40:00Z"^^xsd:dateTime ;
   lc:demandKind lc:NewDemand ;
   lc:verdict lc:Passed .
 
-r:o13-1 a lc:Occurrence ; lc:atAct m:o13 ; lc:issue 101 ; lc:after r:o12-1 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Production ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+r:o13a-1 a lc:Occurrence ; lc:atAct m:o13a ; lc:issue 101 ; lc:after r:o12-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:RunsOn ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 50 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T13:41:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:NewDemand ;
+  lc:verdict lc:Passed .
+
+r:o13b-1 a lc:Occurrence ; lc:atAct m:o13b ; lc:issue 101 ; lc:after r:o13a-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:IdleSlot ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 90 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T13:42:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:NewDemand ;
+  lc:verdict lc:Passed .
+
+r:o13c-1 a lc:Occurrence ; lc:atAct m:o13c ; lc:issue 101 ; lc:after r:o13b-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:SlotCheckResult ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 45 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T13:44:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:NewDemand ;
+  lc:verdict lc:Passed .
+
+r:o13d-1 a lc:Occurrence ; lc:atAct m:o13d ; lc:issue 101 ; lc:after r:o13c-1 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:WhatRuns ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 7003 ; lc:readsHead "0000000000000000000000000000000000000004" ;
   lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
   lc:wallSeconds 240 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-05T13:45:00Z"^^xsd:dateTime ;
@@ -104,20 +147,54 @@ r:o13-1 a lc:Occurrence ; lc:atAct m:o13 ; lc:issue 101 ; lc:after r:o12-1 ;
 
 # Issue #103, owed (the What owner's classification ex:class103): enters at o1b without o2a.
 r:o4-103 a lc:Occurrence ; lc:atAct m:o4 ; lc:issue 103 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Charter ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 0 ; lc:readsHead "0000000000000000000000000000000000000004" ;
   lc:occupant "claude-code" ; lc:occupantKind "model" ;
   lc:wallSeconds 80 ; lc:humanWaitSeconds 1800 ; lc:startedAt "2026-11-06T10:00:00Z"^^xsd:dateTime ;
   lc:demandKind lc:OwedDemand ;
   lc:verdict lc:Done .
 
-r:o13-103 a lc:Occurrence ; lc:atAct m:o13 ; lc:issue 103 ; lc:after r:o4-103 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:Production ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+# DDD-dec-138: #103's first o13a timed out and came back unknown (DDD-address-20). The retry,
+# o13a-103b, read the platform as it stood before applying again, and passed.
+r:o13a-103 a lc:Occurrence ; lc:atAct m:o13a ; lc:issue 103 ; lc:after r:o4-103 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:RunsOn ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 9001 ; lc:readsHead "0000000000000000000000000000000000000005" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 300 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-06T14:50:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:OwedDemand ;
+  lc:verdict lc:Unknown .
+
+r:o13a-103b a lc:Occurrence ; lc:atAct m:o13a ; lc:issue 103 ; lc:after r:o13a-103 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:RunsOn ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 9001 ; lc:readsHead "0000000000000000000000000000000000000005" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 40 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-06T14:56:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:OwedDemand ;
+  lc:verdict lc:Passed .
+
+r:o13b-103 a lc:Occurrence ; lc:atAct m:o13b ; lc:issue 103 ; lc:after r:o13a-103b ;
+  lc:address [ a lc:Address ; lc:actsOn lc:IdleSlot ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 9001 ; lc:readsHead "0000000000000000000000000000000000000005" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 80 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-06T14:57:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:OwedDemand ;
+  lc:verdict lc:Passed .
+
+r:o13c-103 a lc:Occurrence ; lc:atAct m:o13c ; lc:issue 103 ; lc:after r:o13b-103 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:SlotCheckResult ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:SelfAssurance ] ;
+  lc:readsIssuePosition 9001 ; lc:readsHead "0000000000000000000000000000000000000005" ;
+  lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
+  lc:wallSeconds 40 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-06T14:59:00Z"^^xsd:dateTime ;
+  lc:demandKind lc:OwedDemand ;
+  lc:verdict lc:Passed .
+
+r:o13d-103 a lc:Occurrence ; lc:atAct m:o13d ; lc:issue 103 ; lc:after r:o13c-103 ;
+  lc:address [ a lc:Address ; lc:actsOn lc:WhatRuns ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InWhat ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 9001 ; lc:readsHead "0000000000000000000000000000000000000005" ;
   lc:occupant "program:on_main.yml" ; lc:occupantKind "program" ;
   lc:wallSeconds 230 ; lc:humanWaitSeconds 0 ; lc:startedAt "2026-11-06T15:00:00Z"^^xsd:dateTime ;
   lc:demandKind lc:OwedDemand ;
-  lc:restores r:o13-1 ; lc:failureObservedAt "2026-11-06T09:00:00Z"^^xsd:dateTime ;
+  lc:restores r:o13d-1 ; lc:failureObservedAt "2026-11-06T09:00:00Z"^^xsd:dateTime ;
   lc:verdict lc:Passed .
 
 # Issue #104, own-ground (Round 22; moved here from the option pool by Round 26): "the How owner
@@ -125,7 +202,7 @@ r:o13-103 a lc:Occurrence ; lc:atAct m:o13 ; lc:issue 103 ; lc:after r:o4-103 ;
 # record, it enters at o1b without o2a. Only its charter is recorded: it has not reached o13, so no
 # DORA query reads it.
 r:o4-104 a lc:Occurrence ; lc:atAct m:o4 ; lc:issue 104 ;
-  lc:address [ a lc:Address ; lc:surfaceRead lc:SessionBranch ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ] ;
+  lc:address [ a lc:Address ; lc:actsOn lc:Charter ; lc:changeLocus lc:How ; lc:authorityRead lc:NoAuthority ; lc:toleranceStated lc:InChecks ; lc:assuranceDeclared lc:SelfAssurance ] ;
   lc:readsIssuePosition 0 ; lc:readsHead "0000000000000000000000000000000000000005" ;
   lc:occupant "claude-code" ; lc:occupantKind "model" ;
   lc:wallSeconds 70 ; lc:humanWaitSeconds 600 ; lc:startedAt "2026-11-07T09:00:00Z"^^xsd:dateTime ;
