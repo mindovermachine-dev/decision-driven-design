@@ -59,6 +59,14 @@ method as it stood at v0.7.0.
 | 9 | [Execute and record](method/09-execute-and-record.md) | `[PROPOSED]` |
 | 10 | [Observe and supersede](method/10-observe-and-supersede.md) | `[PROPOSED]` |
 
+**The version rule now counts moves, not steps** ([`DDD-dec-129`](core/decisions/DDD-dec-129.yaml),
+ruled 2026-12-10). This paragraph supersedes, where they differ, the two lines below it. 1.0 comes
+when every move on the live card is ruled, each on a field report from a case outside the
+framework's own data. A change that leaves a map made under the previous release passing every exit
+check, but changes what a practitioner does, is MINOR. A change that a map would fail is MINOR
+below 1.0 and MAJOR from it. A change to nothing a practitioner does is PATCH. The two lines below
+stay as written.
+
 The version is the method's (`DDD-dec-75`). It stays below 1.0 until all ten steps are ruled.
 A step added or moving register is a MINOR release (`DDD-dec-82`).
 

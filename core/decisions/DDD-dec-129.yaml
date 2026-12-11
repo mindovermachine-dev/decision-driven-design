@@ -1,0 +1,129 @@
+format: 1
+id: DDD-dec-129
+kind: decision
+statement: |
+  The method's version follows SemVer over its moves, its cards and its act description, by one test: would a map made and checked under the previous release still pass every exit check of this one? If not, the change is MINOR below 1.0 and MAJOR from 1.0; if so but what a practitioner does, fills in or is checked against has changed, it is MINOR; if nothing of that has changed, it is PATCH. 1.0 is reached when every move on the live card is ruled, counted at the release and not withdrawn once cut. A ruling that moves a move from [PROPOSED] to ruled cites a field report from a case outside the framework's own data, through a decision of the principal accepting that report, which the ruling names in its basedOn. Reaching 1.0 does not by itself lift "ready to try (preview)". This supersedes in part DDD-dec-82: its 1.0 condition and its table.
+principal: Emil
+made: |
+  2026-12-10 at 15:35 UTC, G1 of issue #97, given by Emil in the planning project ("Accept all recommendations and yes file rhe issues") and recorded verbatim at meta/sessions/2026-12-10-version-rule/rulings.md, accepting Q-1 to Q-6 of that session's proposals.md; and 2026-11-20, G2 of issue #88, P-10, recorded verbatim at meta/sessions/2026-11-20-method-as-act-map/rulings.md, which names this decision as where it is filed; filed by the version-rule session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## The test
+
+  Ask of each change: would a map made and checked under the previous release still pass every
+  exit check of this one?
+
+  - No: the change is incompatible. MINOR below 1.0, MAJOR from 1.0.
+  - Yes, but what a practitioner does, fills in or is checked against has changed: MINOR.
+  - Nothing a practitioner does, fills in or is checked against has changed: PATCH.
+
+  ## The table
+
+  The test applied to the units of the live card (DDD-dec-124).
+
+  | Change | Below 1.0 | From 1.0 |
+  |---|---|---|
+  | A move added, removed or reordered on the live card | MINOR | MAJOR |
+  | A ruled move superseded incompatibly | MINOR | MAJOR |
+  | A move's register moves, in either direction | MINOR | MINOR |
+  | A card made live, or made not live | MINOR | MINOR, unless it removes a move (first row) |
+  | A group A field added or removed, or its check tightened | MINOR | MAJOR |
+  | A group A field's check loosened | MINOR | MINOR |
+  | A group B field added, removed or changed | MINOR | MINOR |
+  | A move's exit check tightened (it rejects a map it accepted) | MINOR | MAJOR |
+  | A move's exit check loosened | MINOR | MINOR |
+  | Editorial: wording that changes nothing a practitioner does, fills in or is checked against; links; tooling; the worked example | PATCH | PATCH |
+
+  Group B is filled when known (DDD-dec-124, Q-6), so a map without a group B field still
+  passes, and group B never moves MAJOR. Group A is what move 2 needs, so adding to it is
+  incompatible. A claim's status change or an upstream pin advance moves a number only through
+  a row above, by moving a move's register (DDD-dec-75, unchanged).
+
+  ## 1.0
+
+  1.0 is reached when every move on the live card is ruled, each by a ruling made under the rule
+  below. It is counted at the release. Once cut, 1.0 is not withdrawn; a move added afterwards is
+  MAJOR by the table. Reaching 1.0 does not by itself lift "ready to try (preview)" (DDD-dec-74)
+  or the descriptors' prerelease flag; that is its own ruling.
+
+  ## What a ruling that moves a move rests on (P-10)
+
+  Emil at G2 of #88, 2026-11-20, verbatim:
+
+  > P-10: option A. A ruling that moves a move from [PROPOSED] to ruled cites a field report
+  > from a case outside the framework's own data, with the six points as you list them. Do not
+  > add it to DDD-dec-124. Record it here, and name it in draft D-3 as part of what that
+  > decision files.
+
+  The six points, from meta/sessions/2026-11-20-method-as-act-map/proposals-2.md:
+
+  1. A case outside the framework's own data: not the acme shop, not Varve's slice as Claude
+     mapped it; the map is made after the predictions are fixed.
+  2. The card at a named commit: the report says which version of the card was run.
+  3. The move's default falsifier, asked and not fired: the practitioner names the value the
+     move gave them, in the words of its "Value made visible" field, or the report says they
+     could not.
+  4. For move 3, reproducibility: DDD-address-09's test, two practitioners tracing the same
+     scope without conferring, their entry acts compared.
+  5. For move 2, sufficiency: whether any pull needed a group B field. If one did, group A is
+     not enough, and the ruling says so.
+  6. Recorded as a field report, under the issue template, linked from the ruling.
+
+  ## How the report reaches basedOn
+
+  DDD-dec-111 lets basedOn name a claim, a decision, an upstream pin or a term, and an issue is
+  none of them. So the principal's acceptance of a field report is a decision of its own: "field
+  report #N counts as a case outside the framework's own data, for move k, at card commit c",
+  with the six points answered in its resolution and the report committed verbatim beside it,
+  carrying no customer-identifying material. The ruling that moves the move names that decision
+  in its basedOn, so DDD-dec-111's check reaches the case.
+
+  ## Relation to earlier decisions
+
+  - **Supersedes in part DDD-dec-82**: its 1.0 condition ("until all ten steps are ruled") and
+    its table. Its SemVer basis, v0.5.0 as the first release, and the 4.x CHANGELOG headings
+    kept as history stand. Not by the supersedes field, because it is not wholly replaced, as
+    DDD-dec-124 did for DDD-dec-122.
+  - **DDD-dec-75** stands, unchanged.
+  - **DDD-dec-74** stands. "Ready to try (preview)" is not touched.
+  - **DDD-dec-121** stands. The plugin's version is the pin without its v, so it carries the
+    method's 1.0 when that comes; the plugin's files are not changed.
+  - **Releases v0.5.0 to v0.8.0** stand. None is re-classified.
+
+  ## What is filed
+
+  - This decision.
+  - A superseding section on README.md, on GOVERNANCE.md ("Releases") and on method/README.md,
+    above each text's statement of the old rule. Nothing below them is reworded.
+    CHANGELOG.md is generated (DDD-dec-104) and is not edited.
+basedOn:
+  - DDD-dec-82
+  - DDD-dec-75
+  - DDD-dec-74
+  - DDD-dec-124
+  - DDD-dec-111
+  - DDD-dec-121
+  - DDD-dec-104
+  - DDD-address-09
+notes: |
+  Id. Allotted by the planning project on 2026-12-10 to stop parallel threads racing, and checked
+  at filing on every branch of both repositories: downstream holds up to DDD-dec-127 on any
+  branch, upstream up to DDD-dec-39. No DDD-dec-129 exists anywhere.
+
+  Weakest point. The test asks whether a map made under the earlier release still passes the
+  new one. The repository holds one map made by the four moves, the worked example, and Claude
+  made it. So in practice the test is a judgement on the card's text, not a check run on maps.
+
+  Falsifiers. Of the mapping: two readers, applying the test and the table without conferring,
+  put the same landed change in different rows; or a change booked PATCH turns out, in a field
+  report, to have changed what a practitioner does at a move. It breaks the table, and releases
+  go back to a ruling per release, as v0.8.0's did. Of 1.0: 1.0 is cut, and the first
+  independent field report after it finds a move that cannot be run as its card says. It breaks
+  the meaning of 1.0 as "the moves are settled". Of the edge: a move is ruled, and from the
+  ruling alone a reader cannot reach the case it rests on. It breaks P-10's purpose.
+
+  Open, not ruled here: whether a move has a register after ruled, such as reported. The table
+  does not depend on it.
+
+  Readings accepted with Emil's G1 ("Accept all recommendations"): that the worked example is
+  editorial; that a move's register can move back. "Accept all" is a ruling on the
+  recommendations as written in proposals.md, nothing more.
