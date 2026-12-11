@@ -4,7 +4,7 @@
 reader: people building or checking a decision log for a product (Writ's implementers, tool builders, and holders who need to know what their signature does)
 act: tell, for any decision at any position of a product's log, whether it is in force, who could have made it so, and why
 pin: v5.15.2
-basis: [DDD-dec-85, DDD-dec-86, DDD-dec-92, DDD-dec-93, DDD-dec-87, DDD-dec-88, DDD-dec-89, DDD-dec-90, DDD-dec-46, DDD-dec-47, DDD-dec-52, DDD-dec-54, DDD-dec-62, DDD-dec-64, DDD-dec-113, DDD-dec-117]
+basis: [DDD-dec-85, DDD-dec-86, DDD-dec-92, DDD-dec-93, DDD-dec-87, DDD-dec-88, DDD-dec-89, DDD-dec-90, DDD-dec-46, DDD-dec-47, DDD-dec-52, DDD-dec-54, DDD-dec-62, DDD-dec-64, DDD-dec-113, DDD-dec-117, DDD-dec-125]
 status: current
 supersedes: 84aa466:applications/sdlc/authority.md
 -->
@@ -19,12 +19,14 @@ in force or keep it out.
 **How settled this is.** Everything here is decided. The profile was ratified when its pull request
 merged on 2026-11-02, and no point in it is open or waiting for a ruling. One later decision
 (2026-11-08) amends it: the product framework carries roles, and a scope also ranges over decision
-kinds. §3.1, §3.2 and Appendix B's roles row have not yet been reworked to it ("Not settled yet"). It has been executed over
+kinds. §3.1, §3.2 and Appendix B's roles row have not yet been reworked to it ("Not settled yet"). A
+decision of 2026-12-08 changes who claims the profile, and nothing in it: product-cli's draft log
+does, for its own log (§6.3). That leaves one point open ("Not settled yet"). It has been executed over
 one hand-built worked example (§9) and over generated histories (§8.3). Neither shows that any
 other implementation or any real log holds it.
 
-**Who it binds.** Writ implements it. product-cli's draft log never claims it. A Context& package
-is a product under it.
+**Who it binds.** Writ implements it. product-cli's draft log claims it for its own log, in a
+first stage (§6.3). A Context& package is a product under it.
 
 **Where to start.**
 - To know when a decision is in force: §4.7, then §4.1 and §4.2.
@@ -504,7 +506,18 @@ hash"), with the profile's records in it.
 
 A system without a positioned log cannot claim this profile. It can claim `dpp/1` conformance.
 With a positioned log and no authority records, it can also claim Writ's *provenance-conformant*
-class. product-cli's draft log is that, and never more.
+class. product-cli's draft log was ruled to be that, and never more.
+
+*Amended 2026-12-08.* product-cli's draft log is a positioned log, and it claims this profile for
+its own log, in a first stage:
+- its genesis is founded by `product init` and held by the author (§2.2);
+- an adoption, and an author's direct write, carries an acceptance under that genesis (§4.1);
+- an agent's proposal carries `attributedTo` and is never an act of authority (§5.1).
+
+Roles, scopes over decision kinds and grants to others come with the rework named in "Not settled
+yet". Force there is local to the draft log, as it is in any log (§4.7, A13): nothing accepted in
+a draft log is in force in Writ's log of the same product, or the reverse. Whether two logs may
+each found a genesis naming one product IRI is not ruled ("Not settled yet").
 
 ---
 
@@ -692,6 +705,10 @@ ledger" is not a reason for anything here. Each row says why it was kept, change
   decision kinds as well as What element kinds. §3.1 and §3.2 still define a scope as a set of
   ontology classes. Reworking them is the specification-feasibility work's. Which of its items the
   roles row belongs to is that decision's own reading, not yet confirmed by Emil.
+- **One product, two foundings** (§2.2, §6.3) *(open)*. §2.2 refuses a second founding in the same
+  log. product-cli's draft log and Writ's log are two logs, and each founds a genesis naming the
+  same product IRI. Force is local to each, so neither reaches the other. Deciding it would say
+  whether a draft log's genesis is a founding of the product, or only of the draft.
 
 ---
 
@@ -730,7 +747,7 @@ ones `DDD-dec-86` cites.
 | §5.3 | Round 1, Q-3; `add` with no live key: Round 2, A-9; `vouch`: Round 3, Q-11 |
 | §6.1 | Round 1, Q-6. The provenance-conformant log: Writ `[D2.5]` |
 | §6.2 | Round 1, Q-6 and F-3 (`[D2.11]` as Emil states it); A-8 (Round 2) |
-| §6.3 | the charter (`DDD-dec-85`) |
+| §6.3 | the charter (`DDD-dec-85`); the amendment of 2026-12-08, `DDD-dec-125` R-1, on `DDD-dec-117` |
 | §7 | Round 1, Q-10; `DDD-dec-52` names the field and rules the verdict computed, never stored |
 | §8.1 | Round 1, Q-7. The class name: Writ `[D2.5]` |
 | §8.2 | The "Mirrors" column's rulings: `DDD-dec-46` (A3, A11); Round 1, Q-1 (A4), Q-2 (A5, A6), Q-3 (A8), Q-6 (A10), Q-8 (A3); `DDD-dec-85` (A7, A9, A10, A13) |
