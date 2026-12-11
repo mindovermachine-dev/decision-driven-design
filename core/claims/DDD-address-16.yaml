@@ -1,0 +1,72 @@
+format: 1
+id: DDD-address-16
+kind: normative
+statement: |
+  A process is the named view of one act's decomposition, with that act as the node, and the view runs over the act's whole tree wherever the map's scope cuts it.
+status: projected
+region: |
+  Wherever work that its holders call a process is mapped with the method. A process is a human
+  understanding of work, scoped within an area of expertise and not an object of the model
+  (2026-11-17 R-4, kept from DDD-address-08). Its translation into the model:
+
+  - The act is the node; the process is the view (2026-11-21 R-3). The act is any act on the map,
+    composite or not; its decomposition is a tree in the map (R-1; DDD-address-06). The process is
+    a saved view with a name. It is never a node, and no decision is anchored to it (2026-11-17
+    R-5, kept). Decisions anchor to the act and to the act sites in its tree. The view and the act
+    may share a name. A view is not a second act map (DDD-address-07).
+  - North. The north of a process is the determinable of the pull whose determinate lands at the
+    act's outcome (DDD-address-09). It answers why the process runs. It does not fix the view: the
+    act does (G1 Q-4).
+  - Past the map's scope (R-4). The view may run past the map's scope. Where the map's scope cuts
+    the tree, the work changes hands. The same crossing is read twice: in the map it is a pull at
+    the edge, written by the trace with a pull statement; in the process view it is a handoff.
+  - One act, one view. A view of two acts with no common root is not a process. It is two
+    processes and the dependencies between them.
+
+  How the tree is checked, and when a process is sound, are method, on the live card
+  (method/make-an-act-map.md, DDD-dec-134), and not part of this claim.
+evidence: []
+falsifier: |
+  A process its holders recognise that cannot be drawn as the decomposition of one act, because its steps sit in trees with no common root in any map; or a cut at which the work does not change hands, because one holder takes the decisions on both sides.
+test: |
+  Utility, on a mapped case outside the framework's own data: the holders of each process they name are shown the view of the act they say it is, with the map's cuts marked as handoffs, and the claim fails on any falsifier limb or on DDD-address-08's kept limbs (the holders do not recognise the view; they can name no determinable it answers once the calendar is set aside; its work answers no gap between any two states at any time). Starting with the first independent application case (T-12 of meta/sessions/2026-12-10-map-tree-process/proposals.md, P-e).
+breaks: |
+  The process views of the lifecycle (applications/sdlc/, applications/pdlc/), which read the SDLC as a composite act and would then need another translation; the promotion condition of DDD-flow-01 to DDD-flow-04, which DDD-dec-134 reads as "a second act's decomposition, mapped with the live card"; and, under the second limb, the reading of a cut as a handoff on the live card.
+owner: none
+changed: 2026-12-10, map, tree and process session (G1; DDD-dec-134)
+supersedes: DDD-address-08
+notes: |
+  New on 2026-12-10. Ruled by Emil on 2026-11-21 in the planning project: R-1, R-3 and R-4 as
+  issue #92 states them (meta/sessions/2026-12-10-map-tree-process/rulings.md), and filed at G1 on
+  2026-12-10 ("Accept all recommendations"), proposal P-c with Q-4 and Q-5 option A.
+
+  What it supersedes in DDD-address-08, now retired:
+  - "a named view of one act map, fixed by one or more norths" becomes a view of one act's
+    decomposition, fixed by the act. North is kept and no longer fixes the view (Q-4).
+  - "optionally bounded by composite acts inside the map's scope" becomes bounded by exactly one
+    act, which may sit anywhere in the map (R-3).
+  - The region's "both inside the map's scope" becomes the act's whole tree, which may run past
+    the map's scope (R-4).
+  Kept from DDD-address-08: a process as a human understanding of work; a saved view with a name,
+  never a node, with no decision anchored to it; not a second map; its three falsifier limbs, now
+  in this claim's test.
+
+  Mantle's ruling of 2026-11-17, "a process is a composite act that holds acts directly", which
+  DDD-address-08's notes read as "a view with a bound and no north", is this claim's idea with
+  depth one shown. O-9 of 2026-11-17 is answered here.
+
+  Claude's proposal of 2026-11-17, "a process is a composite act" (withdrawn on E-2), is not
+  reinstated: the act and the process stay two things.
+
+  UNVERIFIED — Emil review: "A cut is a handoff, not a violation" was Claude's in the issue's
+  unruled list; it is filed here on G1's "Accept all recommendations", not in Emil's words. The
+  double reading of a crossing, a pull in the map and a handoff in the view, is Claude's
+  reconciliation of R-4 with the trace (proposals.md, P-c's weakest point).
+
+  Flag, found after filing by the session of issue #96 (2026-12-10, its F-10), not ruled:
+  DDD-dec-114 lets one person hold both the What and the When scopes, "with each act recorded
+  under its own scope". A cut between two scopes one person holds changes no hands, which is this
+  claim's second falsifier limb, and the acme PDLC permits it by rule. Two readings, for Emil:
+  the region's "the work changes hands" holds only where the scopes on the two sides have
+  different holders; or the limb fires and the cut is read as a change of scope, not of hands.
+  The statement does not depend on it. UNVERIFIED — Emil review.

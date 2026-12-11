@@ -3,7 +3,8 @@ id: DDD-address-08
 kind: normative
 statement: |
   A process is a human understanding of work, scoped within an area of expertise and not an object of the model, and its translation into the model is a named view of one act map, fixed by one or more norths and optionally bounded by composite acts inside the map's scope, where a north is the determinable of a pull whether or not a gap is open on it now.
-status: projected
+status: retired
+retired_from: projected
 region: |
   Wherever work that its holders call a process is mapped with the method. The view shows the
   act sites on a dependency path (DDD-address-01) from each north's entry act to the act where
@@ -34,7 +35,7 @@ test: |
 breaks: |
   Step 1b's use of "a process" as its unit (method/01b-map-the-flow-of-demand.md), the promotion condition of DDD-flow-01 to DDD-flow-04 ("a second process"), which would have no defined subject, and under the third limb the identification of north with a pull's determinable.
 owner: none
-changed: 2026-11-18, act map, scope and pull session (G2, on the G1 rulings; DDD-dec-122)
+changed: 2026-12-10, map, tree and process session (G1; DDD-dec-134), retired
 notes: |
   History. First drafted on 2026-11-17 on a branch that did not land
   (claude/act-map-and-process-2026-11-17; kept on claude/pull-and-scope-2026-11-18 at 47cf4cc),
@@ -76,3 +77,10 @@ notes: |
 
   UNVERIFIED — Emil review: that a process may cross composite acts without the decomposition
   being wrong is Claude's reading of 2026-11-17 R-4.
+
+  Retired on 2026-12-10 (DDD-dec-134), superseded by DDD-address-16. What killed it: Emil's
+  rulings of 2026-11-21, R-3 ("The process is the view of one act's decomposition, with the act
+  as the node") and R-4 ("That view may run past the map's scope. This supersedes the limit in
+  DDD-address-08, which keeps both ends inside the scope"), as issue #92 states them, filed at
+  G1 on 2026-12-10 with Q-5 option A. The statement above is kept as written. Previous changed
+  line: 2026-11-18, act map, scope and pull session (G2, on the G1 rulings; DDD-dec-122).

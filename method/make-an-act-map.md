@@ -22,6 +22,25 @@ rest of the card. R-1 to R-10 below are Emil's rulings of 2026-11-20, quoted in 
 - **"Scope" after move 1 is always qualified**: "the map's scope" for move 1's, "the act's
   scope" for what an act acts on. Where a line below says "the scope", it means the map's scope.
 
+## Amended `[PROPOSED]`: map, tree and process
+
+**This section supersedes, where they differ, the lines it names below** (`DDD-dec-134`, ruled
+2026-12-10). Those lines stay as written, and so does the section above it. Every part of what it
+adds is `[PROPOSED]`, like the rest of the card. R-1 to R-4 below are Emil's rulings of
+2026-11-21, quoted in `DDD-dec-134`.
+
+- **Move 2 also places composite acts.** A composite act is described with group A before it is
+  decomposed. Its readings are declared, not pieced together from its children's. See
+  [Trees and the two checks](#trees-and-the-two-checks).
+- **Move 3's exit check gains the two per-tree checks**, for every composite act placed. **"When
+  to stop" gains a fourth condition**: every top act's tree passes the per-scope check. See the
+  same section.
+- **A process is a view of one act.** See [The process: a view of one
+  act](#the-process-a-view-of-one-act) and [A sound process](#a-sound-process).
+- **The canon table** at the foot also holds `DDD-address-16`, projected. `DDD-address-08` is
+  **retired**, superseded by `DDD-address-16`. Where the table says `DDD-address-01` to `-11` are
+  projected, read `-08` as retired.
+
 **Register: `[PROPOSED]`, every part of it.** The method is one thing: making an act map. It has
 four moves, and each is `[PROPOSED]`: written down, not ruled as tested. The moves and their order
 are Emil's ruling of 2026-11-19; that steps 2 to 10 are recorded on the acts and decisions is his
@@ -526,6 +545,197 @@ the brief example on step 1's card, as written.
 The contrast shows rule 6 of [Readings](#readings) at both ends. In code, a cheap retry against a
 check that states the tolerance can stand in for reading first. In wood, neither holds, so every
 reading is made before the act.
+
+## Trees and the two checks
+
+`[PROPOSED]` (`DDD-dec-134`). Rests on R-1 and R-2, `DDD-address-01`, `-06` and `-07`
+(projected), and A-5 (`DDD-dec-128`).
+
+**The map and its trees** (R-1). The map's scope gives the map. Every act's decomposition is a
+tree in it: a composite act is the root, and its children are the acts one layer below it. The
+tree is containment. The dependencies between act sites are a separate graph, which may loop
+over sites (`DDD-address-06`). The tree says what is part of what. The graph says who reads whose
+outcome.
+
+**Two scopes in a tree.** The act's scope narrows down a tree: a child acts only inside its
+parent's act's scope (A-5). The map's scope cuts across a tree: a tree may hold act sites whose
+decisions lie outside the map's scope. That is a cut (see [the process](#the-process-a-view-of-one-act)).
+
+**Describe a composite act before you decompose it.** Place it in move 2 and fill group A. Its
+readings (A-3) are what the whole act reads to decide. Write them down before you write its
+children. If you piece them together from the children's readings afterwards, the checks below
+cannot fail, and they tell you nothing.
+
+**The checks.**
+
+| Check | Run at | Passes when | A failure means |
+|---|---|---|---|
+| **Per tree, 1** | Each composite act placed | Every reading of the composite is taken in by at least one child | The decomposition dropped a reading, or the reading was not ground. A finding |
+| **Per tree, 2** | Each composite act placed | Every reading of a child comes from a reading of the composite or from a sibling's outcome | The composite's description missed a reading, or ground enters the tree unseen. A finding |
+| **Per scope** | Each top act's tree | Every reading that leaves the tree lands on another tree inside the map's scope, or on the edge. Only the second is a pull (R-2) | Nothing new: it is the trace's three outcomes, read per tree |
+
+Inside one top act, a reading that leaves a subtree is checked at the composite above it, by the
+per-tree checks. The per-scope check runs only where no composite holds both ends.
+
+Loops do not break the checks. They ask where a reading comes from in the tree, not in what
+order. A rework loop is one act site with many occurrences.
+
+## The process: a view of one act
+
+`[PROPOSED]` (`DDD-dec-134`). Rests on R-3 and R-4, and `DDD-address-16` (projected).
+
+**A process is the view of one act's decomposition, with the act as the node** (R-3). The act
+is on the map. The process is a saved view of it with a name. It is never a node, and no decision
+is anchored to it. Decisions anchor to the act and to the act sites in its tree. The two may share
+a name.
+
+**Its north** is the determinable of the pull whose determinate lands at the act's outcome. It
+says why the process runs. The act, not the north, fixes the view.
+
+**The view may run past the map's scope** (R-4). Where the map's scope cuts the tree, the work
+changes hands. The same crossing is read twice:
+
+| | In the map | In the process view |
+|---|---|---|
+| A cut | A pull at the edge. The trace writes a pull statement for it | A handoff. The view marks it |
+
+A cut is a handoff, not a violation. A view of two acts with no common root is not a process. It
+is two processes and the dependencies between them.
+
+## A sound process
+
+`[PROPOSED]` (`DDD-dec-134`). A rule for drawing a process, not a claim about how well it runs.
+Rests on R-2, R-3 and Emil's statement, not ruled: "If it violates the structure it isn't a sound
+process."
+
+A process is sound when its tree meets five conditions.
+
+| # | Condition | Checked by |
+|---|---|---|
+| 1 | One root, with one outcome | Group A of the root: one determinable (A-2) |
+| 2 | Every step has exactly one parent | The data, over act sites (`lc:within`, exactly one) |
+| 3 | A step acts only inside its parent's act's scope | A-5 of each, a judgement |
+| 4 | Every reading of the parent is taken in by a step | Per tree, 1 |
+| 5 | Every reading of a step comes from the parent or a sibling | Per tree, 2 |
+
+**Rework loops and shared code keep all five.** A rework loop is one step with many occurrences.
+Shared code is many occurrences pulling one component: a derivation, not a parent
+(`DDD-address-02`).
+
+**A batch is a second tree.** A batch is one occurrence that takes in the outcomes of many
+occurrences of another act, as a release takes in many changes. Draw it as the root of its own
+tree, whose determinable is what goes in the batch. Its reading of the other tree's outcomes
+leaves one tree and lands on another inside the scope: a dependency, not a pull. Both processes
+stay sound. A batch that must settle something for each item it holds, such as a partial
+roll-back, has many parents in fact, and this reading does not hold for it.
+
+**Lean as a limiting case.** Lean is this model with one parameter fixed: the map's scope. It
+optimises flow inside one act's tree (Emil, stated, not ruled). It sees each cut as a handoff and
+works to remove the wait at it. It takes as given who decides what, which is the map. The map
+adds who governs each process, and where a handoff is also a pull. Where Lean moves a decision
+right, as the andon cord does when it lets anyone stop the line, the scope is not fixed. This
+model reads that as a new declaration of scope, and so a second map (`DDD-address-07`).
+
+## Worked example: realise a change
+
+The acme shop is invented, as in the examples above. Its data is read and none of it is changed.
+This is exposition, written by Claude inside the framework, not evidence: `UNVERIFIED — Emil
+review`. "Realise a change" is the SDLC composite act (G1 Q-6), owned by the How owner
+([`sdlc.md`](../applications/sdlc/sdlc.md) §1). The map is the How owner's, as above.
+
+### Move 2. Place the composite act and describe it
+
+| # | Field | Realise a change (the SDLC) |
+|---|---|---|
+| A-1 | Inside the map's scope | Yes: how a change is planned, built, checked, landed and deployed |
+| A-2 | Determinable and outcomes | Whether the issue's change is in production, dark, as planned: realised, or not |
+| A-3 | Readings, declared | The issue, by its entries: released by the When owner (o2a) and framed (o1), or classified owed (oC). The What. The product assurance. All three from `sdlc.md` §1. Own-ground work starts inside (oG), so it is not a reading of the SDLC |
+| A-4 | Address | Layer path PDLC ▸ SDLC. The data gives a composite act no position on the axes |
+| A-5 | The act's scope | The change the issue declares, at its locus |
+| A-6 | Material | Not stated |
+
+### The tree, with the map's scope laid over it
+
+```
+realise a change (SDLC)                   reads: the issue · the What · the product assurance
+├─ frame
+│  ├─ oG   frame own-ground work          reads o13 (earlier)
+│  ├─ o1b  plan the realisation           reads o1 ⇢, oC ⇢, oG
+│  ├─ o2b  allocate the occupant          reads o2a ⇢, o1b
+│  └─ o3   dispatch                       reads o2b
+├─ build
+│  ├─ o4   commit the charter             reads o3
+│  ├─ o5   work run                       reads o4
+│  ├─ o6   direct on the issue            reads o5
+│  └─ o7   trunk-worthy                   reads o5
+├─ accept
+│  ├─ o9   gate the candidate             reads o5
+│  ├─ o10  approve <sha>          ✂       at locus What: held by the locus owner, outside
+│  └─ o11  agent review                   reads o10, o12 (earlier)
+└─ land and run
+   ├─ o12  fast-forward main              reads o9, o11
+   └─ o13  deploy, dark                   reads o12                          ⇢ read by oR
+```
+
+`⇢` is a reading that crosses the tree's boundary. `✂` is where the How owner's scope cuts the
+tree. By the trace's step 3, o10 is two act sites: inside at locus How, outside at locus What.
+
+### Move 3. The two per-tree checks at the SDLC
+
+**Per tree, 1: every reading of the SDLC is taken in by a child.**
+
+| Reading of the SDLC | Taken in by | Result |
+|---|---|---|
+| The issue, new demand | o1b (from o1), o2b (from o2a) | Pass |
+| The issue, owed demand | o1b (from oC) | Pass |
+| The What | o5, by its act description above (readings 3 and 4). No act in the data declares it | Pass on the card's description. A finding on the data |
+| The product assurance | No child, in the data or in any description on this card | **Fail. Finding**: a child reads it undescribed, or it is not ground for the SDLC |
+
+**Per tree, 2: every reading of a child comes from the SDLC's readings or a sibling.** Every
+reading the data declares passes. Three readings from the act descriptions on this card do not:
+
+| Child | Reading | Result |
+|---|---|---|
+| o5 | Reading 5, the tests and gates | **Fail. Finding**: from no sibling and not a reading of the SDLC |
+| o5 | Reading 7, the material | **Fail. Finding**: the same |
+| oG | A dependency advisory (`sdlc.md` §5) | **Fail. Finding**: from outside, and the SDLC does not declare it |
+
+The stages (frame, build, accept, land and run) declare no readings, so the checks cannot run at
+them. **Finding**: the stages are not described.
+
+### Move 4. The per-scope check, and the cut
+
+The How owner's tree leaves the SDLC at four readings. Each lands on the edge, so each is a pull:
+
+| Reading | Lands on | Entry act |
+|---|---|---|
+| o1b reads oC | The What owner's verdict "owed". #103's pull, as above | o1b |
+| o2b reads o2a | The When owner's release for work | o2b |
+| o1b reads o1, at locus What | The framed issue, held by the locus owner | o1b |
+| o11 reads o10, at locus What | The locus owner's approval of the candidate | o11 |
+
+The fourth is new. The trace from o1b did not reach it, and neither did the edge pass in the
+first example. It is a cut inside the tree: the work goes to the locus owner at o10 and comes
+back at o11.
+
+### The process "realise a change"
+
+The view of the SDLC's tree: 13 act sites in four composite acts. Its north, for issue #103, is
+whether reorder respects the stock invariant: #103's pull, whose determinate lands at production
+(o13). In the view, the four crossings above are handoffs: in from the When owner (o2a) and the
+What owner (oC, o1), out to the locus owner at o10 and back, and out to the What owner at "ready
+for users" (oR), which reads production.
+
+| Condition | Result |
+|---|---|
+| 1. One root, one outcome | **Open.** `sdlc.md` §1 names three outputs: production dark, the occurrence record and telemetry. One outcome only if the record and the telemetry come with reaching production. `UNVERIFIED — Emil review` |
+| 2. One parent each | Holds, over sites (the data's shape) |
+| 3. Inside the parent's act's scope | Holds for o5, whose act's scope (the reorder and basket code) is inside the change the issue declares. The others are not described |
+| 4 and 5 | Fail, on the findings above |
+
+So the process is not sound as drawn. The findings say where its descriptions are incomplete,
+not that the work is wrong. The record holds no batch. They are for the mapping of the SDLC
+(#95). Whether to stop is the principal's judgement.
 
 ## The canon it rests on
 
