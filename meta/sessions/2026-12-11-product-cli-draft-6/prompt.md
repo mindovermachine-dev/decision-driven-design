@@ -33,3 +33,21 @@ Emil chose the option:
 
 whose stated consequence was "I write Draft 6 from Q1 to Q30 as they stand, run ci.py and open the
 PR for your approve through canon."
+
+---
+
+*Added 2026-12-11, after the charter.* Before the pull request was opened, Claude found that
+#133, from another session, already answered #77 as `DDD-dec-140` and Draft 6, ruled by Emil on
+2026-12-10, and that six of its rulings contradict Q12 to Q25. Claude asked on a second card.
+
+**M-3 (2026-12-11, 09:19 Europe/Berlin).** The card asked:
+
+> Which #77 rulings stand: PR #133's (Dec 10) or this thread's Q12–Q25?
+
+Emil chose the option:
+
+> Keep #133; narrow Draft 6
+
+whose stated consequence was "I rebase onto #133, drop Q12-Q25, renumber to DDD-dec-145, and
+file only the format IRI, keys, header and vetting, adapting key loss to #133's `product new
+--from`."
