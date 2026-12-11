@@ -1,0 +1,53 @@
+format: 1
+id: DDD-dec-126
+kind: decision
+statement: |
+  Q-C1 and Q-C2 of #60 are ruled as proposed. Q-C1: every trigger is within exactly one system, whatever its source; an external trigger is within the system that receives the call, two systems that receive the same outside call each declare their own trigger, and the command a trigger issues stays the domain's. Q-C2: whether an outside source pushes or is polled is How; a source outside the product with no What of its own is an external subject kind whose data enters through an external trigger, unless the data is reference data by what.md §3.1's test; sdlc:translatesFrom is unchanged, and a Translation's source is always a system with a What; a reading taken from an outside source for a decision arrives on the command as a parameter, recorded with the ground it was read over. Prose only: edition 1's ontology.ttl and shapes.ttl are unchanged, and the checks the rulings imply wait for the next edition.
+principal: Emil
+made: |
+  2026-12-10, G1 of the c4-view-questions session (issue #60), given by Emil at 15:33 UTC by choosing "Accept P-1 and P-3" on the decision card in the session's claude.ai project thread, recorded verbatim at meta/sessions/2026-12-10-c4-view-questions/rulings.md; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Q-C1. Where an external trigger enters. P-1, as proposed.
+
+  - A trigger is within exactly one system, read through `sdlc:within*`, for `user`,
+    `automated` and `external` triggers alike.
+  - An external trigger's system is the system that receives the call. Two systems that receive
+    the same outside call each declare their own trigger.
+  - The command a trigger issues stays domain-level. The trigger is the system's surface onto it.
+  - Applied: one paragraph in `what.md` §3.2.5. §3.1 already leaves triggers out of the domain.
+  - So product-cli's level-2 view can draw its edge from an external subject kind into the system
+    that holds the trigger.
+
+  ## Q-C2. Outside systems that have no What. P-3, as proposed.
+
+  - The direction of the connection is How, as authentication is (`what.md` §3.7).
+  - A polled source with no What is an external subject kind. Its data enters through a trigger
+    with source `external`, within the receiving system (Q-C1), acting as that kind.
+  - If the datum passes §3.1's reference-data test, it is reference data, and the source is its
+    declared provenance, not a trigger.
+  - `sdlc:translatesFrom` is unchanged. A Translation reads events; a source that publishes
+    state is not a Translation's source.
+  - A reading taken from an outside source for a decision arrives on the command as a parameter,
+    recorded with the ground it was read over (`DDD-dec-52`).
+  - Applied: a paragraph in `what.md` §3.2.0, and §3.7's reading of nature `external`.
+
+  ## Not ruled here
+
+  P-2 (triggers within the domain), P-4 (a new kind for an outside source) and P-5 (not What)
+  were proposed against and are not adopted.
+basedOn:
+  - DDD-dec-113
+  - DDD-dec-52
+  - DDD-dec-64
+notes: |
+  Weakest points and falsifiers, carried from proposals.md. Q-C1: a falsifier is a What where an
+  external trigger cannot be placed in one system without the placement being a deployment
+  fact. Q-C2: a falsifier is a product whose meaning requires the outside read to happen inside
+  the decision, where carrying the reading on the command changes what it decides; if it fires,
+  an outside read needs a fifth building block and a new edition. The Q-C2 clause on reads during
+  a decision was marked UNVERIFIED in the proposal and was ruled with it.
+
+  For the next edition, not acted on here (successor-items.md): a warning-level shape "a trigger
+  is within* a System" under DDD-dec-113 E-2's clause; and the rdfs:comment on
+  sdlc:sourceExternal and sdlc:natureExternal, which still says "an API request" / "through an
+  API call".
