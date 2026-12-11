@@ -1,0 +1,34 @@
+format: 1
+id: DDD-address-28
+kind: empirical
+statement: |
+  As more is encoded in explicit constraint sets over an act map, the share of corrections that land as defects falls and does not reach zero, corrections landing on acts and on sets each rise and then fall as they mature, and the total does not vanish: corrections relocate from implementation to specification.
+status: projected
+region: |
+  An act map with constraint sets applied (DDD-dec-132) and corrections recorded and routed by
+  DDD-address-27, over periods long enough for sets to grow. The defect share is bounded below by
+  occupants' residual variance under the tightest pinning (upstream term:pinning-resolution), for
+  any occupant, human or model, and by the non-zero floor where a holder's acceptance does not
+  close (term:floor).
+evidence: []
+falsifier: |
+  A set that grows by harvesting while the rate of corrections does not fall; or a defect share that does not fall as sets grow; or edge cases that keep appearing at ground positions the sets already cover.
+test: |
+  The meter (DDD-dec-142, P9): corrections counted by landing, per period, over a mapped case with sets applied. Not built at filing.
+breaks: |
+  #103's ruling 4 (the specified-but-missed case shrinks; the specification gap is where bugs are found) as a prediction; the case for harvesting corrections into constraint sets.
+owner: none
+changed: 2026-12-10, revise-from-correction session (G1; DDD-dec-142)
+notes: |
+  New on 2026-12-10. Ruled by Emil at G1 of #103 ("Accept all recommendations", 18:39 UTC): the
+  issue's prediction and P9 (meta/sessions/2026-12-10-revise-from-correction/rulings.md). Rests on
+  #103's rulings 3 and 4.
+
+  The falsifiers are the issue's second, third and fourth. A failing falsifier reads, in turn:
+  the harvested constraints are not the dimensions that matter or do not reach the occupant;
+  residual variance is larger than assumed; the axes are wrong, not the coverage.
+
+  Weakest point: nothing measures it yet. No meter exists, and no correction has been recorded
+  against an address.
+
+  Projected, not reported: derived and unexercised.

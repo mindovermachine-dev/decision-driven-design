@@ -1,0 +1,87 @@
+format: 1
+id: DDD-dec-142
+kind: decision
+statement: |
+  Revising from a correction is its own act, separate from defining constraint sets: observe, route, propose, rule, supersede. A correction is recorded against the occurrence it rejects, which already carries the act-site's address, and is routed by DDD-address-27 to the narrowest landing that holds: a defect, classified by the holder of the governing specification (in the PDLC the What owner at oC) and fixed by the How; the act, signed by its principal; a constraint set, signed by its owner; or the map, signed by the holder of its scope. A conflict, between two specifications or between holders' expected states, lands nowhere and goes as a pull to its holders. A correction recurring at a second act-site may be promoted to a constraint, whose predicate a person writes and whose reach DDD-dec-132's readout shows before it is signed; a received constraint known general from its source goes straight to a set. A human principal signs every change, and the promotion is the recorded decision an elected constraint traces to.
+principal: Emil
+made: |
+  2026-12-05 (rulings 1 to 5), in the planning project's conversation, posted to issue #103 (verbatim in meta/sessions/2026-12-10-revise-from-correction/prompt.md and rulings.md); and at G1 of #103 on 2026-12-10 at 18:39 UTC, in the planning project ("Accept all recommendations"), accepting every recommendation of the session's proposals.md at 7a9405d (recorded in rulings.md); filed by the revise-from-correction session the same day; Emil's landing of the branch is the ratification act
+resolution: |
+  ## Ruled on 2026-12-05 (issue #103)
+
+  1. A separate act: turning corrections into changes is observing and changing, not specifying.
+  2. Two targets: a correction changes the act observed, or a constraint set.
+  3. Specified against observed is real and stays in.
+  4. The specified-but-missed case shrinks; the specification gap is where bugs are found.
+  5. The tacit knowledge boundary is the weakest point of making constraint sets explicit.
+
+  ## Ruled at G1 of #103, 2026-12-10 (rulings.md)
+
+  - **Q-1.** The holder of the specification classifies a defect; the How owner signs the fix. In
+    the PDLC that is the What owner's verdict at oC (DDD-flow-03), and a "new" verdict reaches the
+    act's principal through o0, ordered by the When owner.
+  - **Q-2.** A fourth landing, the map (a missing act, a missing axis, a wrong scope), signed by
+    the holder of the map's scope (DDD-address-06).
+  - **Q-3.** A correction that exposes two specifications in conflict, or that another holder's
+    expected state contradicts, lands nowhere: it is a conflict, a pull to the holders
+    (DDD-address-15's shape; DDD-address-11 keeps every holder's expected state). A promotion
+    waits on it. This is the overfitting guard.
+  - **Q-4.** A correction is a pull (DDD-address-27).
+  - **Q-5.** The promoted predicate is written by the person promoting; the shared axis values are
+    a suggestion; DDD-dec-132's readout shows its reach before signing.
+  - **Q-6.** The tacit boundary is stated on upstream term:floor and term:closure: where a holder's
+    acceptance does not close for the arrangement, the floor is non-zero and some tolerance stays
+    in a head. The issue's fifth falsifier is dropped (it aimed at the zero-floor postulate,
+    retired at v5.15.2) and replaced in DDD-address-27. "Transfer floor" is not cited: it has no
+    term or claim at the pin.
+  - **Q-7.** A correction is recorded against the occurrence it rejects (lc:Occurrence carries the
+    address), with its holder, content and landing, and a holder's rejection kept apart from a
+    failed check. The vocabulary is G2's, in applications/sdlc/acts/, as warnings (DDD-dec-113).
+  - **P1** as in the statement. **P2** as five routes (DDD-address-27). **P3** narrowest landing
+    first. **P4** promotion at the second site, with Q-5 and Q-3. **P5** a received constraint
+    general from its source goes straight to a set. **P6** a human principal signs every change;
+    tools supply material. **P7** with Q-7. **P8** an edge case is a coverage gap, within
+    DDD-address-27's region. **P9** the meter, corrections by landing per period, is
+    DDD-address-28's test; not built.
+  - **The step card** "revise from a correction" of proposals.md; its placement is [OPEN].
+
+  ## Open
+
+  - The promotion threshold (two sites) and what counts as "the same correction".
+  - Loosening routes to the act landing, a supersession by the act's principal (DDD-dec-132).
+    Recorded, not changed.
+
+  ## What is filed
+
+  - This decision, DDD-address-27 and DDD-address-28.
+  - Nothing in method/ and nothing in applications/: the step card's method text and the
+    correction record's vocabulary wait for G2's review and for #90 to #95 to land on the same
+    file.
+
+  ## Relation to earlier decisions
+
+  - **Applies DDD-dec-132** (constraint sets): received and elected constraints, the readout, and
+    loosening as the act principal's supersession.
+  - **Applies DDD-dec-118** through DDD-flow-03 (Q-1): only the What owner says whether a defect
+    is a bug.
+  - **Applies DDD-dec-113** through Q-7: additions to the vocabulary enter as warnings.
+  - **Applies DDD-dec-52**: a correction is recorded with the occurrence and ground it rejected.
+  - **Supersedes** nothing.
+basedOn:
+  - DDD-dec-132
+  - DDD-dec-118
+  - DDD-dec-113
+  - DDD-dec-52
+  - DDD-dec-122
+notes: |
+  Id. The coordinator first allocated DDD-dec-139; at filing it was taken by branch
+  claude/project-thread-ihy6o6 (filed 18:31 UTC, renumbered there from -137), and the coordinator
+  allocated DDD-dec-142 in its place at 18:39 UTC (rulings.md). Checked at filing on every branch
+  and tag of both repositories: no file names DDD-dec-142. DDD-address-27 and -28 checked the same
+  way: named by no other branch.
+
+  Findings at G1 (meta/sessions/2026-12-10-revise-from-correction/findings.md): the landings are
+  DDD-address-11's gaps (F-1); the tacit boundary read a retired claim (F-2); the defect question
+  is the What owner's at oC (F-3); the repository's own corrections hit the map, a conflict
+  between specifications and disagreeing holders (F-4); lc:Occurrence already carries the
+  address (F-5); promotion widens fast on categorical axes (F-6).
