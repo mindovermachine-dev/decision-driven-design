@@ -4,7 +4,7 @@
 reader: whoever builds, reviews or changes the rewritten product-cli, the tool that authors a product's What, and the people who will author with it
 act: know what the tool promises, to whom, through which surface and formats, under which guarantees, and how it is built and accepted; and change it outside-in
 pin: v5.15.2
-basis: [DDD-dec-113, DDD-dec-117, DDD-dec-72, DDD-dec-73, DDD-dec-63, DDD-dec-64, DDD-dec-57]
+basis: [DDD-dec-113, DDD-dec-117, DDD-dec-125, DDD-dec-72, DDD-dec-73, DDD-dec-63, DDD-dec-64, DDD-dec-57]
 status: current
 supersedes: 84aa466:applications/sdlc/product-cli/product-definition.md
 -->
@@ -13,7 +13,7 @@ This is the definition of the rewritten product-cli. It replaces the Rust worksp
 
 Read it if you build or review the tool, or will author a What with it. It is written outside-in: the promise first, the implementation last. Chapters 1 to 6 are the product; chapter 7 is how it happens to be built and may change without the product changing.
 
-**How settled this is.** Draft 4, of 2026-11-03. Everything here is decided, except the points marked *(open)* and listed in "Not settled yet". Where a decision replaced an earlier one, the text states the decision in force and lists the replaced ones in "Where this comes from", with one exception: the rule that the tool holds no authority was superseded by a later decision on 2026-11-08, and the text has not yet been reworked to it. Each place it appears says so. The `sdlc:` edition it implements is edition 1, shipped in decision-driven-design `v0.6.0`. The tool is not yet built: chapter 7's order of work says how far it has got.
+**How settled this is.** Draft 5, of 2026-12-08. Everything here is decided, except the points marked *(open)* and listed in "Not settled yet". Where a decision replaced an earlier one, the text states the decision in force and lists the replaced ones in "Where this comes from". The tool's authority is stated in its first stage: the genesis and acceptance are here, and roles, scopes over decision kinds and grants to others wait for the authority profile's own rework ("Not settled yet"). The `sdlc:` edition it implements is edition 1, shipped in decision-driven-design `v0.6.0`. The tool is not yet built: chapter 7's order of work says how far it has got.
 
 ## 1. The promise
 
@@ -24,7 +24,7 @@ Four consequences follow and are the whole product:
 - **The What is authored in conversation, and every step of it is a decision.** An agent proposes; the author watches the graph, its findings and its open questions change live, and adopts or rejects each proposal. Each adoption is a `dpp/1` decision record with its reason, so specification moves at the speed of the conversation and every element of the What traces to the person who adopted it.
 - **The What is a graph with shapes, never prose with diagrams.** Anything that cannot be stated as a node, an edge or a shape is not yet specified, and the tool says so rather than accepting it.
 - **Behaviour is executable before any code exists.** A Decider and a Projector are simulated sound and complete against scenarios drawn from the flows. The same scenarios later judge realised code through a wire protocol the tool implements.
-- **The tool puts nothing in force and decides nothing about realisation.** *(A later decision supersedes this: product-cli carries the same grants and roles as the other systems. This text has not yet been reworked to it; see "Not settled yet".)* It records the author's decisions over the What as `dpp/1` records, which by its profile carry no force. It produces a canonical document. What that document is held against, who accepts it under which grant, and from which position it is in force, belong to Writ.
+- **What the tool puts in force is in force in the draft alone, and it decides nothing about realisation.** It records the author's decisions over the What as `dpp/1` records. An adoption is an acceptance under a grant of the draft log (chapter 3, "Authority in the draft log"), so the draft says who was entitled to adopt each change. That force ends at the draft log's edge. The tool produces a canonical document. What that document is held against, who accepts it under which grant in Writ, and from which position it is in force there, belong to Writ.
 
 Everything below is how.
 
@@ -52,7 +52,7 @@ Every verb takes `--product <name>`; a repository holds one or more products und
 
 | Verb | What it does |
 |---|---|
-| `product init [--demo]` | scaffolds `.product/`, opens the draft log, seeds the worked example |
+| `product init [--demo]` | scaffolds `.product/`, opens the draft log, founds its genesis grant for the author ("Authority in the draft log"), seeds the worked example |
 | `product product new\|list\|show` | the product root (§3.0): name, purpose, owned domains and systems |
 | `product domain new <kind> <id> …` | captures a What node of one of the kinds listed below; refuses a change set with a violation (W1) |
 | `product domain show\|list\|rm` | inspects or removes nodes and their links |
@@ -69,15 +69,19 @@ Every verb takes `--product <name>`; a repository holds one or more products und
 | `product view [--port <n>]` | the workbench: a live view of the draft log on localhost (below) |
 | `product mcp [--http]` | the agent surface, same verbs, phase-gated (below); with `--http`, also starts the workbench |
 
-**Node kinds for `domain new`:** `entity`, `value-object`, `relation`, `invariant`, `context`, `mapping`, `reference-data`, `event`, `command`, `view`, `trigger`, `ui-step`, `flow`, `system`, `journey`, `subject-kind`, `quality-demand`. `subject-kind` replaces `actor-kind`, following chapter 8's term.
+**Node kinds for `domain new`:** `entity`, `value-object`, `field`, `relation`, `invariant`, `context`, `mapping`, `reference-data`, `event`, `command`, `view`, `trigger`, `ui-step`, `interaction`, `state-annotation`, `content-key`, `flow`, `system`, `context-of-use`, `declared-target`, `journey`, `subject-kind`, `quality-demand`. `subject-kind` replaces `actor-kind`, following chapter 8's term.
 
-> *(open)* Some kinds are in the vocabulary but have no `domain new` kind:
-> - AIO, context of use, page graph and application root;
-> - WCAG criterion and attestation;
-> - `sdlc:DeclaredTarget` (`what.md` §4.1);
-> - `sdlc:Interaction`, `sdlc:Field`, `sdlc:StateAnnotation` and `sdlc:ContentKey`, which are elements by the rule "anything a binding, a baseline, reads, a scope key or a wire request names is an element".
->
-> Either they gain kinds, or the definition names the verb through which they are authored.
+**Elements within an owner.** `field`, `interaction`, `state-annotation` and `content-key` are elements by the rule "anything a binding, a baseline, reads, a scope key or a wire request names is an element". Each is written with `--within <owner>`, and the write is refused without it: a field within its entity, value object, command, event, subject kind or view; an interaction and a state annotation within their UI step; a content key within the product or a system (`what.md` §3.0). `context-of-use` is `sdlc:ContextOfUse` and `declared-target` is `sdlc:DeclaredTarget` (`what.md` §3.2.2, §4.1).
+
+**What has no kind, and why.** None of these is authored as a node:
+
+| In the vocabulary | How it is written | Why |
+|---|---|---|
+| An AIO | as the value of an interaction's `--typed-as`, one of the edition's ten | AIOs are framework vocabulary, not What elements (`what.md` §3.2.2). An adopter registers none in edition 1 |
+| A WCAG criterion | as a `--must-satisfy` W3C IRI on a step or an interaction | criteria are not What elements, and nothing is re-minted under P (`what.md` §3.2.3) |
+| An attestation | not in this tool | it is a signed record and a ground reading, held as the authority profile says (`what.md` §3.2.3) |
+| The page graph | as the transitions between UI steps (`sdlc:transitionsTo`), the system root's edges, and flows | it is one graph of UI steps and their transitions, not a node (`what.md` §3.2.4) |
+| A system's root | by `domain new system`, in the same change set | each system has exactly one (`what.md` §3.2.4) |
 
 Exporting goes through one seam: every export, the canonical one included, is written by an exporter over the canonical graph (§4, "Exports").
 
@@ -93,11 +97,23 @@ The draft log is a `dpp/1` conformant system (`dpp/1` §8). Every change that re
   - Its record has `status: proposed`, `by` the agent's identity (`dpp/1` §3.4: software is `by`, never a person), `attributedTo` the author, and the agent's reason in `why`.
   - An agent may submit two or three proposals as alternatives to one another.
 - **The author adopts or rejects.**
-  - Adoption is a new version of the proposal's decision: `by` the author, `status: accepted`, `why` the author's reason or a `ref` to the proposal, and the change set pinned. The change set is shape-checked again against the head it lands on.
+  - Adoption is a new version of the proposal's decision: `by` the author, `status: accepted`, `why` the author's reason or a `ref` to the proposal, and the change set pinned. The change set is shape-checked again against the head it lands on. With it goes the author's acceptance record ("Authority in the draft log").
   - Rejection is a new version with `status: withdrawn` and its reason.
   - Adopting one alternative withdraws its siblings, each with a `why` referring to the adopted one.
-- **The author writes directly.** A CLI write by the author is a decision record with `by` the author and `status: accepted`, with no proposal step.
-- **What the statuses mean** is fixed by this tool's profile (`dpp/1` §9.4, chapter 4): `accepted` means adopted into this author's draft. It carries no force, permission or grant, and no reader may infer any (`dpp/1` §3.4).
+- **The author writes directly.** A CLI write by the author is a decision record with `by` the author and `status: accepted`, with no proposal step, and the author's acceptance record with it.
+- **What the statuses mean** is fixed by this tool's profile (`dpp/1` §9.4, chapter 4): `accepted` means adopted into this author's draft. A status carries no force, permission or grant, and no reader may infer any from it (`dpp/1` §3.4). Force in the draft comes from the acceptance record beside the decision, and from nothing else.
+
+### Authority in the draft log
+
+The draft log claims the authority profile ([`authority.md`](../authority.md)) for itself, in a first stage.
+
+- **The genesis.** `product init` founds the draft log's genesis grant. Its holder is the author, and it names the product IRI P (`authority.md` §2.2). It is unscoped within the draft, so the author passes every scope check.
+- **Adoption is an acceptance.** Every adoption, and every direct write by the author, carries an `acceptance` record (`authority.md` §4.1): signed by the author, pinning the decision's version, and naming the grant it is made under.
+- **A proposal is never an act of authority.** It carries `attributedTo`, and the profile refuses any record that does as an acceptance, whoever its `by` is (`authority.md` §5.1). The agent surface has no adopt verb (W12).
+- **Keys.** The tool signs through the author's own signer and stores no key material. The genesis binds the author's first key (`authority.md` §2.2, §5.3).
+- **It costs the author nothing more.** One author holds the genesis, so no adoption waits on anyone else, and signing asks for no act beyond the adoption itself ("Adopting on the fly").
+- **Force is local.** What is in force in the draft is in force in the draft log and nowhere else. An acceptance of a record in another system is never valid (`authority.md` §4.1, property A13). So nothing Writ accepts is in force here, and nothing adopted here is in force in Writ.
+- **Not in this stage.** Roles, scopes over decision kinds, and grants to anyone but the author ("Not settled yet"). Until then a draft log has one author.
 
 ### The workbench
 
@@ -109,6 +125,10 @@ The draft log is a `dpp/1` conformant system (`dpp/1` §8). Every change that re
 - findings (W3, W4) and open questions, as what to answer next.
 
 Its only writes are adopt and reject, and they go through the same verbs as the CLI, so W1, W9 and W12 have one enforcement point. It binds to localhost.
+
+**The layout is the host's.** Where each element of the graph is drawn is computed by the host and served with the graph. The client draws what it is given. The layout therefore leaves the host as bytes, and a test observes it there.
+
+**Its reads are not a format.** The HTTP reads the client makes of the host are internal to the binary: both ship together, and nothing else reads them. They are not a format of chapter 4 and are not under read-forever.
 
 ### Adopting on the fly
 
@@ -191,6 +211,8 @@ If the edition keeps pattern conformance (`what.md` §3.2.0, every command trace
 
 **The canonical document.** The landable graph document is the RDFC-1.0 canonical N-Quads serialisation of the What graph at one draft position, in the default graph, under decision-driven-design's hash law for the What (`what.md` §2.3). It is the only graph document Writ lands. Writ must accept it as such; that is a change requested in Writ (Writ #22), not made here.
 
+**Its format IRI is not this tool's.** Writ lands this format and references nothing of this tool (chapter 6), so the IRI that names it is decision-driven-design's to assign. *(open)* It is not assigned yet. This tool names only the formats it owns: its derived exports, the logic media type and its profile.
+
 **What the export contains.**
 - **The graph.** One graph: the What nodes, with every Decider and Projector carrying `sdlc:logic` (a `sha256:` digest) and `sdlc:logicMediaType`, as the What's identity form rules (`what.md` §2.3).
 - **The logic artefacts.** The authored logic itself, one file per digest, in the logic media type (below).
@@ -210,9 +232,9 @@ Every export carries its manifest as a What-version `dpp/1` record. It is JSON, 
   - `supersedes` is the previous What-version;
   - the dotted member `dk.decision-driven-design.sdlc` holds `record: "what-version"`, `product` (P), `edition {versionIRI, hash}`, `canon: "rdfc-1.0"`, `graphHash`, and `elements`, an array of `{iri, hash}` sorted by IRI.
 
-  The protocol members are this system's: `system` is the draft log's identifier, `by` the author who exported, and `why` the reason for the export.
+  The protocol members are this system's: `system` is the draft log's identifier, `by` the author who exported, and `why` the reason for the export. The identifier is minted once, at `product init`, and stored in the file binding's `system.json`. It is never derived from a path, so two drafts of one product have different identifiers.
 - **`basedOn`.** It pins every decision in force at the version: every adoption and every direct author write. A `dpp/1` §7 walk from any export therefore reaches every author decision and agent proposal behind it. At roughly 150 bytes per reference, this stays well under `dpp/1` §3.1's 1 MiB recommendation for several thousand decisions. A What past that size is a question for a later draft, not a reason to change the shape now.
-- **This tool's dotted member** (`dpp/1` §3.7), named by a reverse domain name this project controls. It holds:
+- **This tool's dotted member** (`dpp/1` §3.7), `dk.decision-driven-design.product-cli`. It holds:
   - the format IRI of the canonical export;
   - the simulation status (W6);
   - the logic artefacts, as `{digest, mediaType}`, sorted by digest.
@@ -227,11 +249,11 @@ The draft log exposes its decision records through the `dpp/1` file binding (§6
 This tool publishes a profile (`dpp/1` §9.4), and names it in its descriptor. It states:
 
 - what `proposed`, `accepted` and `withdrawn` mean (chapter 3, "Proposals and decisions");
-- that no record of this system binds anyone, and that a `basedOn` edge from another system into it carries provenance and never force;
+- that it claims the authority profile for itself in a first stage, that force in this system is local to it, and that a `basedOn` edge from another system into it carries provenance and never force;
 - the dotted members and `extensions` it writes;
-- the identity schemes in `by`: the author's (from configuration, as a URI), and the agent's, which is self-declared by the MCP client and unauthenticated (`dpp/1` §11.4).
+- the identity schemes in `by`, which are the authority profile's (`authority.md` §5): the author is a holder; the agent's identity is self-declared by the MCP client and unauthenticated (`dpp/1` §11.4), and every record it writes carries `attributedTo`.
 
-The profile is a format under read-forever like the others. It requires no signatures: they are optional in `dpp/1` (§11.3), and the tool holds no key (W10).
+The profile is a format under read-forever like the others. The genesis and every acceptance are signed, as the authority profile requires. A proposal needs no signature (`dpp/1` §11.3). The tool stores no key: it asks the author's signer (W10).
 
 ### Exports
 
@@ -277,7 +299,11 @@ W2, W3 and W4 read only these edges. The logic file must agree with them, and th
 
 It covers decide rules (rejections by invariant wire name, with their conditions, and emissions) and evolve and fold assignments. Every value is a wire scalar; set-valued claims are the one list position (`what.md` §3.3). A named-algorithm primitive is the only escape for what rules cannot express (§3.5). Logic the simulator cannot evaluate is not a Decider; it is prose.
 
-decision-driven-design's example logic (`what/examples/logic/*.yaml`, `application/yaml`) is the first input the grammar must read. Whether the media type is that YAML with a fixed expression grammar, or a successor that reads it, is the logic specification's decision.
+**It is the examples' YAML, unchanged.** decision-driven-design's example logic (`what/examples/logic/*.yaml`) is the format's first version, byte for byte, and its media type string stays `application/yaml`. The pinned example graph carries those files' digests and that string inside what is hashed, so a successor format would move the edition's published vectors.
+
+- **A strict subset of YAML:** block mappings, flow mappings and flow sequences of scalars, double-quoted strings, and comments. Anything else is refused.
+- **Read by a parser written here.** The subset is small and closed, so no package is taken for it.
+- **The expression grammar:** paths under `state`, `command`, `subject` and `event`; integer, string and boolean literals; `+` and `-`; the comparisons `==`, `!=`, `<`, `<=`, `>` and `>=`; `and`, `or` and `not`; and membership, for the set-valued claim. It grows only when the wire scalar alphabet does.
 
 ## 5. The guarantees
 
@@ -306,7 +332,7 @@ W1 and W5 are the edition's violations. W3 and W4 are its warnings. The checks t
 - **W7. Canonical export.** Two exports of the same draft position are byte-identical, on every platform, graph and logic artefacts alike. Canonicalisation happens once, before any exporter runs. Every derived export is a deterministic function of the canonical graph and artefacts, and its record names that graph's canonical hash.
 - **W8. Round-trip.** Importing a canonical export yields a draft whose export is byte-identical to the input, graph and artefacts.
 - **W9. Phase order.** An agent session cannot author a node before the nodes it derives from exist. The gate is the session transport, not advice in a prompt.
-- **W10. Nothing in force, nothing landed.** *(A later decision supersedes this: product-cli carries the same grants and roles as the other systems. This text has not yet been reworked to it; see "Not settled yet".)* The tool holds no key and no grant, puts nothing in force, knows no Writ position, and writes to no log but its own draft log. Its decision records carry no force by its profile. Exporters produce documents only.
+- **W10. Force stays in the draft, and nothing is landed.** Every acceptance in the draft log is made under a grant that chains to the draft's genesis, and is signed through the author's signer (chapter 3, "Authority in the draft log"). The tool stores no key material, holds no grant in Writ, knows no Writ position, and writes to no log but its own draft log. Nothing it records is in force outside that log. Exporters produce documents only.
 - **W11. Decision-provenance conformant.** The draft log is a conformant system under `dpp/1` §8, at specification 1.0, checked by the `dpp/1` conformance suite (Appendix C):
   - every record it exposes is conformant (§3.6), has a non-empty `why`, and has `system` equal to the draft log's identifier;
   - no hashed content changes under a published triple, and no version is reused (§3.8);
@@ -344,7 +370,9 @@ This chapter may change without chapters 1 to 6 changing.
 | Node kinds | one C# record per kind, with a source generator emitting the RDF writer, the parser, the kind registry and the shape binding (a product-cli ADR) | the Rust version kept five hand-maintained parallel enumerations and failed silently when one was missed |
 | Exporters | one interface over the canonical graph and artefacts, registered at compile time | Native AOT forbids runtime plugins; canonicalisation in one place |
 | Decision records | `dpp/1` records over the file binding, hashed by the `dpp/1` hash law (§5) | the draft log is walkable by any `dpp/1` reader, with no tool |
-| Workbench | a Blazor WebAssembly client, embedded in the binary and served by it | all C#, no Node; Blazor Server is not Native AOT compatible, static files and minimal APIs are |
+| Workbench | a Blazor WebAssembly client, embedded in the binary and served by it; the graph's layout is computed in the host | all C#, no Node; Blazor Server is not Native AOT compatible, static files and minimal APIs are; a layout computed in the host is bytes a test can observe |
+| Logic reader | a parser written here for the logic media type's YAML subset (chapter 4) | a small closed grammar needs no package, and a general YAML reader would accept what the format refuses |
+| Signing | the author's own signer, asked by the tool; no key material stored | the draft log's acceptances are signed (chapter 3), and a key at rest in the tool would be a second place to lose one |
 | Hosts | one Native AOT binary: CLI, MCP and the workbench | one process; no shared or hosted server, only local hosts; the draft log is per author |
 
 **Constraints.** 100% managed .NET, Native AOT and trimming compatible, Varve's constraints 1 to 5, every third-party package needs an ADR. Fixed layers, dependencies downward, public API baselines, every rule an analyzer that fails the build.
@@ -369,14 +397,28 @@ This chapter may change without chapters 1 to 6 changing.
    - Graph hash: `sha256:ad855b900abd76bdc8a26d91ce995e267856dad8c47d15e1ee509f41c5d07e06`. pyoxigraph and Varve agree on it.
 2. **The lift map,** frozen, versioned and committed, never regenerated:
    - **Terms.** Every `pf:` class and predicate in the input is either mapped to an `sdlc:` term or dropped by name with a reason.
-     - The How kinds are dropped: `ReificationRule`, `Cio`, design-system style and tokens, `versionedAs` and `targetsPlatform`.
+     - The How kinds are dropped: `ReificationRule`, `Cio`, design-system style and tokens, and `versionedAs`.
+     - *Amended 2026-11-12 (product-cli#169, Q4, ruled in decision-driven-design#76):* `targetsPlatform` is not How, and it is mapped. Platform is a context dimension that the What declares (`what.md` §3.2.2, §4.1), and `sdlc:targetsContext` is `targets_platform` generalised to every dimension. Each `pf:targetsPlatform` literal becomes `sdlc:targetsContext` to an `sdlc:ContextOfUse` element. That element has `sdlc:dimension` `"platform"` and the literal as its `rdfs:label`, and it is `sdlc:within` the system. There is one per (system, value), it is a derived fact (below), and its ULID is stored in the map. The frozen input has one: Product View targets `"web"`.
      - The ownership edges become `sdlc:within`, the What's single containment edge: `inContext`, `ownsDomain`, `ownsSystem`, `systemOf`, `journeyOf` and `boundedBy`.
-   - **IRI subjects.** Each gets one minted `P/what/<ULID>`, with the old name as `rdfs:label`. The product IRI P is stated in the lift ADR.
+   - **IRI subjects.** *Amended 2026-11-12 (product-cli#169, Q2 and Q3):* not every IRI subject is an element.
+     - Subjects that are vocabulary under `what.md` §3.2.2 and §3.2.3 map to that vocabulary and are not minted. Each `pf:Aio` maps to a base-set individual, as a reviewed row of the map. Each `pf:WcagCriterion` maps to its W3C IRI.
+     - `pf:Cio`, `pf:ReificationRule` and `pf:DesignSystem` subjects are dropped as How or catalogue.
+     - Every other IRI subject gets one minted `P/what/<ULID>`, with the old name as `rdfs:label`.
+     - The product IRI P is `https://decision-driven-design.dk/products/product-cli`.
    - **Blank nodes.** All 32 become elements, by the same rule that makes interactions and fields elements (chapter 3), each keyed by (owning subject IRI, predicate, its own description, sorted). The key is unique over the frozen input.
      - The 15 `pf:hasAttribute` nodes become `sdlc:Field` elements: `attrName` becomes `rdfs:label`, and `attrType` becomes `sdlc:fieldType`.
      - The 7 `pf:offers` and 10 `pf:surfaces` nodes become `sdlc:Interaction` elements within their UI step.
    - **Stored, not minted.** The ULIDs and the adopted wire names are stored in the map, each wire name with the reference to the review that adopted it. Lifting again therefore reproduces the golden bytes.
    - **Wire names are authored, not carried.** The input has none. The lift ADR states the rule that proposes one for every kind that requires one (`what.md` §6), and review adopts each.
+   - **Derived facts.** *Amended 2026-11-12 (product-cli#169, Q1):* where the input determines a fact the edition requires, the lift ADR states it as a rule, and the lift applies it. One example is an element's `sdlc:within` that follows from its flow or owner.
+   - **Authored rows.** Where the input does not determine such a fact, the map has an `authored` section. Each row is a triple with a reason, adopted in review with a reference to that review, exactly like wire names. Examples:
+     - the domain or domains;
+     - where the two triggers that appear in two systems' flows sit;
+     - the missing labels;
+     - flow entry pages;
+     - the events behind each `pf:projects` edge;
+     - quality-demand statements.
+   - Lifting again with the same map still reproduces the golden bytes. The golden fixture's "carries no violation under its edition" (point 3) stands unchanged.
 3. **Two fixtures.**
    - **The golden fixture.** The lift produces the new tool's canonical export of the self-hosted What. It imports through W1 and carries no violation under its edition. It is reviewed and committed. Lifting again with the same map is checked to reproduce the golden bytes, once, and the result is recorded. The self-hosted What holds no Decider, Projector, scenario, subject kind or scope rule, so this fixture fixes structure and surface only.
    - **The behaviour fixture.** decision-driven-design's `what/examples/acme-shop-5.ttl` and its logic artefacts, at `v0.6.0`, imported through W1. It carries no findings under the edition. Its published element and graph hashes (`vectors-5.json`) are part of the test. It was `acme-shop-4.ttl` and `vectors-4.json` until 2026-11-06. That graph is pinned by `CUR@1` and `what@4`, and lacks the (Place order, Customer) scenario and the descriptions edition 1 asks of every domain, bounded context and subject kind; `acme-shop-5.ttl` is it plus both.
@@ -424,9 +466,9 @@ This chapter may change without chapters 1 to 6 changing.
     - the framework CLI scenarios and the seed round-trip property, as the conformance suite.
   - `schema/ontology/product-framework.ttl` and `schema/shapes/` are input to `sdlc:` in decision-driven-design and are not carried into this repository.
   - **Not carried:** `ddd`, `spec`, `eval`, `ledger`, codegen, the build seam, `how`, `feature`, `build`, `seam`, `preview`, `target`, `deployable-unit`, `design-system`, `scope`, and the React explorer.
-- **No authority, ever.** *(A later decision supersedes this: product-cli carries the same grants and roles as the other systems. This text has not yet been reworked to it; see "Not settled yet".)* The tool records decisions; it never puts one in force. It holds no key and no grant, offers no acceptance under a grant, and knows no Writ position. `dpp/1` leaves authority to profiles (§1.3, §9.4), and this tool's profile claims none. The ledger that lived in the Rust repository is Writ's authority graph now; `writ import` reads the old `.decisions/` once.
+- **Authority in the draft, none outside it.** The draft log carries grants as the other systems do: a genesis held by the author, and adoption as acceptance under it (chapter 3, "Authority in the draft log"). `dpp/1` leaves authority to profiles (§1.3, §9.4), and this tool's profile claims the authority profile for its own log, in a first stage. It offers no acceptance in any other system, holds no grant in Writ and knows no Writ position. The ledger that lived in the Rust repository is Writ's authority graph now; `writ import` reads the old `.decisions/` once.
 - **Two systems, one protocol.** The draft log and Writ's log are two `dpp/1` systems. The draft log holds the author's decisions over the What; Writ's log holds what is in force. They share no position, grant or key; they are joined only by `basedOn` references with pins, which carry provenance and never force. The tool never learns about Writ positions or grants; the moment it does, the boundary has leaked.
-- **Decision-driven, like Writ.** The tool holds no key, but the project does.
+- **Decision-driven, like Writ.** The tool stores no key. The project signs with its own.
   - Writ has no implementation yet: its embedded log arrives with Writ #7, and `land` with #8.
   - **Until #7,** this repository's ADRs are files under `docs/decisions/`, under Writ's interim rule for ADRs: ADR-level discipline is kept by review, and `main` is fast-forwarded only at an approved, checked head.
   - **From #7,** `writ import` reads them once, with a baseline, and the repository is governed by its embedded `writ`.
@@ -447,7 +489,7 @@ This chapter may change without chapters 1 to 6 changing.
 
 ## Cross-repository dependencies
 
-As of 2026-11-06.
+As of 2026-12-08.
 
 | Needed for | Needs | Where | State |
 |---|---|---|---|
@@ -464,46 +506,63 @@ As of 2026-11-06.
 | Decider and Projector logic | an RDF form of the logic | decision-driven-design | **withdrawn**: the logic is held by digest, not as RDF |
 | Where it lives (ch. 7) | the tag `rust-final` at `70395df` | product-cli | **met**: tag object `d0cf1f1ec40eb55c271b8d4dadfefcd260c03312` |
 | Where it lives (ch. 7) | the Rust tree removed from `main` | product-cli | **met**: mindovermachine-dev/product-cli#166, merged at `53bd54758ba71f7a810f91ddf3a6c83d5e653145` |
+| The lift (ch. 7) | the lift's rules amended for product-cli step 1: derived facts and authored rows, vocabulary subjects, the product IRI, `targetsPlatform` | decision-driven-design #76 | **met**: landed by mindovermachine-dev/decision-driven-design#107 |
 | Order of work, step 0 | slice 0, the repository skeleton | product-cli | **met**: `4ce90e9` |
+| The canonical export | the canonical document's format IRI, assigned here and not by the tool (added 2026-12-08) | decision-driven-design | open |
+| Authority in the draft log, beyond the first stage | roles and scopes over decision kinds worked into `authority.md` §3.1 and §3.2 (added 2026-12-08) | decision-driven-design | open |
 | — | `applications/sdlc/README.md` points to the Rust product-cli as the reference implementation | decision-driven-design | amended with this definition's arrival; the Rust tool is the reference until retirement |
 
 ## Not settled yet
 
-- **The tool's authority, superseded and not yet reworked** (chapter 1, W10, chapter 8). A later
-  decision supersedes "no authority, ever": product-cli carries the same grants and roles as the
-  other systems, and a scope ranges over decision kinds as well as What element kinds. The
-  passages that say the tool holds no key and no grant state the superseded rule, and are marked
-  where they appear. Reworking them is the specification-feasibility work's, not this rewrite's.
-- **Node kinds with no `domain new` kind** (chapter 3, "Commands"). AIO, context of use, page
-  graph and application root; WCAG criterion and attestation; `sdlc:DeclaredTarget`;
-  `sdlc:Interaction`, `sdlc:Field`, `sdlc:StateAnnotation` and `sdlc:ContentKey` are in the
-  vocabulary with no `domain new` kind. Either they gain kinds, or the definition names the verb
-  through which they are authored. Deciding it changes the surface of chapter 3.
+- **The second stage of the tool's authority** (chapter 3, "Authority in the draft log"). Roles,
+  scopes over decision kinds, and grants to anyone but the author are not here. The authority
+  profile's own text on scopes has not yet been reworked to them. Deciding them adds verbs to
+  chapter 3 and ends "one author per draft log".
+- **The verbs for keys** (chapter 3) *(open)*. The genesis binds the author's first key. No verb
+  yet adds, rotates or closes a key, and an author whose signer changes has no way to go on.
+  Deciding it adds verbs to chapter 3.
+- **The draft log's header against the authority profile** (chapter 3, W1) *(open)*. The profile
+  asks a positioned log's header for a clock, the previous header's hash, and each attempt
+  refused at that position. W1 says a failed write leaves the log unchanged. Whether a write
+  refused for a shape is one of the profile's refused attempts is not decided.
+- **One product, two foundings** (chapter 3, chapter 8) *(open)*. The draft log founds a genesis
+  naming P, and Writ's log founds one naming the same P. Force is local to each, so neither
+  reaches the other. Whether the authority profile means two logs to found one product is not
+  ruled.
+- **The canonical document's format IRI** (chapter 4) *(open)*. It is decision-driven-design's to
+  assign, and is not assigned.
 
-The cross-repository dependencies still open (Writ #22, Writ #7 and #8, and the element-hash
-vectors due at step 2) are listed with their state in the table above.
+The cross-repository dependencies still open (Writ #22, Writ #7 and #8, the element-hash
+vectors due at step 2, the format IRI and the authority profile's rework) are listed with their
+state in the table above.
 
 ## Where this comes from
 
-**Drafts.** Draft 1, 2026-10-21; Draft 2, 2026-10-30; Draft 3, 2026-10-30; Draft 4, 2026-11-03.
+**Drafts.** Draft 1, 2026-10-21; Draft 2, 2026-10-30; Draft 3, 2026-10-30; Draft 4, 2026-11-03;
+Draft 5, 2026-12-08.
 Draft 2 added the rulings D1.2 to D1.9. Draft 3 added D1.10 to D1.15, ruled with product-cli's
 ADR-0010, ADR-0011 and ADR-0012; they rest on `dpp/1` (specification 1.0, draft of 2026-10-27,
 decision-driven-design `spec/decision-provenance/dpp-1.md`). Draft 4 added D1.16 to D1.25, ruled
 on 2026-11-03. D1.16 to D1.23 come from the gate checks of 2026-11-02 (A1 to A8), run against
 decision-driven-design `c7424ad`, Varve `c0a776b`, Writ `6737ac9` and the Rust tool `70395df`.
 D1.24 supersedes D1.23, and D1.25 adds step 0 to the order of work. A superseded ruling keeps its
-number, and the text states the ruling in force.
+number, and the text states the ruling in force. Draft 5, 2026-12-08, added no `D1` ruling: it
+works in the eight rulings of `DDD-dec-125` (R-1 to R-8), and with R-1 the first stage of
+`DDD-dec-117`.
 
 | Chapter, section | Rests on |
 |---|---|
 | Opening, where the definition lives | D1.24 (2026-11-03) |
 | 1. The promise: authored in conversation | D1.10 (2026-10-30) |
-| 1. The promise: nothing in force | D1.11 (2026-10-30), superseded by `DDD-dec-117` (2026-11-08) |
+| 1. The promise: force in the draft alone | `DDD-dec-117` (2026-11-08), superseding D1.11 (2026-10-30); its first stage, `DDD-dec-125` R-1 (2026-12-08) |
 | 3. Commands: `domain validate` | D1.19 (2026-11-03) |
 | 3. Commands: `proposal` | D1.12 (2026-10-30); `adopt` by number or `--all`, and `review`, D1.15 (2026-10-30) |
 | 3. Commands: `view` | D1.13 (2026-10-30) |
 | 3. Node kinds: `subject-kind` replaces `actor-kind` | D1.8 (2026-10-30) |
 | 3. Node kinds: elements | `DDD-dec-64` P-3 |
+| 3. Node kinds: the six added kinds, and what has no kind | `DDD-dec-125` R-2 and R-8 (2026-12-08) |
+| 3. Authority in the draft log | `DDD-dec-117`; `DDD-dec-125` R-1 |
+| 3. The workbench: the layout is the host's; its reads are not a format | `DDD-dec-125` R-6 |
 | 3. Exporting through one seam | D1.2 (2026-10-27) |
 | 3. Proposals and decisions | D1.12 (2026-10-30) |
 | 3. The workbench | D1.13 (2026-10-30) |
@@ -514,31 +573,33 @@ number, and the text states the ruling in force.
 | 4. How the edition is carried | D1.20 (2026-11-03); the edition pin, `DDD-dec-72` |
 | 4. The validation regime and the severities; the warning clause for later requirements | D1.19 (2026-11-03); `DDD-dec-113`, E-1 and E-2 |
 | 4. The canonical document | D1.3 (2026-10-30), amended by D1.16; the hash law, `DDD-dec-73` |
+| 4. The canonical document's format IRI; the draft log's `system`; the dotted member's name; identities in `by` | `DDD-dec-125` R-4 |
 | 4. What the export contains | D1.16 (2026-11-03), superseding the logic clause of D1.3 and the whole of D1.7; `DDD-dec-63` §6 |
 | 4. Determinism | D1.5 (2026-10-30) |
 | 4. Element hashes | `DDD-dec-63` §4; the second implementation, successor item M-12 of `DDD-dec-73`, kept by `DDD-dec-113` E-3 |
 | 4. The What-version record | D1.17 (2026-11-03), superseding D1.14 (2026-10-30); `DDD-dec-63` §6 |
-| 4. Decision records and the profile | D1.12 (2026-10-30) |
+| 4. Decision records and the profile | D1.12 (2026-10-30); what is signed, `DDD-dec-125` R-1 |
 | 4. Exports | D1.2 (2026-10-27), amended by D1.16 |
-| 4. Decider and Projector logic | D1.16 (2026-11-03), superseding D1.7 (2026-10-30); `DDD-dec-63` §6 |
+| 4. Decider and Projector logic | D1.16 (2026-11-03), superseding D1.7 (2026-10-30); `DDD-dec-63` §6; the media type, `DDD-dec-125` R-3 |
 | 5. Severities of the guarantees | D1.19 (2026-11-03); `DDD-dec-113` |
 | 5. W3, automated and external triggers act as a subject kind | D1.4 (2026-10-30), amended by D1.18 (2026-11-03) |
 | 5. W5, a trigger's subject matches its source | D1.4 (2026-10-30), amended by D1.18 |
-| 5. W10 | D1.11 (2026-10-30), superseded by `DDD-dec-117` (2026-11-08) |
+| 5. W10 | `DDD-dec-117` (2026-11-08), superseding D1.11 (2026-10-30); `DDD-dec-125` R-1 |
 | 5. W11, W12 | D1.12 (2026-10-30); W11's What-version clause, D1.17 |
 | 6. Shape engine | D1.19 |
 | 7. Shapes and rules, embedded and hash-checked | D1.20 |
 | 7. Node kinds, by source generator | product-cli ADR-0005 |
 | 7. Where it lives | D1.24 (2026-11-03), superseding D1.23 (2026-11-03), which put the rewrite in a new repository |
 | 7. Acceptance | D1.4 (2026-10-30), amended by D1.21 |
-| 7. The lift | D1.21 (2026-11-03); `sdlc:within` as the single containment edge, `DDD-dec-64` P-2; blank nodes as elements, P-3; wire names, `what.md` §6 with `DDD-dec-64` R-1 and R-2 |
+| 7. The lift | D1.21 (2026-11-03), amended 2026-11-12 by Emil's rulings on product-cli#169 (Q1 to Q4), carried by decision-driven-design #76: derived facts and authored rows; vocabulary subjects not minted, and `targetsPlatform` mapped, on `DDD-dec-57` and `DDD-dec-63`; the product IRI. `sdlc:within` as the single containment edge, `DDD-dec-64` P-2; blank nodes as elements, P-3; wire names, `what.md` §6 with `DDD-dec-64` R-1 and R-2 |
 | 7. The behaviour fixture, moved to `acme-shop-5.ttl` | Amended 2026-11-06 by decision-driven-design `DDD-dec-113`, E-5 (the new graph) and E-7 (the descriptions) |
 | 7. Order of work, step 0 | D1.25 (2026-11-03); product-cli ADR-0002, ADR-0003, ADR-0004 |
 | 7. Order of work, step 1 | Edition 1, `DDD-dec-113` |
 | 7. Order of work, step 5 | D1.13 (2026-10-30) |
 | 8. Declared targets | `DDD-dec-57` |
 | 8. `schema/` not carried | D1.9 (2026-10-30) |
-| 8. No authority, ever | D1.11 (2026-10-30), superseded by `DDD-dec-117` (2026-11-08) |
+| 7. The workbench's layout, the logic reader, signing | `DDD-dec-125` R-6, R-3 and R-1 |
+| 8. Authority in the draft, none outside it | `DDD-dec-117` (2026-11-08), superseding D1.11 (2026-10-30); `DDD-dec-125` R-1 |
 | 8. Decision-driven, like Writ | D1.22 (2026-11-03), amending Draft 3's clause "governed by an embedded `writ` from its first commit"; the interim rule is Writ ADR 0008 |
 | 8. Subjects are What | adopted from the Product Framework's v1.11.0 by ruling, 2026-10-28 |
 | 8. The subject checks, in edition 1 | `DDD-dec-113`, E-4 |
