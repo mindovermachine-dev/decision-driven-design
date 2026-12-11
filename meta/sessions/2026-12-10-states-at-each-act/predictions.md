@@ -23,3 +23,14 @@ Written after operation 1. Nothing under `core/`, `method/`, `applications/` or 
 | P-2.2 | Every proposal can be stated as a new column or section on the live card, or a claim, without rewording any line `DDD-dec-124` or `DDD-dec-128` filed, and without touching #92's sections (the trace's exit checks and "When to stop") | Held. P-a and P-d add columns and a question to move 2's readings check; P-b adds a line to move 1; nothing touches the trace's exit checks or "When to stop" |
 | P-2.3 | The definition of an environment (proposal b) reduces to a position on a declared ground axis, so it needs no new kind of thing on the map. Its weakest point is that it then adds only a name | Held. P-b's weakest point |
 | P-2.4 | `DDD-dec-133` and `DDD-address-14` are still free on every branch of both repositories when the proposals are written | **Missed.** No file holds `DDD-dec-132`+ or `DDD-address-14`+ on any branch of either repository, but #102's session (PR #124, branch `claude/project-thread-qhdqzr`) proposes `DDD-address-14` and `-15` in its own G1 proposals. The check read files under `core/` only, not session text. Caught by Claude from the project's notes after the first push; this session's claims are renumbered, finally to `DDD-address-17` and `-18` (correction K-3 in `rulings.md`) |
+## Operation 3 — filing and the card (deliverable 3)
+
+Written 2026-12-11 after the G1 ruling was recorded, before any file under `core/` or `method/` changes.
+
+| # | Prediction | Result |
+|---|---|---|
+| P-3.1 | `DDD-dec-133`, `DDD-address-17` and `-18` validate first time, and the validator's warnings stay at 7, since both claims carry a falsifier and each states one proposition | |
+| P-3.2 | The change under `method/` is additions only: `git diff --numstat` shows 0 deleted lines | |
+| P-3.3 | `DDD-address-11` changes only by appended notes: its statement, falsifier and credits are byte-identical | |
+| P-3.4 | Carried through "write code" (o5), the State column finds no reading of o5 that observes the running system: o5 decides on specified against expected, and on observations of artifacts | |
+| P-3.5 | The draughtsman's spare sheet needs a transfer act (P-d), and o10 to o12 in the acme data does not | |

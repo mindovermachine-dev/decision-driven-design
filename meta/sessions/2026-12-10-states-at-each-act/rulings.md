@@ -48,3 +48,21 @@ The issue does not say which of R-1 to R-3 corrected a reading of Claude's durin
 | F-4 | **"Accept the very thing that will land" is already enforced at landing.** Approval is "approve <sha>" on the candidate (o10), and the gates App fast-forwards `main` to that SHA (o12). The squash (o8) was retired by a later ruling, so no new commit stands between what is accepted and what lands. Whether the deploy (o13) runs what was accepted is not said there | `applications/sdlc/sdlc.md` §3 and §6 at `1c0d31a` |
 | F-5 | **The pull statement's Observed field** passes only when "the observer is inside the scope" (live card, "The pull statement"). R-2's "and to whom" is the same condition at an environment. #82's X-1 (a customer finds the fault, and is outside the scope) stands open there and is not this issue's | Live card at `1c0d31a`; #82's body |
 | F-6 | Upstream has no term for environment at `v5.15.2`. `core/graph/terms.yaml` has no entry and no alias containing "environment" | `v5.15.2`, `084bce7` |
+
+## G1, received 2026-12-11 at 08:04 UTC
+
+Emil's message in this thread, verbatim:
+
+> agreed on all proposed - mark them as accepted
+
+Read as follows. Each reading is Claude's, `UNVERIFIED — Emil review`.
+
+| Item | Read as |
+|---|---|
+| Q-1 to Q-5 | The recommended answer of each, as `proposals.md` gives it |
+| P-a to P-e | Accepted as proposed. P-c's widening of R-3's reason, from "we control the input" to "whose ground the verdict closes over, the world's or a copy", is accepted with it |
+| "mark them as accepted" | Each proposal is filed as accepted at G1, at its register: the card's parts `[PROPOSED]` as method, the claims projected. Accepted is not reported |
+
+## Ids, as allocated
+
+The project's coordinator allocated `DDD-dec-133` to this issue, and on 2026-12-10 at 16:15 UTC `DDD-address-17` and `-18` (#102 holds `-14` and `-15`, #92 `-16`). A peer's allocation, not a ruling. Checked again on 2026-12-11 before filing: no file holds `DDD-dec-133`, `DDD-address-17` or `-18` on any branch of either repository, and the only mention elsewhere is #96's bootstrap naming `-17` as #91's.
