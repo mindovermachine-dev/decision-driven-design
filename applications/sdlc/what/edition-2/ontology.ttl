@@ -500,3 +500,53 @@ sdlc:targetKindContentStore a sdlc:TargetKind ; rdfs:label "content-store" .
 sdlc:ScopeOperator a owl:Class ; rdfs:label "Scope operator" ; dct:source "rule 1" .
 sdlc:operatorEquals a sdlc:ScopeOperator ; rdfs:label "equals" .
 sdlc:operatorMemberOf a sdlc:ScopeOperator ; rdfs:label "member-of" .
+
+#################################################################
+#  RULE 1 — P2 row 1: a quality demand typed by dimension, comparator and value
+#  (DDD-dec-131, P2 row 1; DDD-dec-132: #102's R-2, R-10's tighter, its Q-3 to Q-5)
+#
+#  A dimension is framework vocabulary in edition 2 (#102 Q-4), like the AIOs: not a What element.
+#  Quantity kind and unit are QUDT IRIs; a set-valued dimension has neither (#102 Q-5).
+#  The demand's link to its dimension is sdlc:onDimension, because sdlc:dimension is a context of
+#  use's (DDD-dec-132, notes). Context of use moves onto this kind in a later edition (R-10).
+#################################################################
+
+@prefix qk:   <http://qudt.org/vocab/quantitykind/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+sdlc:Dimension a owl:Class ; rdfs:label "Dimension" ;
+  rdfs:comment "What a demand or a constraint is stated on: its quantity kind and unit (quantities only), which direction is tighter, and whether it is measured or inspected (#102 R-2; R-10)." ;
+  dct:source "rule 1" .
+sdlc:quantityKind a owl:ObjectProperty ; rdfs:label "quantity kind" ; rdfs:domain sdlc:Dimension ;
+  rdfs:comment "A QUDT quantity kind IRI. A set-valued dimension has none." ; dct:source "rule 1" .
+sdlc:unit a owl:ObjectProperty ; rdfs:label "unit" ; rdfs:domain sdlc:Dimension ;
+  rdfs:comment "A QUDT unit IRI, the unit a demand's value is stated in. Quantities only." ; dct:source "rule 1" .
+sdlc:tighter a owl:ObjectProperty ; rdfs:label "tighter" ; rdfs:domain sdlc:Dimension ; rdfs:range sdlc:Tightness ; dct:source "rule 1" .
+sdlc:checkedBy a owl:ObjectProperty ; rdfs:label "checked by" ; rdfs:domain sdlc:Dimension ; rdfs:range sdlc:CheckMode ; dct:source "rule 1" .
+
+sdlc:Tightness a owl:Class ; rdfs:label "Tightness" ; rdfs:comment "Which way a dimension tightens (R-10: three meanings)." ; dct:source "rule 1" .
+sdlc:tighterLower  a sdlc:Tightness ; rdfs:label "lower" ;  rdfs:comment "Numeric: a lower value is tighter." .
+sdlc:tighterHigher a sdlc:Tightness ; rdfs:label "higher" ; rdfs:comment "Numeric: a higher value is tighter." .
+sdlc:tighterFewer  a sdlc:Tightness ; rdfs:label "fewer" ;  rdfs:comment "A set of allowed values: fewer is tighter." .
+sdlc:tighterMore   a sdlc:Tightness ; rdfs:label "more" ;   rdfs:comment "A set of required values: more is tighter." .
+
+sdlc:CheckMode a owl:Class ; rdfs:label "Check mode" ; rdfs:comment "Measured in production, or inspected in the realisation (§3.6's test)." ; dct:source "rule 1" .
+sdlc:checkMeasured  a sdlc:CheckMode ; rdfs:label "measured" .
+sdlc:checkInspected a sdlc:CheckMode ; rdfs:label "inspected" .
+
+sdlc:dimensionResponseTime a sdlc:Dimension ; rdfs:label "response time" ;
+  sdlc:quantityKind qk:Time ; sdlc:unit unit:MilliSEC ; sdlc:tighter sdlc:tighterLower ; sdlc:checkedBy sdlc:checkMeasured .
+sdlc:dimensionDataStoreJurisdiction a sdlc:Dimension ; rdfs:label "data-store jurisdiction" ;
+  rdfs:comment "Where stores of data may be. Its values are ISO 3166-1 alpha-2 codes, EU among them as ISO's exceptionally reserved code." ;
+  sdlc:tighter sdlc:tighterFewer ; sdlc:checkedBy sdlc:checkInspected .
+
+sdlc:Comparator a owl:Class ; rdfs:label "Comparator" ; rdfs:comment "How a demand's value bounds its dimension. Each agrees with one tightness." ; dct:source "rule 1" .
+sdlc:comparatorAtMost   a sdlc:Comparator ; rdfs:label "at most" ;   rdfs:comment "With tighter lower." .
+sdlc:comparatorAtLeast  a sdlc:Comparator ; rdfs:label "at least" ;  rdfs:comment "With tighter higher." .
+sdlc:comparatorWithin   a sdlc:Comparator ; rdfs:label "within" ;    rdfs:comment "With tighter fewer: every value is among those allowed." .
+sdlc:comparatorIncludes a sdlc:Comparator ; rdfs:label "includes" ;  rdfs:comment "With tighter more: every required value is present." .
+
+sdlc:onDimension a owl:ObjectProperty ; rdfs:label "on dimension" ; rdfs:domain sdlc:QualityDemand ; rdfs:range sdlc:Dimension ; dct:source "rule 1" .
+sdlc:comparator a owl:ObjectProperty ; rdfs:label "comparator" ; rdfs:domain sdlc:QualityDemand ; rdfs:range sdlc:Comparator ; dct:source "rule 1" .
+sdlc:demandValue a owl:DatatypeProperty ; rdfs:label "demand value" ; rdfs:domain sdlc:QualityDemand ;
+  rdfs:comment "A quantity: one xsd:decimal in the dimension's unit. A set: one value per member." ; dct:source "rule 1" .

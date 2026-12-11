@@ -7,7 +7,7 @@ A property whose only source is **example** is marked ⚑: the vocabulary does n
 
 | Kind | Admitted (sources) |
 |---|---|
-| `sdlc:ArchitecturalConstraint` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:refounds` (domain); `sdlc:statement` (example, shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
+| `sdlc:ArchitecturalConstraint` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:comparator` (domain, rule-1 shape); `sdlc:demandValue` (domain, rule-1 shape); `sdlc:onDimension` (domain, rule-1 shape); `sdlc:refounds` (domain); `sdlc:statement` (example, shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
 | `sdlc:BoundedContext` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:definition` (example, shape); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); ⚑ `sdlc:ubiquitousTerm` (example); `sdlc:within` (all, domain, example, shape) |
 | `sdlc:Command` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:emits` (domain, example, shape); ⚑ `sdlc:fieldOrder` (example); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:targets` (domain, example, shape); `sdlc:wireName` (example, shape); `sdlc:within` (all, domain, example) |
 | `sdlc:ContentKey` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:refounds` (domain); `sdlc:role` (example, shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
@@ -26,10 +26,10 @@ A property whose only source is **example** is marked ⚑: the vocabulary does n
 | `sdlc:NamedAlgorithm` | `rdfs:comment` (all); `rdfs:label` (all); `sdlc:pinnedByOracle` (shape); `sdlc:refounds` (domain); `sdlc:specifiedByReference` (shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain) |
 | `sdlc:Product` | `rdfs:comment` (all); `rdfs:label` (all, example, shape); ⚑ `sdlc:purpose` (example); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, shape) |
 | `sdlc:Projector` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:folds` (domain, example); `sdlc:keyedBy` (domain, example); `sdlc:logic` (example, shape); ⚑ `sdlc:logicMediaType` (example); `sdlc:projectsFor` (domain, example, shape); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
-| `sdlc:QualityDemand` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:bound` (shape); `sdlc:measuredBy` (shape); `sdlc:refounds` (domain); `sdlc:statement` (example, shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
+| `sdlc:QualityDemand` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:bound` (shape); `sdlc:comparator` (domain, rule-1 shape); `sdlc:demandValue` (domain, rule-1 shape); `sdlc:measuredBy` (shape); `sdlc:onDimension` (domain, rule-1 shape); `sdlc:refounds` (domain); `sdlc:statement` (example, shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
 | `sdlc:ReferenceData` | `rdfs:comment` (all); `rdfs:label` (all); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:value` (shape); `sdlc:within` (all, domain) |
 | `sdlc:Relation` | `rdfs:comment` (all); `rdfs:label` (all); `sdlc:cardinality` (shape); `sdlc:rationale` (shape); `sdlc:refounds` (domain); `sdlc:relates` (domain, shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain) |
-| `sdlc:RuntimeBound` | `rdfs:comment` (all); `rdfs:label` (all); `sdlc:bound` (shape); `sdlc:measuredBy` (shape); `sdlc:refounds` (domain); `sdlc:statement` (shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain) |
+| `sdlc:RuntimeBound` | `rdfs:comment` (all); `rdfs:label` (all); `sdlc:bound` (shape); `sdlc:comparator` (domain, rule-1 shape); `sdlc:demandValue` (domain, rule-1 shape); `sdlc:measuredBy` (shape); `sdlc:onDimension` (domain, rule-1 shape); `sdlc:refounds` (domain); `sdlc:statement` (shape); `sdlc:succeeds` (domain); `sdlc:within` (all, domain) |
 | `sdlc:Scenario` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:given` (domain, example); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:thenEmit` (domain, example); `sdlc:thenReject` (domain, example, shape); `sdlc:when` (domain, example, rule-1 shape); `sdlc:within` (all, domain, example, shape) |
 | `sdlc:ScopeRule` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:forSubject` (domain, example, shape); `sdlc:key` (domain, example, rule-1 shape); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example, shape) |
 | `sdlc:StateAnnotation` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:forState` (example, shape); `sdlc:meaning` (example, shape); `sdlc:references` (rule-1 shape); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:waivedBecause` (rule-1 shape, shape); `sdlc:within` (all, domain, example) |
@@ -41,7 +41,7 @@ A property whose only source is **example** is marked ⚑: the vocabulary does n
 | `sdlc:ValueObject` | `rdfs:comment` (all); `rdfs:label` (all); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:within` (all, domain) |
 | `sdlc:View` | `rdfs:comment` (all); `rdfs:label` (all, example); `sdlc:hasState` (domain, example, shape); `sdlc:projects` (domain, example, shape); `sdlc:public` (domain); `sdlc:refounds` (domain); `sdlc:succeeds` (domain); `sdlc:within` (all, domain, example) |
 
-Enumeration classes (Q-2), closed over `rdfs:label` and `rdfs:comment`: `sdlc:AIO`, `sdlc:Cardinality`, `sdlc:ContentRole`, `sdlc:ContextDimension`, `sdlc:InteractionClass`, `sdlc:Nature`, `sdlc:ScopeOperator`, `sdlc:State`, `sdlc:SystemKind`, `sdlc:TargetKind`, `sdlc:TriggerSource`.
+Enumeration classes (Q-2), closed over `rdfs:label`, `rdfs:comment` and any property whose domain is the class (only `sdlc:Dimension` has one): `sdlc:AIO`, `sdlc:Cardinality`, `sdlc:CheckMode`, `sdlc:Comparator`, `sdlc:ContentRole`, `sdlc:ContextDimension`, `sdlc:Dimension`, `sdlc:InteractionClass`, `sdlc:Nature`, `sdlc:ScopeOperator`, `sdlc:State`, `sdlc:SystemKind`, `sdlc:TargetKind`, `sdlc:Tightness`, `sdlc:TriggerSource`.
 
 ## Admitted from the examples alone
 

@@ -19,5 +19,8 @@ The How examples name edition 1 by the hash of its two files.
 `meta/sessions/2026-12-10-rule-1/build-edition-2.py`. The table of kind against admitted
 properties is in that session's `admitted.md`.
 
-**Not in edition 2 yet.** Quality demands typed by dimension, comparator and value wait on #102's
-G1 (P2, row 1). Until then `acme-shop-5.ttl`'s residency constraint does not warn.
+**Quality demands** are typed by dimension, comparator and value (P2 row 1, written after #102's
+G1, `DDD-dec-132`), with two framework dimensions: response time and data-store jurisdiction.
+
+**Not in edition 2 yet.** The constraint and the constraint set of `DDD-dec-132`. Both need an
+applicability predicate over act addresses, and nothing encodes one yet (the session's F-23).
