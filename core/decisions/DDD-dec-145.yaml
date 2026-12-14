@@ -1,0 +1,97 @@
+format: 1
+id: DDD-dec-145
+kind: decision
+statement: |
+  Sixteen rulings that make product-cli's definition Draft 7, on top of Draft 6 (DDD-dec-140), ruling the successor items S-3, S-4, S-7 and S-13 of DDD-dec-125's session. (A) The canonical document's format IRI is https://decision-driven-design.dk/ns/sdlc/format/canonical/1, independent of the edition, naming a directory of what.nq (the canonical N-Quads) and logic/<hex> per artefact, stated in what.md §2.3. (B) The author's keys are added, rotated and closed by product key verbs that write authority.md §5.3 key-binding records, each new key also signing its binding; the last live key cannot be closed; losing every key in stage one means a new draft log by import. (C) A write refused for a shape, a phase, a stale adoption or any refusal of a verb is refused before staging, gets no position and is not a refused attempt of authority.md §6.1; each draft position has one §6.1 header, whose refused list is written and empty in stage one. (E) A What-version is unvetted until a vetting decision in the draft log pins it with a verdict and a reason, recorded by the author in stage one; it is stale once a later What-version changes an element the vetted change covered, projected in the draft and reported only by landing; admissions wait for an sdlc: edition. Key acts and vetting are the author's alone, like adoption.
+principal: Emil
+made: |
+  2026-12-11, 09:13 and 09:19 Europe/Berlin, on decision cards in a claude.ai project thread (messages M-2 and M-3, verbatim in meta/sessions/2026-12-11-product-cli-draft-6/prompt.md): M-2 chose "All as recommended" for the thirty recommendations Claude posted, recorded at meta/sessions/2026-12-11-product-cli-draft-6/rulings.md as Q1 to Q30; M-3 chose "Keep #133; narrow Draft 6", withdrawing Q12 to Q25 in favour of DDD-dec-140; Emil's landing of the branch is the ratification act
+resolution: |
+  ## The ruling
+
+  > All as recommended (M-2)
+
+  > Keep #133; narrow Draft 6 (M-3)
+
+  Q1 to Q11 and Q26 to Q30 in rulings.md are ruled as stated there. Q12 to Q25 are not: #77 is
+  answered by DDD-dec-140. Where a ruling here named a verb of Q12 to Q25, it reads as
+  DDD-dec-140's. In summary:
+
+  ## A. The canonical document's format IRI (S-7)
+
+  - Q1. The IRI is https://decision-driven-design.dk/ns/sdlc/format/canonical/1. It does not
+    dereference.
+  - Q2. It is not tied to an edition; the What-version record states the edition. A change to
+    the canonical form is a new format IRI.
+  - Q3. It names a directory: what.nq, the canonical bytes (application/n-quads), and
+    logic/<hex> per artefact, <hex> being the sha256 digest's hex.
+  - Q4. It is written in what.md §2.3; the definition cites it.
+
+  ## B. Keys (S-3)
+
+  - Q5. product key list|add|rotate|close, author only, never on the agent surface. Each writes
+    an authority.md §5.3 key-binding record. add and rotate are also signed by the new key.
+  - Q6. rotate may carry --since.
+  - Q7. Closing the author's last live key is refused.
+  - Q8. Losing every key in stage one ends the draft log; the author founds a new one by import
+    (product product new --from, DDD-dec-140), with basedOn reaching the old decisions.
+  - Q9. The key form is the signer's, chosen in product-cli's signing ADR and published in the
+    profile.
+
+  ## C. The draft log's header (S-4)
+
+  - Q10. A write refused for a shape (or W2, W5, W9, a stale adoption, a refusal of DDD-dec-140) is
+    refused before staging: no position, no header, not a refused attempt. W1 holds byte for byte.
+  - Q11. One authority.md §6.1 header per draft position, one to one with the Varve position. The
+    tool judges authority before staging, so in stage one refused is written and always empty.
+
+  ## E. Vetting (S-13, DDD-dec-116)
+
+  - Q26. The unit vetted is a What-version, as a change against the one it supersedes.
+    Unvetted is derived, never stored.
+  - Q27. The vetting decision is a dpp/1 record in the draft log, basedOn the What-version, with a
+    verdict and a why; in stage one the author records it with product vet, optionally pinning a
+    vetting made elsewhere; not on the agent surface.
+  - Q28. Stale once a later What-version changes, by element hash, an element the vetted change
+    covered; never re-evaluated.
+  - Q29. Projected in the draft; reported only by landing, which is Writ's.
+  - Q30. Admissions and ground-sourced contexts need vocabulary and a shape: an sdlc: edition
+    proposal, not this draft.
+basedOn:
+  - DDD-dec-140
+  - DDD-dec-125
+  - DDD-dec-117
+  - DDD-dec-116
+  - DDD-dec-86
+  - DDD-dec-63
+  - DDD-dec-73
+  - DDD-dec-113
+notes: |
+  What each basis carries. DDD-dec-140: Draft 6, the verbs as acts, on which this draft stands; its import (Q8) and its refusals (Q10). DDD-dec-125: the session whose successor items S-3, S-4, S-7, S-11 and
+  S-13 these rule; its R-1 (the first stage of authority) and R-4 (the format IRI is
+  decision-driven-design's). DDD-dec-117: grants and roles, whose second stage this decision
+  leaves alone. DDD-dec-116: specification feasibility, F-3, F-4, F-6 and F-9 (E). DDD-dec-86:
+  the authority profile's records, the key binding and the positioned log's header (B, C).
+  DDD-dec-63 and DDD-dec-73: the identity form, the canonical form and the What-version record
+  (A, E). DDD-dec-113: edition 1, whose vocabulary has no admission (Q30).
+
+  Id. 137 to 144 are taken by open pull requests #129 to #134, #136 and #139. 145 was checked free
+  on every remote branch of this repository on 2026-12-11. A first filing of Q1 to Q30 as
+  DDD-dec-140 (head f554fa8, never opened as a pull request) collided with #133 and was withdrawn.
+
+  Readings accepted with the rulings and still UNVERIFIED — Emil review (findings.md F-3):
+  - Q3: whether Writ #22 already assumes another layout for the canonical document.
+  - Q5, Q6: whether the second signature on add and rotate, and --since on rotate, amend
+    authority.md §5.3 or are the tool's profile only. Draft 6 states them in the profile; §5.3 is
+    unchanged.
+  - Q11: that an always-empty refused list satisfies the §8.2 properties; and that embedded Varve
+    gives a positioned log with a file backend.
+
+  Review triggers.
+  - Q10, Q11: a conformance run of the authority profile over a draft log fails a property that
+    reads refused attempts.
+  - Q28: a vetting shown fresh is followed by a landing that fails on ground the vetted change
+    covered.
+
+  Not applied here. authority.md, ontology.ttl and shapes.ttl are unchanged. Admissions are an
+  edition proposal (successor-items.md).

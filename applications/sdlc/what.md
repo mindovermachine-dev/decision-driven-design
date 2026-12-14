@@ -4,7 +4,7 @@
 reader: architects, developers and product owners specifying a software product, and the people and agents who build or check software against that specification
 act: write a product's What, change it by decision, and hand it to the people and agents who realise it and check against it
 pin: v5.15.2
-basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125]
+basis: [DDD-dec-41, DDD-dec-42, DDD-dec-43, DDD-dec-44, DDD-dec-45, DDD-dec-46, DDD-dec-47, DDD-dec-49, DDD-dec-51, DDD-dec-52, DDD-dec-54, DDD-dec-55, DDD-dec-57, DDD-dec-58, DDD-dec-63, DDD-dec-64, DDD-dec-73, DDD-dec-85, DDD-dec-86, DDD-dec-113, DDD-dec-125, DDD-dec-145]
 status: current
 supersedes: 84aa466:applications/sdlc/what.md
 -->
@@ -156,6 +156,18 @@ cost: a wire contract changed.
 - **Equalities.** Equal graph hash means the same specification. Equal record hash means the same
   specification reached by the same decisions.
 - **No force.** A What-version confers none. Force stays with the decisions it pins.
+
+**The canonical document.** A What graph leaves its system as one document whose format IRI is
+`https://decision-driven-design.dk/ns/sdlc/format/canonical/1`. The IRI does not dereference.
+- **Its layout** is a directory: `what.nq` holds the graph's canonical bytes, in the canonical form
+  above, in the default graph (`application/n-quads`); `logic/<hex>` holds each authored-logic
+  artefact, where `<hex>` is the hex of its `sha256:` digest. A digest in the graph with no file
+  beside it makes the document malformed.
+- **It is not tied to an edition.** The edition a document uses is stated in its What-version
+  record. A later edition keeps this format IRI; a change to the canonical form takes a new one,
+  and `…/canonical/1` never changes meaning.
+- **It is decision-driven-design's,** not a tool's, so that a system landing it references no
+  tool that wrote it.
 
 **The ontology is never hashed.** A What graph's hash and its export cover the What graph alone,
 never the edition's `ontology.ttl`, which a validation merges in (§7.2).
@@ -969,7 +981,7 @@ merged.
 | §1.3 | In order: `DDD-dec-41`, `-42`; `-42`, `-55`; `-43`; `-44`, `-57`; `-45`; `-44`, `-46`; `-49`, `-52`; `-51`; `-63`; move Round 1, Q-1, Q-3, Q-5; `DDD-dec-113` |
 | §2.1 | `DDD-dec-42`, `DDD-dec-43`. Anchoring a creating decision: move Round 6, `DDD-dec-63` §8, applying `DDD-dec-55` (How ruling 1) |
 | §2.2 | `DDD-dec-63`. Containment: `DDD-dec-64` P-2. What is an element: `DDD-dec-64` P-3; bindings anchor: `DDD-dec-57` |
-| §2.3 | `DDD-dec-63` §6; the canonical form: `DDD-dec-73` (Round 3), superseding `DDD-dec-63`. Ontology not hashed: `DDD-dec-113` E-1. Second implementation: successor item M-12 (`DDD-dec-73`). Varve's reproduction: `DDD-dec-113` E-3 |
+| §2.3 | `DDD-dec-63` §6; the canonical form: `DDD-dec-73` (Round 3), superseding `DDD-dec-63`. Ontology not hashed: `DDD-dec-113` E-1. Second implementation: successor item M-12 (`DDD-dec-73`). Varve's reproduction: `DDD-dec-113` E-3. The canonical document's format IRI and layout: `DDD-dec-145` Q1 to Q4, ruling `DDD-dec-125` R-4's assignment |
 | §3, §3.0, §3.0.1 | PF §3, §3.0, §3.0.1. Direction struck: `DDD-dec-42`; PF §7.3. Second genesis: `DDD-dec-46`. Value-anchoring was PF §6/§7 |
 | §3.1 | PF §3.1, §3.2.0 (datatypes). Every box says what it is: `DDD-dec-113` E-7. Context mapping direction: `DDD-dec-113` E-8. Data conformance: PF §13; `DDD-dec-44` |
 | §3.2, §3.2.0 | PF §3.2, §3.2.0. Trigger source and subject: move Round 1, Q-1 and Q-5; PF v1.11.0 §3.2.0. Slices and work units: PF §5 |
